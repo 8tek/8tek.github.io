@@ -188,6 +188,14 @@ for (const o of linkOk) {
   }
   for (const m of ds) (m.link ||= []).push(o);
 }
+// Máy quốc tế chung mã với máy bản Trung Quốc (POCO F6 ↔ REDMI Turbo 3): KHÔNG hiện gói CN như của nó.
+// Gói CN của máy anh em chỉ để ở mục phụ, ghi rõ "chỉ dành cho máy bản Trung Quốc".
+const laCN = (o) => /CNXM$/i.test(o.vung || '');
+for (const m of may) {
+  if (m.nhom === 'khong' || (m.link || []).some(laCN)) continue;
+  const anhEm = [...new Set(m.ma.flatMap((c) => theoMa.get(c) || []))].filter((x) => x !== m && (x.link || []).some(laCN));
+  m.cnPhu = anhEm.map((x) => ({ ten: x.ten, link: x.link.filter((o) => laCN(o) && o.moiNhat !== false && !(m.link || []).includes(o)) })).filter((x) => x.link.length);
+}
 // tên khác cùng mã, để tìm "Turbo 3" ra cả POCO F6 và ngược lại
 for (const m of may) m.tenKhac = [...new Set([...m.ma.flatMap((c) => (theoMa.get(c) || []).filter((x) => x !== m && x.ten !== m.ten).map((x) => x.ten)), ...(m.khacJ || [])])].filter((t) => gon(t) !== gon(m.ten));
 const trangThai = (m) => {
@@ -223,11 +231,13 @@ const theMay = (m) => {
     + (cu.length ? `<details class="cu"><summary>Bản cũ hơn (${cu.length})</summary><ul class="rom">${cu.map(li).join('')}</ul></details>` : '');
   const tim = `${m.ten} ${m.ma.join(' ')} ${m.tenKhac.join(' ')}`.toLowerCase();
   const khac = m.tenKhac.length ? `<p class="phu">Cùng mã máy với: ${esc(m.tenKhac.join(', '))}. Gói mỗi vùng khác nhau: chỉ cài gói đúng đuôi vùng của máy bạn.</p>` : '';
-  const chuaCo = !m.link?.length && m.nhom !== 'khong' ? `<p class="chua">Chưa có file tải. 8TEK thêm link khi Xiaomi phát gói.</p>` : '';
+  const cnPhu = (m.cnPhu || []).map((x) => `<details class="cnphu"><summary>Bản Trung Quốc của ${esc(x.ten)} – chỉ dành cho máy bản Trung Quốc (${x.link.length})</summary><p class="cnphu-ghi">Máy ${esc(m.ten)} bản quốc tế <b>không cài được</b> gói này (khác đuôi vùng). Chỉ dùng nếu máy bạn là ${esc(x.ten)} bản nội địa Trung (CNXM).</p><ul class="rom">${x.link.map(li).join('').replace(/class="tai"/g, 'class="tai phu"')}</ul></details>`).join('');
+  const chuaCo = !m.link?.length && m.nhom !== 'khong'
+    ? `<p class="chua">${m.cnPhu?.length ? 'Chưa có file bản quốc tế.' : 'Chưa có file tải.'} 8TEK thêm link khi Xiaomi phát gói.</p>` : '';
   return `<article class="may" data-dong="${m.dong}" data-tt="${m.tt}" data-tim="${esc(tim)}">
   <header><h3>${esc(m.ten)}</h3><span class="tt ${ttLop}">${ttTen}</span></header>
   <p class="ma">Mã máy: <code>${esc(m.ma.join(' / '))}</code> · ${DONG_TEN[m.dong]}</p>
-  ${lich}${vung ? `<div class="vungs">${vung}</div>` : ''}${phu}${khac}${links}${chuaCo}
+  ${lich}${vung ? `<div class="vungs">${vung}</div>` : ''}${phu}${khac}${links}${chuaCo}${cnPhu}
 </article>`;
 };
 const dem = (k) => may.filter((m) => m.tt === k).length;
@@ -285,6 +295,8 @@ const html = `<!DOCTYPE html>
 .tai{grid-row:1 / span 2;grid-column:2;font-weight:800;font-size:14px;text-decoration:none;background:var(--lime);color:var(--bg);padding:9px 16px;border-radius:999px}
 .rv em{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--line);margin-left:4px}
 .vu.pilot{border-color:#5ab4ff;color:#bfe1ff}.rv em.pl{background:#1d4f86;color:#d8ecff}
+.cnphu{margin-top:8px;border:1px dashed var(--line);border-radius:10px;padding:2px 12px}.cnphu summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--muted);padding:8px 0}
+.cnphu-ghi{font-size:13px;color:var(--muted);margin:0 0 4px}.tai.phu{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--line)}
 .chua{margin-top:10px;font-size:14px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.05);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
 .cu{margin-top:6px}.cu summary{cursor:pointer;font-size:13.5px;color:var(--muted);padding:6px 0}
 .rong{display:none;text-align:center;color:var(--muted);padding:30px}
