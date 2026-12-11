@@ -123,4 +123,4 @@ td.win{color:var(--lime);font-weight:700}
 .ic-top{display:flex;align-items:center;gap:4px;margin-left:4px;padding-left:8px;border-left:1px solid var(--line)}
 .nav a.ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:50%}
 .nav a.ic:hover{background:var(--card);transform:translateY(-1px)}
-@media (max-width:440px){.nav .btn{display:none}.ic-top{border-left:0;margin-left:0;padding-left:0}}
+@media (max-width:720px){.ic-top{border-left:0;margin-left:0;padding-left:0}}
