@@ -136,29 +136,35 @@ if (KIEM) {
 const linkOk = link.filter((o) => o.ok);
 
 // ---------- 4. Gộp ----------
+// Nhiều máy dùng chung 1 mã (REDMI Turbo 3 = POCO F6 = peridot): mỗi mã giữ DANH SÁCH thẻ, link gắn vào mọi thẻ cùng mã.
+{ const da = new Set(); for (let i = may.length - 1; i >= 0; i--) { const k = may[i].ten + '|' + may[i].ma.join('/'); if (da.has(k)) may.splice(i, 1); else da.add(k); } }
 const theoMa = new Map();
-for (const m of may) for (const c of m.ma) theoMa.set(c, m);
+const ganMa = (c, m) => { const a = theoMa.get(c) || []; if (!a.includes(m)) a.push(m); theoMa.set(c, a); };
+for (const m of may) for (const c of m.ma) ganMa(c, m);
 if (jMay) for (const [ma, jm] of jMay) {
-  let m = theoMa.get(ma);
+  let ds = theoMa.get(ma) || ma.split('/').map((x) => theoMa.get(x.trim())).find(Boolean);
   const khong = jm.tt.every((t) => /không được/i.test(t));
-  if (!m) {
+  if (!ds) {
     const dk = jm.tt.find((t) => /dự kiến/i.test(t));
-    m = { ten: jm.ten, ma: [ma], nhom: khong ? 'khong' : '', lich: khong ? 'Không có tên trong lịch HyperOS 4' : (dk ? dk.replace('dự kiến', 'Dự kiến') : ''), vung: {}, han: '', kiem: '', banCuoi: '', android: '' };
-    may.push(m); theoMa.set(ma, m);
+    const m = { ten: jm.ten, ma: [ma], nhom: khong ? 'khong' : '', lich: khong ? 'Không có tên trong lịch HyperOS 4' : (dk ? dk.replace('dự kiến', 'Dự kiến') : ''), vung: {}, han: '', kiem: '', banCuoi: '', android: '' };
+    may.push(m); ganMa(ma, m); ds = [m];
   }
   if (jVung.has(ma)) {
     const vm = jVung.get(ma), thu = ['CN', 'MIXM', 'EU', 'IN', 'ID', 'RU', 'TW', 'TR'];
-    m.vung = Object.fromEntries(Object.entries(vm).sort((a, b) => (thu.indexOf(a[0]) + 99) % 99 - (thu.indexOf(b[0]) + 99) % 99));
+    const vs = Object.fromEntries(Object.entries(vm).sort((a, b) => (thu.indexOf(a[0]) + 99) % 99 - (thu.indexOf(b[0]) + 99) % 99));
+    for (const m of ds) m.vung = { ...vs };
   }
 }
 for (const o of linkOk) {
-  let m = theoMa.get(o.ma);
-  if (!m) { // máy có link mà chưa có trong danh sách
-    m = { ten: o.tenNguon || o.ma, ma: [o.ma], nhom: '', lich: '', vung: {}, han: '', kiem: '' };
-    may.push(m); theoMa.set(o.ma, m);
+  let ds = theoMa.get(o.ma);
+  if (!ds) { // máy có link mà chưa có trong danh sách
+    const m = { ten: o.tenNguon || o.ma, ma: [o.ma], nhom: '', lich: '', vung: {}, han: '', kiem: '' };
+    may.push(m); ganMa(o.ma, m); ds = [m];
   }
-  (m.link ||= []).push(o);
+  for (const m of ds) (m.link ||= []).push(o);
 }
+// tên khác cùng mã, để tìm "Turbo 3" ra cả POCO F6 và ngược lại
+for (const m of may) m.tenKhac = [...new Set(m.ma.flatMap((c) => (theoMa.get(c) || []).filter((x) => x !== m && x.ten !== m.ten).map((x) => x.ten)))];
 const trangThai = (m) => {
   if (m.nhom === 'khong') return 'khong';
   if (m.link?.length || Object.values(m.vung).some((v) => v.includes('✅')) || /có sẵn HyperOS 4/i.test(m.lich)) return 'da-co';
@@ -190,11 +196,13 @@ const theMay = (m) => {
   const cu = (m.link || []).filter((o) => o.moiNhat === false);
   const links = (moi.length ? `<ul class="rom">${moi.map(li).join('')}</ul>` : '')
     + (cu.length ? `<details class="cu"><summary>Bản cũ hơn (${cu.length})</summary><ul class="rom">${cu.map(li).join('')}</ul></details>` : '');
-  const tim = `${m.ten} ${m.ma.join(' ')}`.toLowerCase();
+  const tim = `${m.ten} ${m.ma.join(' ')} ${m.tenKhac.join(' ')}`.toLowerCase();
+  const khac = m.tenKhac.length ? `<p class="phu">Cùng mã máy với: ${esc(m.tenKhac.join(', '))} (dùng chung gói ROM)</p>` : '';
+  const chuaCo = !m.link?.length && m.nhom !== 'khong' ? `<p class="chua">Chưa có file tải. 8TEK thêm link khi Xiaomi phát gói.</p>` : '';
   return `<article class="may" data-dong="${m.dong}" data-tt="${m.tt}" data-tim="${esc(tim)}">
   <header><h3>${esc(m.ten)}</h3><span class="tt ${ttLop}">${ttTen}</span></header>
   <p class="ma">Mã máy: <code>${esc(m.ma.join(' / '))}</code> · ${DONG_TEN[m.dong]}</p>
-  ${lich}${vung ? `<div class="vungs">${vung}</div>` : ''}${phu}${links}
+  ${lich}${vung ? `<div class="vungs">${vung}</div>` : ''}${phu}${khac}${links}${chuaCo}
 </article>`;
 };
 const dem = (k) => may.filter((m) => m.tt === k).length;
@@ -251,6 +259,7 @@ const html = `<!DOCTYPE html>
 .rv{font-weight:700;font-size:14.5px}.rb{grid-column:1;font-size:13px;color:var(--muted);word-break:break-all}
 .tai{grid-row:1 / span 2;grid-column:2;font-weight:800;font-size:14px;text-decoration:none;background:var(--lime);color:var(--bg);padding:9px 16px;border-radius:999px}
 .rv em{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--line);margin-left:4px}
+.chua{margin-top:10px;font-size:14px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.05);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
 .cu{margin-top:6px}.cu summary{cursor:pointer;font-size:13.5px;color:var(--muted);padding:6px 0}
 .rong{display:none;text-align:center;color:var(--muted);padding:30px}
 @media (max-width:640px){.so4{grid-template-columns:repeat(2,1fr)}#ds{grid-template-columns:1fr}.nut{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.nut button{flex:none}}
@@ -325,9 +334,9 @@ ${may.map(theMay).join('\n')}
   var o=document.getElementById('tim'),the=[].slice.call(document.querySelectorAll('.may')),rong=document.getElementById('rong');
   var dong='tat-ca',tt='tat-ca';
   function bo(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').toLowerCase();}
-  the.forEach(function(t){t._t=bo(t.dataset.tim);});
-  function loc(){var q=bo(o.value.trim()).split(/\\s+/).filter(Boolean),n=0;
-    the.forEach(function(t){var ok=(dong==='tat-ca'||t.dataset.dong===dong)&&(tt==='tat-ca'||t.dataset.tt===tt)&&q.every(function(w){return t._t.indexOf(w)>-1;});t.hidden=!ok;if(ok)n++;});
+  the.forEach(function(t){t._t=bo(t.dataset.tim);t._g=t._t.replace(/\\s+/g,'');});
+  function loc(){var q=bo(o.value.trim()).split(/\\s+/).filter(Boolean),g=q.join(''),n=0;
+    the.forEach(function(t){var ok=(dong==='tat-ca'||t.dataset.dong===dong)&&(tt==='tat-ca'||t.dataset.tt===tt)&&(q.every(function(w){return t._t.indexOf(w)>-1;})||t._g.indexOf(g)>-1);t.hidden=!ok;if(ok)n++;});
     rong.style.display=n?'none':'block';}
   o.addEventListener('input',loc);
   [].forEach.call(document.querySelectorAll('.nut button'),function(b){b.addEventListener('click',function(){
