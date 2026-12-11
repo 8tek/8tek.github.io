@@ -62,7 +62,12 @@ const dongCua = (m) => {
 
 // ---------- 2. Link ----------
 const link = []; // {ma, vung, ban, loai, url, dl, ngay, tenNguon}
-const themLink = (o) => { if (HOST_OK.test(o.url) && !link.some((x) => x.url === o.url)) link.push(o); };
+// cùng 1 gói có thể ghi cho nhiều máy (Xiaomi Pad 8 và Pad 9): giữ 1 link, nhớ hết tên máy
+const themLink = (o) => {
+  if (!HOST_OK.test(o.url)) return;
+  const cu = link.find((x) => x.url === o.url);
+  if (!cu) { o.cacTen = o.tenNguon ? [o.tenNguon] : []; link.push(o); } else if (o.tenNguon && !cu.cacTen.includes(o.tenNguon)) cu.cacTen.push(o.tenNguon);
+};
 const maTuFile = (f) => f.split('-ota_full')[0].replace(/_(eea|id|in|ru|tw|tr|jp|kr)?_?global$/, '').replace(/_global$/, '');
 const tuUrl = (url) => {
   const f = url.split('/').pop();
@@ -80,20 +85,22 @@ if (J && Array.isArray(J.dong)) {
   const dmy = (s) => (s.match(/^(\d{4})-(\d\d)-(\d\d)$/) ? `${s.slice(8, 10)}/${s.slice(5, 7)}` : s);
   for (const r of J.dong) {
     const ma = bo(r.ma); if (!ma) continue;
-    if (!jMay.has(ma)) jMay.set(ma, { ten: bo(r.may), tt: [] });
-    jMay.get(ma).tt.push(bo(r.trangThai));
+    const kk = ma + '|' + bo(r.may), pilot = /Mi Pilot \(/i.test(r.trangThai);
+    if (!jMay.has(kk)) jMay.set(kk, { ma, ten: bo(r.may), tt: [], khac: [] });
+    jMay.get(kk).tt.push(bo(r.trangThai));
+    if (r.tenKhac) jMay.get(kk).khac.push(...bo(r.tenKhac).split(/\s*[,;]\s*/).filter(Boolean));
     if (r.vung) {
-      const k = ngan(bo(r.vung)), vm = jVung.get(ma) || {}; jVung.set(ma, vm);
+      const k = ngan(bo(r.vung)), vm = jVung.get(kk) || {}; jVung.set(kk, vm);
       const cu = vm[k] || '';
-      const st = r.link ? `✅ ${bo(r.phienBan).replace(/^OS/, '').split('.').slice(0, 3).join('.')}${r.ngayPhat ? ` (${dmy(bo(r.ngayPhat))})` : ''}`
+      const st = r.link ? `${pilot ? '🅿' : '✅'} ${bo(r.phienBan).replace(/^OS/, '').split('.').slice(0, 3).join('.')}${r.ngayPhat ? ` (${dmy(bo(r.ngayPhat))})` : ''}`
         : /thử|beta/i.test(r.trangThai) ? 'thử' : /không được/i.test(r.trangThai) ? '–' : 'chờ';
-      const hang = (s) => (s.startsWith('✅') ? 3 : s === 'thử' ? 2 : s === 'chờ' ? 1 : 0);
-      if (hang(st) > hang(cu) || (st.startsWith('✅') && cu.startsWith('✅') && r.moiNhat && /Recovery/i.test(r.loai))) vm[k] = st;
+      const hang = (s) => (s.startsWith('✅') ? 4 : s.startsWith('🅿') ? 3 : s === 'thử' ? 2 : s === 'chờ' ? 1 : 0);
+      if (hang(st) > hang(cu) || (hang(st) === hang(cu) && hang(st) >= 3 && r.moiNhat && /Recovery/i.test(r.loai))) vm[k] = st;
     }
     if (r.link) {
       const url = bo(r.link);
       themLink({ ...tuUrl(url), ma, ban: bo(r.phienBan) || tuUrl(url).ban, vung: bo(r.vung) || tuUrl(url).vung,
-        loai: /fastboot/i.test(r.loai) ? 'Fastboot' : 'Recovery', url, moiNhat: !!r.moiNhat,
+        loai: /fastboot/i.test(r.loai) ? 'Fastboot' : 'Recovery', url, moiNhat: !!r.moiNhat, pilot,
         dl: r.dungLuongGB ? String(r.dungLuongGB.toFixed(1)).replace('.', ',') + ' GB' : '', ngay: dmy(bo(r.ngayPhat)), tenNguon: bo(r.may) });
     }
   }
@@ -141,33 +148,51 @@ const linkOk = link.filter((o) => o.ok);
 const theoMa = new Map();
 const ganMa = (c, m) => { const a = theoMa.get(c) || []; if (!a.includes(m)) a.push(m); theoMa.set(c, a); };
 for (const m of may) for (const c of m.ma) ganMa(c, m);
-if (jMay) for (const [ma, jm] of jMay) {
-  let ds = theoMa.get(ma) || ma.split('/').map((x) => theoMa.get(x.trim())).find(Boolean);
+// Dữ liệu Săn tin ghi theo từng máy: gói CN của REDMI Turbo 3 KHÔNG gắn vào POCO F6 dù cùng mã peridot.
+const gon = (t) => t.toLowerCase().replace(/\(.*?\)/g, '').replace(/\bplus\b/g, '+').replace(/\bchina\b|bản trung quốc/g, '').replace(/[^a-z0-9+]/g, '');
+const dsMa = (ma) => theoMa.get(ma) || ma.split('/').map((x) => theoMa.get(x.trim())).find(Boolean);
+const khopTen = (ds, ten) => {
+  const g = gon(ten);
+  const dung = ds.filter((m) => gon(m.ten) === g); if (dung.length) return dung;
+  return ds.filter((m) => m.ten.split(/\s*[\/,=]\s*|\(|\)/).some((p) => p.trim() && gon(p) === g));
+};
+const chonThe = (ma, ten) => {
+  const ds = dsMa(ma);
+  if (!ds) return null;
+  if (!ten) return ds;
+  const k = khopTen(ds, ten);
+  return k.length ? k : ds;
+};
+if (jMay) for (const [kk, jm] of jMay) {
+  const ma = jm.ma;
+  // máy có tên riêng trong dữ liệu (POCO M7 Pro 5G cùng mã với REDMI Note 14 5G) thì có thẻ riêng
+  let ds = dsMa(ma); if (ds && jm.ten) { const k = khopTen(ds, jm.ten); ds = k.length ? k : null; }
   const khong = jm.tt.every((t) => /không được/i.test(t));
   if (!ds) {
     const dk = jm.tt.find((t) => /dự kiến/i.test(t));
     const m = { ten: jm.ten, ma: [ma], nhom: khong ? 'khong' : '', lich: khong ? 'Không có tên trong lịch HyperOS 4' : (dk ? dk.replace('dự kiến', 'Dự kiến') : ''), vung: {}, han: '', kiem: '', banCuoi: '', android: '' };
     may.push(m); ganMa(ma, m); ds = [m];
   }
-  if (jVung.has(ma)) {
-    const vm = jVung.get(ma), thu = ['CN', 'MIXM', 'EU', 'IN', 'ID', 'RU', 'TW', 'TR'];
+  for (const m of ds) (m.khacJ ||= []).push(...jm.khac);
+  if (jVung.has(kk)) {
+    const vm = jVung.get(kk), thu = ['CN', 'MIXM', 'EU', 'IN', 'ID', 'RU', 'TW', 'TR'];
     const vs = Object.fromEntries(Object.entries(vm).sort((a, b) => (thu.indexOf(a[0]) + 99) % 99 - (thu.indexOf(b[0]) + 99) % 99));
     for (const m of ds) m.vung = { ...vs };
   }
 }
 for (const o of linkOk) {
-  let ds = theoMa.get(o.ma);
-  if (!ds) { // máy có link mà chưa có trong danh sách
+  let ds = o.cacTen?.length > 1 ? [...new Set(o.cacTen.flatMap((t) => chonThe(o.ma, t) || []))] : chonThe(o.ma, o.tenNguon);
+  if (!ds?.length) { // máy có link mà chưa có trong danh sách
     const m = { ten: o.tenNguon || o.ma, ma: [o.ma], nhom: '', lich: '', vung: {}, han: '', kiem: '' };
     may.push(m); ganMa(o.ma, m); ds = [m];
   }
   for (const m of ds) (m.link ||= []).push(o);
 }
 // tên khác cùng mã, để tìm "Turbo 3" ra cả POCO F6 và ngược lại
-for (const m of may) m.tenKhac = [...new Set(m.ma.flatMap((c) => (theoMa.get(c) || []).filter((x) => x !== m && x.ten !== m.ten).map((x) => x.ten)))];
+for (const m of may) m.tenKhac = [...new Set([...m.ma.flatMap((c) => (theoMa.get(c) || []).filter((x) => x !== m && x.ten !== m.ten).map((x) => x.ten)), ...(m.khacJ || [])])].filter((t) => gon(t) !== gon(m.ten));
 const trangThai = (m) => {
   if (m.nhom === 'khong') return 'khong';
-  if (m.link?.length || Object.values(m.vung).some((v) => v.includes('✅')) || /có sẵn HyperOS 4/i.test(m.lich)) return 'da-co';
+  if (m.link?.length || Object.values(m.vung).some((v) => /✅|🅿/.test(v)) || /có sẵn HyperOS 4/i.test(m.lich)) return 'da-co';
   if (Object.values(m.vung).some((v) => /thử/i.test(v))) return 'beta';
   return 'du-kien';
 };
@@ -180,8 +205,8 @@ may.sort((a, b) => thuTu[a.tt] - thuTu[b.tt] || (b.link?.length || 0) - (a.link?
 // ---------- 5. HTML ----------
 const nhanVung = (k, v) => {
   if (!v || v === '–') return '';
-  const lop = v.includes('✅') ? 'ok' : /thử/i.test(v) ? 'beta' : 'cho';
-  const chu = v.includes('✅') ? v.replace('✅', '').trim() : /thử/i.test(v) ? 'đang thử' : 'chờ';
+  const lop = v.includes('✅') ? 'ok' : v.includes('🅿') ? 'pilot' : /thử/i.test(v) ? 'beta' : 'cho';
+  const chu = v.includes('✅') ? v.replace('✅', '').trim() : v.includes('🅿') ? v.replace('🅿', '').trim() + ' · Mi Pilot' : /thử/i.test(v) ? 'đang thử' : 'chờ';
   return `<span class="vu ${lop}"><b>${esc(k)}</b> ${esc(chu)}</span>`;
 };
 const theMay = (m) => {
@@ -191,13 +216,13 @@ const theMay = (m) => {
   const phu = m.nhom === 'khong'
     ? `<p class="lich">Bản cuối: ${esc(m.banCuoi)} · Android ${esc(m.android)}${m.han ? ` · Vá bảo mật: ${esc(m.han)}` : ''}</p>`
     : (m.banHienTai || m.han ? `<p class="phu">${m.banHienTai ? `Bản mới nhất vùng chính: ${esc(m.banHienTai)}` : ''}${m.han ? ` · Vá bảo mật tới ${esc(m.han)}` : ''}</p>` : '');
-  const li = (o) => `<li><span class="rv">${esc(VUNG[o.vung] || o.vung)}${o.loai === 'Fastboot' ? ' <em>Fastboot</em>' : ''}</span><span class="rb">${esc(o.ban)}${o.dl ? ` · ${esc(o.dl)}` : ''}${o.ngay ? ` · ${esc(o.ngay)}` : ''}</span><a class="tai" href="${esc(o.url)}" rel="nofollow noopener" target="_blank">Tải</a></li>`;
+  const li = (o) => `<li><span class="rv">${esc(VUNG[o.vung] || o.vung)}${o.loai === 'Fastboot' ? ' <em>Fastboot</em>' : ''}${o.pilot ? ' <em class="pl" title="Đã có file, Xiaomi phát thử theo đợt">Mi Pilot</em>' : ''}</span><span class="rb">${esc(o.ban)}${o.dl ? ` · ${esc(o.dl)}` : ''}${o.ngay ? ` · ${esc(o.ngay)}` : ''}</span><a class="tai" href="${esc(o.url)}" rel="nofollow noopener" target="_blank">Tải</a></li>`;
   const moi = (m.link || []).filter((o) => o.moiNhat !== false);
   const cu = (m.link || []).filter((o) => o.moiNhat === false);
   const links = (moi.length ? `<ul class="rom">${moi.map(li).join('')}</ul>` : '')
     + (cu.length ? `<details class="cu"><summary>Bản cũ hơn (${cu.length})</summary><ul class="rom">${cu.map(li).join('')}</ul></details>` : '');
   const tim = `${m.ten} ${m.ma.join(' ')} ${m.tenKhac.join(' ')}`.toLowerCase();
-  const khac = m.tenKhac.length ? `<p class="phu">Cùng mã máy với: ${esc(m.tenKhac.join(', '))} (dùng chung gói ROM)</p>` : '';
+  const khac = m.tenKhac.length ? `<p class="phu">Cùng mã máy với: ${esc(m.tenKhac.join(', '))}. Gói mỗi vùng khác nhau: chỉ cài gói đúng đuôi vùng của máy bạn.</p>` : '';
   const chuaCo = !m.link?.length && m.nhom !== 'khong' ? `<p class="chua">Chưa có file tải. 8TEK thêm link khi Xiaomi phát gói.</p>` : '';
   return `<article class="may" data-dong="${m.dong}" data-tt="${m.tt}" data-tim="${esc(tim)}">
   <header><h3>${esc(m.ten)}</h3><span class="tt ${ttLop}">${ttTen}</span></header>
@@ -259,6 +284,7 @@ const html = `<!DOCTYPE html>
 .rv{font-weight:700;font-size:14.5px}.rb{grid-column:1;font-size:13px;color:var(--muted);word-break:break-all}
 .tai{grid-row:1 / span 2;grid-column:2;font-weight:800;font-size:14px;text-decoration:none;background:var(--lime);color:var(--bg);padding:9px 16px;border-radius:999px}
 .rv em{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--line);margin-left:4px}
+.vu.pilot{border-color:#5ab4ff;color:#bfe1ff}.rv em.pl{background:#1d4f86;color:#d8ecff}
 .chua{margin-top:10px;font-size:14px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.05);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
 .cu{margin-top:6px}.cu summary{cursor:pointer;font-size:13.5px;color:var(--muted);padding:6px 0}
 .rong{display:none;text-align:center;color:var(--muted);padding:30px}
@@ -317,7 +343,7 @@ ${may.map(theMay).join('\n')}
 
   <h2>Đọc bảng thế nào?</h2>
   <ul>
-    <li><b>Đã có</b>: ít nhất một vùng đã có bản HyperOS 4 chính thức trên máy chủ Xiaomi. <b>Đang thử</b>: chỉ có bản Beta / Mi Pilot. <b>Dự kiến</b>: có tên trong lịch Xiaomi công bố, chưa có bản. <b>Không có tên</b>: không nằm trong lịch nào.</li>
+    <li><b>Đã có</b>: ít nhất một vùng đã có bản HyperOS 4 chính thức trên máy chủ Xiaomi. <b>Đang thử</b>: chỉ có bản Beta, chưa có file. Nhãn xanh <b>Mi Pilot</b>: đã có file tải nhưng Xiaomi mới phát thử theo đợt, máy có thể chưa tự báo cập nhật. <b>Dự kiến</b>: có tên trong lịch Xiaomi công bố, chưa có bản. <b>Không có tên</b>: không nằm trong lịch nào.</li>
     <li>Nhãn vùng: CN Trung Quốc, MIXM quốc tế, EU châu Âu, IN Ấn Độ, ID Indonesia, RU Nga, TW Đài Loan, TR Thổ Nhĩ Kỳ.</li>
     <li>Link đều là <b>gói đầy đủ (Recovery ROM)</b> trên máy chủ Xiaomi, cài bằng "Chọn gói cập nhật" như video tập 30. 10 ký tự cuối tên file là đầu mã MD5 để so sau khi tải.</li>
     <li>Nhiều gói quốc tế Xiaomi mới phát cho nhóm thử trước: không nằm trong nhóm thì có thể báo lỗi flash, chờ máy tự nhận qua Cài đặt → Cập nhật.</li>
