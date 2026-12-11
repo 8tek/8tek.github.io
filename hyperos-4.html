@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Danh sách máy Xiaomi, REDMI, POCO lên HyperOS 4 + link ROM (12/2026) – 8TEK</title>
+<meta name="description" content="Máy Xiaomi, REDMI, POCO nào được lên HyperOS 4, vùng nào đã có bản chính thức, link tải gói ROM đầy đủ trên máy chủ Xiaomi. Cập nhật 11/12/2026.">
+<link rel="canonical" href="https://8tek.net/hyperos-4.html">
+<link rel="icon" href="/assets/logo.png">
+<meta property="og:title" content="Danh sách máy lên HyperOS 4 + link ROM – 8TEK">
+<meta property="og:description" content="Tra máy Xiaomi, REDMI, POCO lên HyperOS 4, kèm link gói ROM chính hãng từng vùng.">
+<meta property="og:image" content="https://8tek.net/assets/logo.png">
+<meta property="og:url" content="https://8tek.net/hyperos-4.html">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.os4{max-width:980px;margin:0 auto;padding:40px 18px 24px}
+.os4 h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:10px 0 8px}
+.os4 .meta{color:var(--muted);margin-bottom:18px}
+.canh{background:#3a1215;border:2px solid #ff5a4d;border-radius:16px;padding:14px 18px;margin:16px 0;font-size:16px;line-height:1.5}
+.canh b{color:#ffb4ad}
+.hd{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.so4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.so4 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.so4 b{display:block;font-size:26px;font-weight:900}.so4 small{color:var(--muted);font-size:13px}
+.loc{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.loc input{width:100%;font:inherit;font-size:17px;padding:12px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:inherit}
+.loc input:focus{outline:none;border-color:var(--lime)}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nut button{font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
+.nut button[aria-pressed="true"]{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+.nut .vach{width:1px;background:var(--line);margin:0 4px}
+#ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
+.may{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.may[hidden]{display:none}
+.may header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.may h3{font-size:18px;line-height:1.25;margin:0}
+.tt{flex:none;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tt.ok{background:var(--lime);color:var(--bg)}.tt.beta{background:#ffd34d;color:#16161a}.tt.cho{background:var(--cyan);color:var(--bg)}.tt.khong{background:#4a5160;color:#e6e9f0}
+.ma{font-size:13.5px;color:var(--muted);margin:6px 0}.ma code{font-size:13px}
+.lich,.phu{font-size:14px;color:var(--muted);margin:6px 0}
+.vungs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.vu{font-size:12.5px;padding:2px 8px;border-radius:8px;border:1px solid var(--line)}
+.vu.ok{border-color:var(--lime)}.vu.beta{border-color:#ffd34d}.vu.cho{opacity:.65}
+.rom{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.rom li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.rv{font-weight:700;font-size:14.5px}.rb{grid-column:1;font-size:13px;color:var(--muted);word-break:break-all}
+.tai{grid-row:1 / span 2;grid-column:2;font-weight:800;font-size:14px;text-decoration:none;background:var(--lime);color:var(--bg);padding:9px 16px;border-radius:999px}
+.rong{display:none;text-align:center;color:var(--muted);padding:30px}
+@media (max-width:640px){.so4{grid-template-columns:repeat(2,1fr)}#ds{grid-template-columns:1fr}.nut{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.nut button{flex:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="Logo 8TEK"><span>8<b>TEK</b></span></a>
+  <nav class="nav">
+    <a href="/hyperos-4.html">HyperOS 4</a>
+    <a href="/#bai-viet">Bài viết</a>
+    <a class="btn lime" href="https://www.youtube.com/@8tek-net?sub_confirmation=1" target="_blank" rel="noopener">▶ Đăng ký kênh</a>
+  </nav>
+</div></header>
+
+<main class="os4">
+  <span class="tag">Cập nhật phần mềm</span> <span class="tag c">HyperOS 4</span>
+  <h1>Danh sách máy Xiaomi, REDMI, POCO lên HyperOS 4 (kèm link ROM)</h1>
+  <p class="meta">8TEK · Cập nhật <b>11/12/2026</b> · 195 máy · 52 link gói ROM đã kiểm (máy chủ trả về đúng file).</p>
+
+  <div class="canh">⚠️ <b>Nếu báo lỗi flash thì chờ bản sau, kể cả máy nội địa Trung (CNXM).</b> Câu "Không thể xác minh bản cập nhật / không thể flash bản ROM này" nghĩa là máy chưa tới đợt, không phải file hỏng. Chỉ cài gói <b>cùng đuôi</b> với máy (xem Cài đặt → Thông tin điện thoại → phiên bản HyperOS): máy CNXM cài gói CNXM, MIXM cài MIXM. Khác đuôi máy sẽ từ chối, không đổi vùng được bằng cách này.</div>
+
+  <div class="hd">
+    <a class="btn lime" href="https://www.youtube.com/shorts/VcByLSeppDQ" target="_blank" rel="noopener">▶ Cách cập nhật thủ công (tập 30)</a>
+    <a class="btn ghost" href="https://youtu.be/HLlv8cqG8uQ" target="_blank" rel="noopener">▶ Lên HyperOS 4 bị lag, hao pin: 5 việc nên làm (tập 34)</a>
+  </div>
+
+  <div class="so4">
+    <div><b>99</b><small>Đã có bản chính thức</small></div>
+    <div><b>13</b><small>Đang thử (beta)</small></div>
+    <div><b>31</b><small>Dự kiến (có tên trong lịch)</small></div>
+    <div><b>52</b><small>Không có tên</small></div>
+  </div>
+
+  <div class="loc">
+    <input id="tim" type="search" placeholder="Tìm tên máy hoặc mã máy, vd: Redmi Note 14, houji" aria-label="Tìm tên máy hoặc mã máy" autocomplete="off">
+    <div class="nut" role="group" aria-label="Lọc">
+      <button type="button" data-dong="tat-ca" aria-pressed="true">Tất cả</button>
+      <button type="button" data-dong="xiaomi" aria-pressed="false">Xiaomi</button>
+      <button type="button" data-dong="redmi" aria-pressed="false">REDMI</button>
+      <button type="button" data-dong="poco" aria-pressed="false">POCO</button>
+      <span class="vach"></span>
+      <button type="button" data-tt="tat-ca" aria-pressed="true">Mọi trạng thái</button>
+      <button type="button" data-tt="da-co" aria-pressed="false">Đã có</button>
+      <button type="button" data-tt="beta" aria-pressed="false">Beta</button>
+      <button type="button" data-tt="du-kien" aria-pressed="false">Dự kiến</button>
+      <button type="button" data-tt="khong" aria-pressed="false">Không có tên</button>
+    </div>
+  </div>
+
+  <div id="ds">
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 15 dada">
+  <header><h3>Xiaomi 15</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>dada</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.5 (11/11)</span><span class="vu ok"><b>MIXM</b> 4.0.1 (02/12)</span><span class="vu ok"><b>EU</b> 4.0.8 (18/11)</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu ok"><b>ID</b> 4.0.1 (02/12)</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.1.0.XOCMIXM · Vá bảo mật tới 03/2031</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.5.0.XOCCNXM · 8,2 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.5.0.XOCCNXM/dada-ota_full-OS4.0.5.0.XOCCNXM-user-17.0-58e6178eac.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Châu Âu (EUXM)</span><span class="rb">OS4.0.8.0.XOCEUXM · 8,2 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.8.0.XOCEUXM/dada_eea_global-ota_full-OS4.0.8.0.XOCEUXM-user-17.0-be0cdec0af.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Indonesia (IDXM)</span><span class="rb">OS4.0.1.0.XOCIDXM · 8,2 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.1.0.XOCIDXM/dada_id_global-ota_full-OS4.0.1.0.XOCIDXM-user-17.0-122e8aab7d.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.1.0.XOCMIXM · 8,2 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.1.0.XOCMIXM/dada_global-ota_full-OS4.0.1.0.XOCMIXM-user-17.0-d951b15d84.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 17 pudding">
+  <header><h3>Xiaomi 17</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>pudding</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN 15/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.6 (14/10)</span><span class="vu ok"><b>MIXM</b> 4.0.4 (16/11)</span><span class="vu ok"><b>EU</b> 4.0.3 (12/11)</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.4.0.XPCMIXM · Vá bảo mật tới 02/2032</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.6.0.XPCCNXM · 7,9 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.6.0.XPCCNXM/pudding-ota_full-OS4.0.6.0.XPCCNXM-user-17.0-5d79a7942c.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Châu Âu (EUXM)</span><span class="rb">OS4.0.3.0.XPCEUXM · 8,0 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.3.0.XPCEUXM/pudding_eea_global-ota_full-OS4.0.3.0.XPCEUXM-user-17.0-b53d935516.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.4.0.XPCMIXM · 7,9 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.4.0.XPCMIXM/pudding_global-ota_full-OS4.0.4.0.XPCMIXM-user-17.0-2e9b7e616b.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 17 ultra nezha">
+  <header><h3>Xiaomi 17 Ultra</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>nezha</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN 15/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.7 (14/10)</span><span class="vu ok"><b>MIXM</b> 4.0.3 (12/11)</span><span class="vu ok"><b>EU</b> 4.0.3 (12/11)</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.3.0.XPAMIXM · Vá bảo mật tới 02/2032</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.7.0.XPACNXM · 9,8 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.7.0.XPACNXM/nezha-ota_full-OS4.0.7.0.XPACNXM-user-17.0-5d0985edfa.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Châu Âu (EUXM)</span><span class="rb">OS4.0.3.0.XPAEUXM · 9,2 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.3.0.XPAEUXM/nezha_eea_global-ota_full-OS4.0.3.0.XPAEUXM-user-17.0-b2be8f6dfd.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.3.0.XPAMIXM · 9,1 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.3.0.XPAMIXM/nezha_global-ota_full-OS4.0.3.0.XPAMIXM-user-17.0-2e168bcc48.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco c85 5g tornado">
+  <header><h3>POCO C85 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>tornado</code> · POCO</p>
+  <p class="lich">Chưa rõ (bản Ấn Độ, không có trong lịch QT)</p><div class="vungs"><span class="vu cho"><b>IN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.310.0.WPOINXM · Vá bảo mật tới còn, chưa ghi hạn</p><ul class="rom"><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.8.0.XPOMIXM · 5,6 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.8.0.XPOMIXM/tornado_global-ota_full-OS4.0.8.0.XPOMIXM-user-17.0-2e65cd863e.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.6.0.XPOMIXM · 5,6 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.6.0.XPOMIXM/tornado_global-ota_full-OS4.0.6.0.XPOMIXM-user-17.0-b4e6289cfb.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco f7 pro zorn">
+  <header><h3>POCO F7 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>zorn</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.2 (26/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XOKMIXM · Vá bảo mật tới 03/2031</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.5.0.XOKCNXM · 7,3 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.5.0.XOKCNXM/zorn-ota_full-OS4.0.5.0.XOKCNXM-user-17.0-ecda0c34a8.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.2.0.XOKMIXM · 6,5 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.2.0.XOKMIXM/zorn_global-ota_full-OS4.0.2.0.XOKMIXM-user-17.0-37e2e86fdf.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco m8 5g kunzite">
+  <header><h3>POCO M8 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>kunzite</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.8 (18/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.8.0.XPQMIXM · Vá bảo mật tới 01/2032</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.2.0.XPQCNXM · 5,8 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.2.0.XPQCNXM/kunzite-ota_full-OS4.0.2.0.XPQCNXM-user-17.0-296e040824.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.8.0.XPQMIXM · 5,4 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.8.0.XPQMIXM/kunzite_global-ota_full-OS4.0.8.0.XPQMIXM-user-17.0-b75a5b0504.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco m8 power 5g mist">
+  <header><h3>POCO M8 Power 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>mist</code> · POCO</p>
+  <p class="lich">Chưa rõ (không có trong lịch)</p><div class="vungs"><span class="vu beta"><b>MIXM</b> đang thử</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.307.0.WPUINXM · Vá bảo mật tới còn, chưa ghi hạn</p><ul class="rom"><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.8.0.XPUMIXM · 5,2 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.8.0.XPUMIXM/mist_global-ota_full-OS4.0.8.0.XPUMIXM-user-17.0-3695aedf1f.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.5.0.XPUMIXM · 5,2 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.5.0.XPUMIXM/mist_global-ota_full-OS4.0.5.0.XPUMIXM-user-17.0-7893868733.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco x7 pro rodin">
+  <header><h3>POCO X7 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>rodin</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu ok"><b>EU</b> 4.0.1 (15/11)</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WOJMIXM · Vá bảo mật tới 01/2029</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.5.0.XOJCNXM · 7,5 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.5.0.XOJCNXM/rodin-ota_full-OS4.0.5.0.XOJCNXM-user-17.0-ca8be63449.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Châu Âu (EUXM)</span><span class="rb">OS4.0.1.0.XOJEUXM · 6,8 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.1.0.XOJEUXM/rodin_eea_global-ota_full-OS4.0.1.0.XOJEUXM-user-17.0-2687b032ac.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco x8 iolite">
+  <header><h3>POCO X8</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>iolite</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.7 (18/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.7.0.XDQMIXM · Vá bảo mật tới 09/2032</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.2.0.XDQCNXM · 5,9 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.2.0.XDQCNXM/iolite-ota_full-OS4.0.2.0.XDQCNXM-user-17.0-26abadf286.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.7.0.XDQMIXM · 5,5 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.7.0.XDQMIXM/iolite_global-ota_full-OS4.0.7.0.XDQMIXM-user-17.0-aeb4eb45fb.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi note 15 pro 5g lapis">
+  <header><h3>REDMI Note 15 Pro 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>lapis</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN ≤30/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.2 (27/11)</span><span class="vu ok"><b>MIXM</b> 4.0.11 (18/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.11.0.XPPMIXM · Vá bảo mật tới 01/2032</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.2.0.XPPCNXM · 7,3 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.2.0.XPPCNXM/lapis-ota_full-OS4.0.2.0.XPPCNXM-user-17.0-85d531fb54.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.11.0.XPPMIXM · 6,6 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.11.0.XPPMIXM/lapis_global-ota_full-OS4.0.11.0.XPPMIXM-user-17.0-0559620a38.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 17t chagall">
+  <header><h3>Xiaomi 17T</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>chagall</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN ≤31/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.6 (21/10)</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu ok"><b>EU</b> 4.0.8 (15/11)</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.309.0.WPTMIXM · Vá bảo mật tới 05/2032</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.6.0.XPTCNXM · 8,2 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.6.0.XPTCNXM/chagall-ota_full-OS4.0.6.0.XPTCNXM-user-17.0-2281de9a8f.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Châu Âu (EUXM)</span><span class="rb">OS4.0.8.0.XPTEUXM · 7,5 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.8.0.XPTEUXM/chagall_eea_global-ota_full-OS4.0.8.0.XPTEUXM-user-17.0-b8b15216d9.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 17t pro warhol">
+  <header><h3>Xiaomi 17T Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>warhol</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN ≤31/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.6 (21/10)</span><span class="vu ok"><b>MIXM</b> 4.0.6 (15/11)</span><span class="vu ok"><b>EU</b> 4.0.1 (16/11)</span><span class="vu ok"><b>ID</b> 4.0.1 (02/12)</span><span class="vu ok"><b>RU</b> 4.0.1 (02/12)</span><span class="vu ok"><b>TW</b> 4.0.1 (02/12)</span><span class="vu ok"><b>TR</b> 4.0.1 (02/12)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.6.0.XPSMIXM · Vá bảo mật tới 05/2032</p><ul class="rom"><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.6.0.XPSMIXM · 7,7 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.6.0.XPSMIXM/warhol_global-ota_full-OS4.0.6.0.XPSMIXM-user-17.0-e67e85745b.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.5.0.XPSMIXM · 7,7 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.5.0.XPSMIXM/warhol_global-ota_full-OS4.0.5.0.XPSMIXM-user-17.0-8eb951256b.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi pad 8 pro piano">
+  <header><h3>Xiaomi Pad 8 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>piano</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN 15/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.6 (14/10)</span><span class="vu beta"><b>MIXM</b> đang thử</span><span class="vu ok"><b>EU</b> 4.0.9 (19/11)</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WPYMIXM · Vá bảo mật tới 03/2032</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.6.0.XPYCNXM · 9,6 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.6.0.XPYCNXM/piano-ota_full-OS4.0.6.0.XPYCNXM-user-17.0-96dbee09b8.zip" rel="nofollow noopener" target="_blank">Tải</a></li><li><span class="rv">Châu Âu (EUXM)</span><span class="rb">OS4.0.9.0.XPYEUXM · 7,2 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.9.0.XPYEUXM/piano_eea_global-ota_full-OS4.0.9.0.XPYEUXM-user-17.0-46a1fae206.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco c85 dew">
+  <header><h3>POCO C85</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>dew</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.8 (20/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.8.0.XBNMIXM · Vá bảo mật tới 08/2031</p><ul class="rom"><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.8.0.XBNMIXM · 5,1 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.8.0.XBNMIXM/dew_global-ota_full-OS4.0.8.0.XBNMIXM-user-17.0-bff6fad64d.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco c95 pro leedsa">
+  <header><h3>POCO C95 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>leedsa</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.5 (22/11)</span><span class="vu ok"><b>EU</b> 4.0.1 (07/12)</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.5.0.XDTMIXM · Vá bảo mật tới 10/2032</p><ul class="rom"><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.5.0.XDTMIXM · 5,2 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.5.0.XDTMIXM/leedsa_global-ota_full-OS4.0.5.0.XDTMIXM-user-17.0-28a4430dca.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco f6 peridot">
+  <header><h3>POCO F6</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>peridot</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WNPMIXM · Vá bảo mật tới 05/2028</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.3.0.XNPCNXM · 6,9 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.3.0.XNPCNXM/peridot-ota_full-OS4.0.3.0.XNPCNXM-user-17.0-dd2f5f9e8d.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco f6 pro vermeer">
+  <header><h3>POCO F6 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>vermeer</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.306.0.WNKMIXM · Vá bảo mật tới 05/2028</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.2.0.XNKCNXM · 7,3 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.2.0.XNKCNXM/vermeer-ota_full-OS4.0.2.0.XNKCNXM-user-17.0-089177a947.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco f9 ultra songyuan">
+  <header><h3>POCO F9 Ultra</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>songyuan</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.2 (20/11)</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XGNMIXM · Vá bảo mật tới 09/2032</p><ul class="rom"><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.2.0.XGNMIXM · 8,6 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.2.0.XGNMIXM/songyuan_global-ota_full-OS4.0.2.0.XGNMIXM-user-17.0-052b4597c0.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco m8x 5g steppe">
+  <header><h3>POCO M8x 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>steppe</code> · POCO</p>
+  <p class="lich">Chưa rõ (bản Ấn Độ, không có trong lịch QT)</p><div class="vungs"><span class="vu beta"><b>IN</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.305.0.WAVINXM · Vá bảo mật tới còn, chưa ghi hạn</p><ul class="rom"><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.6.0.XAVMIXM · 5,0 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.6.0.XAVMIXM/steppe_global-ota_full-OS4.0.6.0.XAVMIXM-user-17.0-6882c11e4c.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco x6 pro 5g duchamp">
+  <header><h3>POCO X6 Pro 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>duchamp</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.10.0.WNLMIXM · Vá bảo mật tới 01/2028</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.1.0.XNLCNXM · 6,8 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.1.0.XNLCNXM/duchamp-ota_full-OS4.0.1.0.XNLCNXM-user-17.0-615c5c10a4.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco x8 power brussels">
+  <header><h3>POCO X8 Power</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>brussels</code> · POCO</p>
+  <p class="lich">Chưa rõ (không có trong lịch)</p><div class="vungs"><span class="vu beta"><b>MIXM</b> đang thử</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WDRINXM · Vá bảo mật tới còn, chưa ghi hạn</p><ul class="rom"><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.8.0.XDRMIXM · 6,0 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.8.0.XDRMIXM/brussels_global-ota_full-OS4.0.8.0.XDRMIXM-user-17.0-6e9180ab0e.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco x8 pro klee">
+  <header><h3>POCO X8 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>klee</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu ok"><b>EU</b> 4.0.8 (15/11)</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.309.0.WPJMIXM · Vá bảo mật tới 03/2032</p><ul class="rom"><li><span class="rv">Châu Âu (EUXM)</span><span class="rb">OS4.0.8.0.XPJEUXM · 7,1 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.8.0.XPJEUXM/klee_eea_global-ota_full-OS4.0.8.0.XPJEUXM-user-17.0-43ceacf96c.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k70 pro manet">
+  <header><h3>REDMI K70 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>manet</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.2 (07/12)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XNMCNXM · Vá bảo mật tới còn, chưa ghi hạn</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.2.0.XNMCNXM · 7,0 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.2.0.XNMCNXM/manet-ota_full-OS4.0.2.0.XNMCNXM-user-17.0-2cb390af38.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k70 ultra rothko">
+  <header><h3>REDMI K70 Ultra</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>rothko</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.2 (07/12)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XNNCNXM · Vá bảo mật tới còn, chưa ghi hạn</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.2.0.XNNCNXM · 7,1 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.2.0.XNNCNXM/rothko-ota_full-OS4.0.2.0.XNNCNXM-user-17.0-725a316518.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi note 14 pro 4g obsidian">
+  <header><h3>REDMI Note 14 Pro 4G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>obsidian</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.2 (04/12)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XOFMIXM · Vá bảo mật tới 01/2029</p><ul class="rom"><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.2.0.XOFMIXM · 5,5 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.2.0.XOFMIXM/obsidian_global-ota_full-OS4.0.2.0.XOFMIXM-user-17.0-3ebc6443df.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi note 15 4g spinel">
+  <header><h3>REDMI Note 15 4G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>spinel</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.8 (27/11)</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.8.0.XPGMIXM · Vá bảo mật tới 01/2032</p><ul class="rom"><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.8.0.XPGMIXM · 6,1 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.8.0.XPGMIXM/spinel_global-ota_full-OS4.0.8.0.XPGMIXM-user-17.0-d019887261.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi note 15 pro 4g charoite">
+  <header><h3>REDMI Note 15 Pro 4G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>charoite</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.9 (18/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.9.0.XPFMIXM · Vá bảo mật tới 01/2032</p><ul class="rom"><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.9.0.XPFMIXM · 6,1 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.9.0.XPFMIXM/charoite_global-ota_full-OS4.0.9.0.XPFMIXM-user-17.0-13c3410d55.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi note 17 4g zephyr">
+  <header><h3>REDMI Note 17 4G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>zephyr</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.4 (18/11)</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.4.0.XBUMIXM · Vá bảo mật tới 08/2032</p><ul class="rom"><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.4.0.XBUMIXM · 5,4 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.4.0.XBUMIXM/zephyr_global-ota_full-OS4.0.4.0.XBUMIXM-user-17.0-786e0fdc10.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 14 houji">
+  <header><h3>Xiaomi 14</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>houji</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T12, CN T12</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.2 (01/12)</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.305.0.WNCMIXM · Vá bảo mật tới 02/2029</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.2.0.XNCCNXM · 6,4 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.2.0.XNCCNXM/houji-ota_full-OS4.0.2.0.XNCCNXM-user-17.0-967212a3b0.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 14 pro ti satellite shennong">
+  <header><h3>Xiaomi 14 Pro Ti Satellite</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>shennong</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.2 (01/12)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XNBCNXM · Vá bảo mật tới 02/2029</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.2.0.XNBCNXM · 6,5 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.2.0.XNBCNXM/shennong-ota_full-OS4.0.2.0.XNBCNXM-user-17.0-5f60e1d828.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 14 ultra aurora">
+  <header><h3>Xiaomi 14 Ultra</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>aurora</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T12, CN T12</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.2 (01/12)</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.305.0.WNAMIXM · Vá bảo mật tới 03/2029</p><ul class="rom"><li><span class="rv">Trung Quốc (CNXM)</span><span class="rb">OS4.0.2.0.XNACNXM · 7,8 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.2.0.XNACNXM/aurora-ota_full-OS4.0.2.0.XNACNXM-user-17.0-738eed61aa.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 14t degas">
+  <header><h3>Xiaomi 14T</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>degas</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu ok"><b>EU</b> 4.0.2 (01/12)</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.310.0.WNEMIXM · Vá bảo mật tới 09/2029</p><ul class="rom"><li><span class="rv">Châu Âu (EUXM)</span><span class="rb">OS4.0.2.0.XNEEUXM · 6,5 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.2.0.XNEEUXM/degas_eea_global-ota_full-OS4.0.2.0.XNEEUXM-user-17.0-bdf04f57d5.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 15 ultra xuanyuan">
+  <header><h3>Xiaomi 15 Ultra</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>xuanyuan</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.5 (11/11)</span><span class="vu ok"><b>MIXM</b> 4.0.1 (02/12)</span><span class="vu ok"><b>EU</b> 4.0.8 (19/11)</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu beta"><b>TW</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.1.0.XOAMIXM · Vá bảo mật tới 03/2031</p><ul class="rom"><li><span class="rv">Quốc tế (MIXM)</span><span class="rb">OS4.0.1.0.XOAMIXM · 8,9 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.1.0.XOAMIXM/xuanyuan_global-ota_full-OS4.0.1.0.XOAMIXM-user-17.0-9012583f77.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 15t goya">
+  <header><h3>Xiaomi 15T</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>goya</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu ok"><b>EU</b> 4.0.5 (03/12)</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WOEMIXM · Vá bảo mật tới 09/2031</p><ul class="rom"><li><span class="rv">Châu Âu (EUXM)</span><span class="rb">OS4.0.5.0.XOEEUXM · 7,0 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.5.0.XOEEUXM/goya_eea_global-ota_full-OS4.0.5.0.XOEEUXM-user-17.0-27f67ea9b3.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 15t pro klimt">
+  <header><h3>Xiaomi 15T Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>klimt</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu ok"><b>EU</b> 4.0.7 (03/12)</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.337.0.XOSMIXM · Vá bảo mật tới 09/2031</p><ul class="rom"><li><span class="rv">Châu Âu (EUXM)</span><span class="rb">OS4.0.7.0.XOSEUXM · 7,3 GB</span><a class="tai" href="https://cdnorg.d.miui.com/OS4.0.7.0.XOSEUXM/klimt_eea_global-ota_full-OS4.0.7.0.XOSEUXM-user-17.0-fdeced3d39.zip" rel="nofollow noopener" target="_blank">Tải</a></li></ul>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco f7 onyx">
+  <header><h3>POCO F7</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>onyx</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.2 (26/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XOLMIXM · Vá bảo mật tới 06/2031</p>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco f7 ultra miro">
+  <header><h3>POCO F7 Ultra</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>miro</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.3 (02/12)</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.3.0.XOMMIXM · Vá bảo mật tới 03/2031</p>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco f8 pro annibale">
+  <header><h3>POCO F8 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>annibale</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.6 (03/11)</span><span class="vu ok"><b>EU</b> 4.0.2 (15/11)</span><span class="vu ok"><b>ID</b> 4.0.2 (15/11)</span><span class="vu ok"><b>RU</b> 4.0.2 (20/11)</span><span class="vu ok"><b>TW</b> 4.0.2 (15/11)</span><span class="vu ok"><b>TR</b> 4.0.2 (26/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.6.0.XPKMIXM · Vá bảo mật tới 11/2031</p>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco f8 ultra myron">
+  <header><h3>POCO F8 Ultra</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>myron</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.2 (12/11)</span><span class="vu ok"><b>EU</b> 4.0.3 (03/11)</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu ok"><b>TW</b> 4.0.1 (02/12)</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XPMMIXM · Vá bảo mật tới 11/2031</p>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco f9 pro athens">
+  <header><h3>POCO F9 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>athens</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.3 (18/11)</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.3.0.XPIMIXM · Vá bảo mật tới 09/2032</p>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco m8 pro 5g flourite">
+  <header><h3>POCO M8 Pro 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>flourite</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu ok"><b>EU</b> 4.0.9 (19/11)</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.308.0.WPRMIXM · Vá bảo mật tới 01/2032</p>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco pad m1 flute">
+  <header><h3>POCO Pad M1</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>flute</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu ok"><b>EU</b> 4.0.2 (30/11)</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WPWMIXM · Vá bảo mật tới 09/2032</p>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco pad x1 uke">
+  <header><h3>POCO Pad X1</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>uke</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu ok"><b>EU</b> 4.0.1 (27/11)</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.305.0.WOZMIXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="poco" data-tt="da-co" data-tim="poco x8 pro max dash">
+  <header><h3>POCO X8 Pro Max</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>dash</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.2 (30/11)</span><span class="vu ok"><b>EU</b> 4.0.7 (19/11)</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XPLMIXM · Vá bảo mật tới 03/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi 15c (4g) dew">
+  <header><h3>REDMI 15C (4G)</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>dew</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.8 (20/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.8.0.XBNMIXM · Vá bảo mật tới 08/2031</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi 15c 5g tornado">
+  <header><h3>REDMI 15C 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>tornado</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.8 (22/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.8.0.XPOMIXM · Vá bảo mật tới 09/2031</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi 17 (4g) leedsa">
+  <header><h3>REDMI 17 (4G)</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>leedsa</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.5 (22/11)</span><span class="vu ok"><b>EU</b> 4.0.1 (07/12)</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.5.0.XDTMIXM · Vá bảo mật tới 08/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi 17 5g steppe">
+  <header><h3>REDMI 17 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>steppe</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span><span class="vu ok"><b>MIXM</b> 4.0.6 (20/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.6.0.XAVMIXM · Vá bảo mật tới 08/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi 17c 5g tornado">
+  <header><h3>REDMI 17C 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>tornado</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.8 (22/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.8.0.XPOMIXM · Vá bảo mật tới 08/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k pad turner">
+  <header><h3>REDMI K Pad</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>turner</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.4 (06/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.4.0.XAOCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k pad 2 yili">
+  <header><h3>REDMI K Pad 2</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>yili</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN ≤31/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.4 (21/10)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.4.0.XAKCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k70 vermeer">
+  <header><h3>REDMI K70</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>vermeer</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.2 (07/12)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XNKCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k70e duchamp">
+  <header><h3>REDMI K70E</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>duchamp</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.1 (07/12)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.1.0.XNLCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k80 zorn">
+  <header><h3>REDMI K80</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>zorn</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.5 (06/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.5.0.XOKCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k80 pro miro">
+  <header><h3>REDMI K80 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>miro</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.4 (06/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.4.0.XOMCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k80 ultra dali">
+  <header><h3>REDMI K80 Ultra</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>dali</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.4 (11/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.4.0.XONCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k90 annibale">
+  <header><h3>REDMI K90</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>annibale</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN 15/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.7 (17/10)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.7.0.XPKCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k90 max prague">
+  <header><h3>REDMI K90 Max</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>prague</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN ≤31/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.6 (21/10)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.6.0.XAACNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k90 pro max myron">
+  <header><h3>REDMI K90 Pro Max</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>myron</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN 15/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.8 (14/10)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.8.0.XPMCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k90 ultra warsaw">
+  <header><h3>REDMI K90 Ultra</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>warsaw</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN ≤31/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.11 (15/10)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.11.0.XHPCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k100 warsaw">
+  <header><h3>REDMI K100</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>warsaw</code> · REDMI</p>
+  <p class="lich">Máy mới, có sẵn HyperOS 4</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.11 (15/10)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.11.0.XHPCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k100 pro athens">
+  <header><h3>REDMI K100 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>athens</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN 15/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.7 (14/10)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.7.0.XPICNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi k100 pro max songyuan">
+  <header><h3>REDMI K100 Pro Max</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>songyuan</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN 15/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.9 (14/10)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.9.0.XGNCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi note 14s emerald">
+  <header><h3>REDMI Note 14S</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>emerald</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.1 (03/12)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.1.0.XFOMIXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi note 15 5g kunzite">
+  <header><h3>REDMI Note 15 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>kunzite</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN ≤30/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.2 (27/11)</span><span class="vu ok"><b>MIXM</b> 4.0.8 (18/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.8.0.XPQMIXM · Vá bảo mật tới 01/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi note 15 pro+ 5g flourite">
+  <header><h3>REDMI Note 15 Pro+ 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>flourite</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN ≤30/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.1 (27/11)</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu ok"><b>EU</b> 4.0.9 (19/11)</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.308.0.WPRMIXM · Vá bảo mật tới 01/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi note 17 5g mist">
+  <header><h3>REDMI Note 17 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>mist</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN ≤30/11</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span><span class="vu ok"><b>MIXM</b> 4.0.8 (23/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.8.0.XPUMIXM · Vá bảo mật tới 08/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi note 17 pro 5g iolite">
+  <header><h3>REDMI Note 17 Pro 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>iolite</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN ≤30/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.2 (27/11)</span><span class="vu ok"><b>MIXM</b> 4.0.7 (18/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.7.0.XDQMIXM · Vá bảo mật tới 08/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi note 17 pro max 5g brussels">
+  <header><h3>REDMI Note 17 Pro Max 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>brussels</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.8 (19/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.8.0.XDRMIXM · Vá bảo mật tới 09/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi pad 2 pro flute">
+  <header><h3>REDMI Pad 2 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>flute</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN ≤30/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.5 (30/11)</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu ok"><b>EU</b> 4.0.2 (30/11)</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WPWMIXM · Vá bảo mật tới 09/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi pad 2 pro 5g organ">
+  <header><h3>REDMI Pad 2 Pro 5G</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>organ</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN ≤30/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.5 (30/11)</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu ok"><b>EU</b> 4.0.2 (30/11)</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WPXMIXM · Vá bảo mật tới 09/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi turbo 3 peridot">
+  <header><h3>REDMI Turbo 3</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>peridot</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.3 (07/12)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.3.0.XNPCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi turbo 4 rodin">
+  <header><h3>REDMI Turbo 4</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>rodin</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.5 (11/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.5.0.XOJCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi turbo 4 pro onyx">
+  <header><h3>REDMI Turbo 4 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>onyx</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.4 (11/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.4.0.XOLCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi turbo 5 klee">
+  <header><h3>REDMI Turbo 5</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>klee</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN ≤31/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.8 (20/10)</span><span class="vu beta"><b>IN</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.8.0.XPJCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="da-co" data-tim="redmi turbo 5 max dash">
+  <header><h3>REDMI Turbo 5 Max</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>dash</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN ≤31/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.5 (21/10)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.5.0.XPLCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 14 pro shennong">
+  <header><h3>Xiaomi 14 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>shennong</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.2 (01/12)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XNBCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 15 pro haotian">
+  <header><h3>Xiaomi 15 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>haotian</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.5 (11/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.5.0.XOBCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 15s pro dijun">
+  <header><h3>Xiaomi 15S Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>dijun</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.6 (11/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.6.0.XODCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 17 max byron">
+  <header><h3>Xiaomi 17 Max</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>byron</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN ≤31/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.5 (21/10)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.5.0.XAFCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 17 pro pandora">
+  <header><h3>Xiaomi 17 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>pandora</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN 15/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.8 (14/10)</span><span class="vu beta"><b>MIXM</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.8.0.XBLCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 17 pro max popsicle">
+  <header><h3>Xiaomi 17 Pro Max</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>popsicle</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN 15/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.8 (14/10)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.8.0.XPBCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 18 fold lhasa">
+  <header><h3>Xiaomi 18 Fold</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>lhasa</code> · Xiaomi</p>
+  <p class="lich">Máy mới, có sẵn HyperOS 4</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.31 (18/08)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.31.0.XPNCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 18 pro hongkong">
+  <header><h3>Xiaomi 18 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>hongkong</code> · Xiaomi</p>
+  <p class="lich">Máy mới, có sẵn HyperOS 4</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.36 (17/09)</span><span class="vu ok"><b>MIXM</b> 4.0.6 (09/11)</span><span class="vu ok"><b>EU</b> 4.0.7 (19/10)</span><span class="vu ok"><b>ID</b> 4.0.2 (09/11)</span><span class="vu ok"><b>RU</b> 4.0.2 (27/10)</span><span class="vu ok"><b>TW</b> 4.0.2 (29/10)</span><span class="vu ok"><b>TR</b> 4.0.2 (26/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.6.0.XFRMIXM · Vá bảo mật tới 11/2032</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi 18 pro max madrid">
+  <header><h3>Xiaomi 18 Pro Max</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>madrid</code> · Xiaomi</p>
+  <p class="lich">Máy mới, có sẵn HyperOS 4</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.36 (17/09)</span><span class="vu ok"><b>MIXM</b> 4.0.6 (13/11)</span><span class="vu ok"><b>EU</b> 4.0.7 (13/11)</span><span class="vu ok"><b>ID</b> 4.0.2 (09/11)</span><span class="vu ok"><b>RU</b> 4.0.2 (22/11)</span><span class="vu ok"><b>TW</b> 4.0.2 (29/10)</span><span class="vu ok"><b>TR</b> 4.0.2 (02/12)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.6.0.XEOMIXM · Vá bảo mật tới 11/2032</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi civi 4 pro chenfeng">
+  <header><h3>Xiaomi Civi 4 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>chenfeng</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.2 (07/12)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XNJCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi civi 5 pro luming">
+  <header><h3>Xiaomi Civi 5 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>luming</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.3 (06/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.3.0.XOICNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi mix flip ruyi">
+  <header><h3>Xiaomi MIX Flip</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>ruyi</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T12, CN T12</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.2 (01/12)</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.305.0.WNIMIXM · Vá bảo mật tới 07/2029</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi mix flip 2 bixi">
+  <header><h3>Xiaomi MIX Flip 2</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>bixi</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.5 (11/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.5.0.XOHCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi mix fold 4 goku">
+  <header><h3>Xiaomi MIX Fold 4</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>goku</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.2 (01/12)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XNVCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi pad 7 uke">
+  <header><h3>Xiaomi Pad 7</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>uke</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.4 (06/11)</span><span class="vu beta"><b>MIXM</b> đang thử</span><span class="vu ok"><b>EU</b> 4.0.1 (27/11)</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.305.0.WOZMIXM · Vá bảo mật tới 03/2031</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi pad 7 pro muyu">
+  <header><h3>Xiaomi Pad 7 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>muyu</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.4 (11/11)</span><span class="vu ok"><b>MIXM</b> 4.0.2 (20/11)</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XOYMIXM · Vá bảo mật tới 03/2028</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi pad 7 ultra jinghu">
+  <header><h3>Xiaomi Pad 7 Ultra</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>jinghu</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.5 (11/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.5.0.XOXCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi pad 7s pro 12.5 violin">
+  <header><h3>Xiaomi Pad 7S Pro 12.5</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>violin</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN ≤15/11</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.6 (12/11)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.6.0.XOTCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi pad 8 yupei">
+  <header><h3>Xiaomi Pad 8</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>yupei</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T11, CN 15/10</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.12 (13/09)</span><span class="vu ok"><b>MIXM</b> 4.0.2 (20/11)</span><span class="vu ok"><b>EU</b> 4.0.8 (19/11)</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XPZMIXM · Vá bảo mật tới 03/2032</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi pad 9 yupei">
+  <header><h3>Xiaomi Pad 9</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>yupei</code> · Xiaomi</p>
+  <p class="lich">Máy mới, có sẵn HyperOS 4</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.12 (13/09)</span><span class="vu ok"><b>MIXM</b> 4.0.2 (20/11)</span><span class="vu ok"><b>EU</b> 4.0.8 (19/11)</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.2.0.XPZMIXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi pad 9 pro shuntian">
+  <header><h3>Xiaomi Pad 9 Pro</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>shuntian</code> · Xiaomi</p>
+  <p class="lich">Máy mới, có sẵn HyperOS 4</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.11 (15/09)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.11.0.XFPCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi pad 9 pro max yingtian">
+  <header><h3>Xiaomi Pad 9 Pro Max</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>yingtian</code> · Xiaomi</p>
+  <p class="lich">Máy mới, có sẵn HyperOS 4</p><div class="vungs"><span class="vu ok"><b>CN</b> 4.0.21 (05/09)</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.21.0.XBMCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="da-co" data-tim="xiaomi pad mini turner">
+  <header><h3>Xiaomi Pad Mini</h3><span class="tt ok">Đã có</span></header>
+  <p class="ma">Mã máy: <code>turner</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T11</p><div class="vungs"><span class="vu ok"><b>MIXM</b> 4.0.3 (27/11)</span><span class="vu cho"><b>TW</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 4.0.3.0.XAOMIXM · Vá bảo mật tới 09/2028</p>
+</article>
+<article class="may" data-dong="poco" data-tt="beta" data-tim="poco m7 pro 5g beryl">
+  <header><h3>POCO M7 Pro 5G</h3><span class="tt beta">Đang thử (beta)</span></header>
+  <p class="ma">Mã máy: <code>beryl</code> · POCO</p>
+  <p class="lich">Chưa rõ (không có trong lịch QT; châu Âu có bản thử 4.0.1.0.XOQEUXM ngày 03/12)</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.303.0.WOQMIXM · Vá bảo mật tới 01/2029</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="beta" data-tim="redmi 15 5g spring">
+  <header><h3>REDMI 15 5G</h3><span class="tt beta">Đang thử (beta)</span></header>
+  <p class="ma">Mã máy: <code>spring</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu beta"><b>CN</b> đang thử</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WOUMIXM · Vá bảo mật tới 08/2029</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="beta" data-tim="redmi note 14 4g (lịch ghi &quot;redmi note 14&quot;) tanzanite">
+  <header><h3>REDMI Note 14 4G (lịch ghi &quot;REDMI Note 14&quot;)</h3><span class="tt beta">Đang thử (beta)</span></header>
+  <p class="ma">Mã máy: <code>tanzanite</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.305.0.WOGMIXM · Vá bảo mật tới 03/2031</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="beta" data-tim="redmi note 14 5g beryl">
+  <header><h3>REDMI Note 14 5G</h3><span class="tt beta">Đang thử (beta)</span></header>
+  <p class="ma">Mã máy: <code>beryl</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T12, CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.303.0.WOQMIXM · Vá bảo mật tới 01/2029</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="beta" data-tim="redmi note 14 pro+ 5g amethyst">
+  <header><h3>REDMI Note 14 Pro+ 5G</h3><span class="tt beta">Đang thử (beta)</span></header>
+  <p class="ma">Mã máy: <code>amethyst</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T12, CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>ID</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu beta"><b>TR</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.307.0.WOPMIXM · Vá bảo mật tới 01/2029</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="beta" data-tim="xiaomi 13 fuxi">
+  <header><h3>Xiaomi 13</h3><span class="tt beta">Đang thử (beta)</span></header>
+  <p class="ma">Mã máy: <code>fuxi</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T12, CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.307.0.WMCMIXM · Vá bảo mật tới 03/2028</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="beta" data-tim="xiaomi 13 pro nuwa">
+  <header><h3>Xiaomi 13 Pro</h3><span class="tt beta">Đang thử (beta)</span></header>
+  <p class="ma">Mã máy: <code>nuwa</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T12, CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>IN</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WMBMIXM · Vá bảo mật tới 03/2028</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="beta" data-tim="xiaomi 13 ultra ishtar">
+  <header><h3>Xiaomi 13 Ultra</h3><span class="tt beta">Đang thử (beta)</span></header>
+  <p class="ma">Mã máy: <code>ishtar</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T12, CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu beta"><b>RU</b> đang thử</span><span class="vu beta"><b>TW</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WMAMIXM · Vá bảo mật tới 06/2028</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="beta" data-tim="xiaomi 13t aristotle">
+  <header><h3>Xiaomi 13T</h3><span class="tt beta">Đang thử (beta)</span></header>
+  <p class="ma">Mã máy: <code>aristotle</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.302.0.WMFMIXM · Vá bảo mật tới 10/2028</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="beta" data-tim="xiaomi 13t pro corot">
+  <header><h3>Xiaomi 13T Pro</h3><span class="tt beta">Đang thử (beta)</span></header>
+  <p class="ma">Mã máy: <code>corot</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.302.0.WMLMIXM · Vá bảo mật tới 10/2028</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="beta" data-tim="xiaomi 14 civi (bản ấn độ của civi 4 pro) chenfeng">
+  <header><h3>Xiaomi 14 Civi (bản Ấn Độ của Civi 4 Pro)</h3><span class="tt beta">Đang thử (beta)</span></header>
+  <p class="ma">Mã máy: <code>chenfeng</code> · Xiaomi</p>
+  <p class="lich">Chưa rõ (bản Ấn Độ, không có trong lịch QT)</p><div class="vungs"><span class="vu beta"><b>IN</b> đang thử</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WNJINXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="beta" data-tim="xiaomi 14t pro rothko">
+  <header><h3>Xiaomi 14T Pro</h3><span class="tt beta">Đang thử (beta)</span></header>
+  <p class="ma">Mã máy: <code>rothko</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu beta"><b>EU</b> đang thử</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu beta"><b>TW</b> đang thử</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WNNMIXM · Vá bảo mật tới 09/2029</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="beta" data-tim="xiaomi pad 6s pro 12.4 sheng">
+  <header><h3>Xiaomi Pad 6S Pro 12.4</h3><span class="tt beta">Đang thử (beta)</span></header>
+  <p class="ma">Mã máy: <code>sheng</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: QT T12, CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span><span class="vu beta"><b>MIXM</b> đang thử</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.306.0.WNXMIXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="poco" data-tt="du-kien" data-tim="poco c81 arctic">
+  <header><h3>POCO C81</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>arctic</code> · POCO</p>
+  <p class="lich">Chưa rõ (bản Ấn Độ, không có trong lịch QT)</p><div class="vungs"><span class="vu cho"><b>IN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.5.0.WBVINXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="poco" data-tt="du-kien" data-tim="poco c81 pro arctic">
+  <header><h3>POCO C81 Pro</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>arctic</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.14.0.WBVMIXM · Vá bảo mật tới 06/2032</p>
+</article>
+<article class="may" data-dong="poco" data-tt="du-kien" data-tim="poco c85x 5g somalia">
+  <header><h3>POCO C85x 5G</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>somalia</code> · POCO</p>
+  <p class="lich">Chưa rõ (bản Ấn Độ, không có trong lịch QT)</p><div class="vungs"><span class="vu cho"><b>IN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.16.0.WBWINXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="poco" data-tt="du-kien" data-tim="poco m7 (4g) creek">
+  <header><h3>POCO M7 (4G)</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>creek</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.306.0.WBOMIXM · Vá bảo mật tới 08/2031</p>
+</article>
+<article class="may" data-dong="poco" data-tt="du-kien" data-tim="poco m7 5g flame">
+  <header><h3>POCO M7 5G</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>flame</code> · POCO</p>
+  <p class="lich">Chưa rõ (bản Ấn Độ, không có trong lịch QT)</p><div class="vungs"><span class="vu cho"><b>IN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.303.0.WGUINXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="poco" data-tt="du-kien" data-tim="poco m7 plus 5g spring">
+  <header><h3>POCO M7 Plus 5G</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>spring</code> · POCO</p>
+  <p class="lich">Chưa rõ (bản Ấn Độ, không có trong lịch QT)</p><div class="vungs"><span class="vu cho"><b>IN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.305.0.WOUINXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="poco" data-tt="du-kien" data-tim="poco m8s 5g spring">
+  <header><h3>POCO M8s 5G</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>spring</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>EU</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WOUMIXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="poco" data-tt="du-kien" data-tim="poco pad c1 guitar">
+  <header><h3>POCO Pad C1</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>guitar</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.308.0.WDNMIXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="poco" data-tt="du-kien" data-tim="poco x7 malachite">
+  <header><h3>POCO X7</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>malachite</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.306.0.WOOMIXM · Vá bảo mật tới 01/2029</p>
+</article>
+<article class="may" data-dong="poco" data-tt="du-kien" data-tim="poco x8s darwin">
+  <header><h3>POCO X8s</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>darwin</code> · POCO</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.306.0.WETMIXM · Vá bảo mật tới 10/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi 15 (4g) creek">
+  <header><h3>REDMI 15 (4G)</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>creek</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.306.0.WBOMIXM · Vá bảo mật tới 09/2029</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi 15a 5g somalia">
+  <header><h3>REDMI 15A 5G</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>somalia</code> · REDMI</p>
+  <p class="lich">Chưa rõ (bản Ấn Độ, không có trong lịch QT)</p><div class="vungs"><span class="vu cho"><b>IN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.16.0.WBWINXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi 15r 5g tornado">
+  <header><h3>REDMI 15R 5G</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>tornado</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.305.0.WPOCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi 17 5g bản trung quốc somalia">
+  <header><h3>REDMI 17 5G bản Trung Quốc</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>somalia</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.15.0.WBWCNXM · Vá bảo mật tới 08/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi 17c (bản trung quốc) lake">
+  <header><h3>REDMI 17C (bản Trung Quốc)</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>lake</code> · REDMI</p>
+  <p class="lich">Chưa rõ (không có trong lịch)</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.306.0.WGTCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi a7 pro arctic">
+  <header><h3>REDMI A7 Pro</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>arctic</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.14.0.WBVMIXM · Vá bảo mật tới 04/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi a7 pro 5g somalia">
+  <header><h3>REDMI A7 Pro 5G</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>somalia</code> · REDMI</p>
+  <p class="lich">Chưa rõ (bản Ấn Độ, không có trong lịch QT)</p><div class="vungs"><span class="vu cho"><b>IN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.16.0.WBWINXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi k60 ultra corot">
+  <header><h3>REDMI K60 Ultra</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>corot</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.305.0.WMLCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi m100 steppe">
+  <header><h3>REDMI M100</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>steppe</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.306.0.WAVCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi note 14 pro 5g malachite">
+  <header><h3>REDMI Note 14 Pro 5G</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>malachite</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T12, CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.306.0.WOOMIXM · Vá bảo mật tới 01/2029</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi note 15 se 5g kunzite">
+  <header><h3>REDMI Note 15 SE 5G</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>kunzite</code> · REDMI</p>
+  <p class="lich">Chưa rõ (bản Ấn Độ, không có trong lịch QT)</p><div class="vungs"><span class="vu cho"><b>IN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.305.0.WPQINXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi note 15r spring">
+  <header><h3>REDMI Note 15R</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>spring</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WOUCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi pad 2 taiko">
+  <header><h3>REDMI Pad 2</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>taiko</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T12, CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.305.0.WOVMIXM · Vá bảo mật tới 06/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi pad 2 4g koto">
+  <header><h3>REDMI Pad 2 4G</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>koto</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>IN</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.306.0.WOWMIXM · Vá bảo mật tới 06/2032</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi pad 2 9.7 guitar">
+  <header><h3>REDMI Pad 2 9.7</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>guitar</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>EU</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span><span class="vu cho"><b>TR</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.308.0.WDNMIXM · Vá bảo mật tới 04/2033</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi pad 2 9.7 4g erhu">
+  <header><h3>REDMI Pad 2 9.7 4G</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>erhu</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: QT T12</p><div class="vungs"><span class="vu cho"><b>MIXM</b> chờ</span><span class="vu cho"><b>ID</b> chờ</span><span class="vu cho"><b>RU</b> chờ</span><span class="vu cho"><b>TW</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.306.0.WDOMIXM · Vá bảo mật tới 04/2029</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi pad 2 se guitar">
+  <header><h3>REDMI Pad 2 SE</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>guitar</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WDNCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi pad 2 se 4g erhu">
+  <header><h3>REDMI Pad 2 SE 4G</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>erhu</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.302.0.WDOCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi r70 5g somalia">
+  <header><h3>REDMI R70 5G</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>somalia</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.15.0.WBWCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="du-kien" data-tim="redmi r70m somalia">
+  <header><h3>REDMI R70m</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>somalia</code> · REDMI</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.15.0.WBWCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="du-kien" data-tim="xiaomi mix fold 3 babylon">
+  <header><h3>Xiaomi MIX Fold 3</h3><span class="tt cho">Dự kiến</span></header>
+  <p class="ma">Mã máy: <code>babylon</code> · Xiaomi</p>
+  <p class="lich">Có tên trong lịch: CN T12</p><div class="vungs"><span class="vu cho"><b>CN</b> chờ</span></div><p class="phu">Bản mới nhất vùng chính: 3.0.304.0.WMVCNXM · Vá bảo mật tới còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="poco" data-tt="khong" data-tim="poco f3 (= redmi k40) alioth">
+  <header><h3>POCO F3 (= REDMI K40)</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>alioth</code> · POCO</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 1: 1.0.5.0.TKHMIXM · Android 13 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="poco" data-tt="khong" data-tim="poco f4 munch">
+  <header><h3>POCO F4</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>munch</code> · POCO</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 1: 1.0.12.0.ULMMIXM · Android 14 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="poco" data-tt="khong" data-tim="poco f4 gt ingres">
+  <header><h3>POCO F4 GT</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>ingres</code> · POCO</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.3.0.ULJMIXM · Android 14 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="poco" data-tt="khong" data-tim="poco m5 rock">
+  <header><h3>POCO M5</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>rock</code> · POCO</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 1: 1.0.12.0.ULUMIXM · Android 14 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="poco" data-tt="khong" data-tim="poco x4 pro 5g veux">
+  <header><h3>POCO X4 Pro 5G</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>veux</code> · POCO</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 1: 1.0.12.0.TKCMIXM · Android 13 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="poco" data-tt="khong" data-tim="poco x5 5g moonstone">
+  <header><h3>POCO X5 5G</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>moonstone</code> · POCO</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 1: 1.0.26.0.UMPMIXM · Android 14 · Vá bảo mật: 02/2027</p>
+</article>
+<article class="may" data-dong="poco" data-tt="khong" data-tim="poco x5 pro 5g redwood">
+  <header><h3>POCO X5 Pro 5G</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>redwood</code> · POCO</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.17.0.UMSMIXM · Android 14 · Vá bảo mật: 02/2026 (đã qua)</p>
+</article>
+<article class="may" data-dong="poco" data-tt="khong" data-tim="poco x6 neo gold">
+  <header><h3>POCO X6 Neo</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>gold</code> · POCO</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.5.0.VNQINXM · Android 15 · Vá bảo mật: còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi 12 fire">
+  <header><h3>REDMI 12</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>fire</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.210.0.VMXMIXM · Android 15 · Vá bảo mật: 06/2027</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi 12 5g (= poco m6 pro 5g) sky">
+  <header><h3>REDMI 12 5G (= POCO M6 Pro 5G)</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>sky</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.211.0.VMWMIXM · Android 15 · Vá bảo mật: 09/2027 (POCO M6 Pro 5G: 09/2026, đã qua)</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi 13 (4g) (= poco m6) moon">
+  <header><h3>REDMI 13 (4G) (= POCO M6)</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>moon</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.306.0.WNTMIXM · Android 16 · Vá bảo mật: 06/2028</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi 13c (= poco c65) gale">
+  <header><h3>REDMI 13C (= POCO C65)</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>gale</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.209.0.VGPMIXM · Android 15 · Vá bảo mật: 13C: 11/2027; C65: 11/2026 (đã qua)</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi 13c 5g / 13r 5g air">
+  <header><h3>REDMI 13C 5G / 13R 5G</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>air</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.209.0.VGQMIXM · Android 15 · Vá bảo mật: 04/2028</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi 14c (= poco c75 = redmi a3 pro) lake">
+  <header><h3>REDMI 14C (= POCO C75 = REDMI A3 Pro)</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>lake</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.307.0.WGTMIXM · Android 16 · Vá bảo mật: 09/2028</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi 14c 5g / 14r 5g flame">
+  <header><h3>REDMI 14C 5G / 14R 5G</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>flame</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.303.0.WGUINXM / 3.0.304.0.WGUCNXM · Android 16 · Vá bảo mật: 09/2028</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi a3, redmi a5, poco c71 blue serenity">
+  <header><h3>REDMI A3, REDMI A5, POCO C71</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>blue / serenity</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: không có HyperOS (chạy Android Go) · Android – · Vá bảo mật: A3: 02/2027; A5, C71: 04/2029</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi a4 5g (= poco c75 5g) warm">
+  <header><h3>REDMI A4 5G (= POCO C75 5G)</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>warm</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.305.0.WGVINXM · Android 16 · Vá bảo mật: còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi k40 gaming ares">
+  <header><h3>REDMI K40 Gaming</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>ares</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 1: 1.0.4.0.TKJCNXM · Android 13 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi k50 ultra diting">
+  <header><h3>REDMI K50 Ultra</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>diting</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.4.0.VLFCNXM · Android 15 · Vá bảo mật: còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi k60 (= poco f5 pro) mondrian">
+  <header><h3>REDMI K60 (= POCO F5 Pro)</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>mondrian</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.8.0.VMNCNXM / 3.0.5.0.VMNMIXM · Android 15 · Vá bảo mật: K60: đã hết; F5 Pro: 05/2026 (đã qua)</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi k60 pro socrates">
+  <header><h3>REDMI K60 Pro</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>socrates</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.304.0.WMKCNXM · Android 16 · Vá bảo mật: còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi k60e rembrandt">
+  <header><h3>REDMI K60E</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>rembrandt</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.25.0.UMMCNXM · Android 14 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 11 spes">
+  <header><h3>REDMI Note 11</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>spes</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 1: 1.0.8.0.TGCMIXM · Android 13 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 11 pro+ 5g pissarro">
+  <header><h3>REDMI Note 11 Pro+ 5G</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>pissarro</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 1: 1.0.18.0.TKTMIXM · Android 13 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 11t pro / 11t pro+ xaga">
+  <header><h3>REDMI Note 11T Pro / 11T Pro+</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>xaga</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.12.0.ULOCNXM · Android 14 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 12 (4g) tapas">
+  <header><h3>REDMI Note 12 (4G)</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>tapas</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.210.0.VMTMIXM · Android 15 · Vá bảo mật: 03/2027</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 12 5g sunstone">
+  <header><h3>REDMI Note 12 5G</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>sunstone</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.5.0.UMQMIXM · Android 14 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 12 pro ruby">
+  <header><h3>REDMI Note 12 Pro</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>ruby</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.17.0.UMOMIXM · Android 14 · Vá bảo mật: 03/2027</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 12 turbo (= poco f5) marble">
+  <header><h3>REDMI Note 12 Turbo (= POCO F5)</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>marble</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.5.0.VMRCNXM / 3.0.4.0.VMRMIXM · Android 15 · Vá bảo mật: Note 12 Turbo: đã hết; F5: 05/2026 (đã qua)</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 12s sea">
+  <header><h3>REDMI Note 12S</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>sea</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.215.0.VHZMIXM · Android 15 · Vá bảo mật: 05/2027</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 13 (4g) sapphire">
+  <header><h3>REDMI Note 13 (4G)</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>sapphire</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.213.0.VNGMIXM · Android 15 · Vá bảo mật: 01/2028</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 13 5g gold">
+  <header><h3>REDMI Note 13 5G</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>gold</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.6.0.VNQMIXM · Android 15 · Vá bảo mật: 01/2028</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 13 pro 4g (= poco m6 pro) emerald">
+  <header><h3>REDMI Note 13 Pro 4G (= POCO M6 Pro)</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>emerald</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.308.0.WNFMIXM · Android 16 · Vá bảo mật: 01/2028</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 13 pro 5g (= poco x6 5g) garnet">
+  <header><h3>REDMI Note 13 Pro 5G (= POCO X6 5G)</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>garnet</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.304.0.WNRMIXM / 3.0.307.0.WNRCNXM · Android 16 · Vá bảo mật: 01/2028</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 13 pro+ zircon">
+  <header><h3>REDMI Note 13 Pro+</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>zircon</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.303.0.WNOMIXM / 3.0.305.0.WNOCNXM · Android 16 · Vá bảo mật: 01/2028</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi note 13r / redmi 13 5g / poco m6 plus 5g breeze">
+  <header><h3>REDMI Note 13R / REDMI 13 5G / POCO M6 Plus 5G</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>breeze</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.304.0 (CNXM / INXM) · Android 16 · Vá bảo mật: còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi pad pro (= poco pad) dizi">
+  <header><h3>REDMI Pad Pro (= POCO Pad)</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>dizi</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.304.0.WNSMIXM · Android 16 · Vá bảo mật: 05/2027</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi pad pro 5g ruan">
+  <header><h3>REDMI Pad Pro 5G</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>ruan</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.304.0.WFSMIXM · Android 16 · Vá bảo mật: 06/2027</p>
+</article>
+<article class="may" data-dong="redmi" data-tt="khong" data-tim="redmi pad se xun">
+  <header><h3>REDMI Pad SE</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>xun</code> · REDMI</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.209.0.VMUMIXM · Android 15 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="khong" data-tim="xiaomi 12 / 12 pro cupid zeus">
+  <header><h3>Xiaomi 12 / 12 Pro</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>cupid / zeus</code> · Xiaomi</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.4.0.VLCMIXM / VLBMIXM · Android 15 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="khong" data-tim="xiaomi 12 lite taoyao">
+  <header><h3>Xiaomi 12 Lite</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>taoyao</code> · Xiaomi</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 1: 1.0.34.0.ULIMIXM · Android 14 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="khong" data-tim="xiaomi 12s / 12s pro / 12s ultra mayfly unicorn thor">
+  <header><h3>Xiaomi 12S / 12S Pro / 12S Ultra</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>mayfly / unicorn / thor</code> · Xiaomi</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.3.0 / 3.0.4.0 / 3.0.6.0 (CNXM) · Android 15 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="khong" data-tim="xiaomi 12t plato">
+  <header><h3>Xiaomi 12T</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>plato</code> · Xiaomi</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.219.0.VLQMIXM · Android 15 · Vá bảo mật: 10/2026 (đã qua)</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="khong" data-tim="xiaomi 12t pro diting">
+  <header><h3>Xiaomi 12T Pro</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>diting</code> · Xiaomi</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.7.0.VLFMIXM · Android 15 · Vá bảo mật: 10/2026 (đã qua)</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="khong" data-tim="xiaomi 12x psyche">
+  <header><h3>Xiaomi 12X</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>psyche</code> · Xiaomi</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 1: 1.0.9.0.TLDMIXM · Android 13 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="khong" data-tim="xiaomi 13 lite ziyi">
+  <header><h3>Xiaomi 13 Lite</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>ziyi</code> · Xiaomi</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.6.0.VLLMIXM · Android 15 · Vá bảo mật: 03/2027</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="khong" data-tim="xiaomi civi 3 yuechu">
+  <header><h3>Xiaomi Civi 3</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>yuechu</code> · Xiaomi</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.10.0.VMICNXM · Android 15 · Vá bảo mật: còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="khong" data-tim="xiaomi mix 4 odin">
+  <header><h3>Xiaomi MIX 4</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>odin</code> · Xiaomi</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 1: 1.0.8.0.UKMCNXM · Android 14 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="khong" data-tim="xiaomi mix fold 2 zizhan">
+  <header><h3>Xiaomi MIX Fold 2</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>zizhan</code> · Xiaomi</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.9.0.VLRCNXM · Android 15 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="khong" data-tim="xiaomi pad 6 pipa">
+  <header><h3>Xiaomi Pad 6</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>pipa</code> · Xiaomi</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 2: 2.0.16.0.UMZMIXM · Android 14 · Vá bảo mật: đã hết</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="khong" data-tim="xiaomi pad 6 max 14 yudi">
+  <header><h3>Xiaomi Pad 6 Max 14</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>yudi</code> · Xiaomi</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.6.0.VMHCNXM · Android 15 · Vá bảo mật: còn, chưa ghi hạn</p>
+</article>
+<article class="may" data-dong="xiaomi" data-tt="khong" data-tim="xiaomi pad 6 pro liuqin">
+  <header><h3>Xiaomi Pad 6 Pro</h3><span class="tt khong">Không có tên</span></header>
+  <p class="ma">Mã máy: <code>liuqin</code> · Xiaomi</p>
+  <p class="lich">Không có tên trong lịch HyperOS 4</p><p class="lich">Bản cuối: HyperOS 3: 3.0.7.0.VMYCNXM · Android 15 · Vá bảo mật: đã hết</p>
+</article>
+  </div>
+  <p class="rong" id="rong">Không thấy máy này. Thử gõ mã máy (codename), hoặc hỏi trong bình luận video của 8TEK.</p>
+
+  <h2>Đọc bảng thế nào?</h2>
+  <ul>
+    <li><b>Đã có</b>: ít nhất một vùng đã có bản HyperOS 4 chính thức trên máy chủ Xiaomi. <b>Đang thử</b>: chỉ có bản Beta / Mi Pilot. <b>Dự kiến</b>: có tên trong lịch Xiaomi công bố, chưa có bản. <b>Không có tên</b>: không nằm trong lịch nào.</li>
+    <li>Nhãn vùng: CN Trung Quốc, MIXM quốc tế, EU châu Âu, IN Ấn Độ, ID Indonesia, RU Nga, TW Đài Loan, TR Thổ Nhĩ Kỳ.</li>
+    <li>Link đều là <b>gói đầy đủ (Recovery ROM)</b> trên máy chủ Xiaomi, cài bằng "Chọn gói cập nhật" như video tập 30. 10 ký tự cuối tên file là đầu mã MD5 để so sau khi tải.</li>
+    <li>Nhiều gói quốc tế Xiaomi mới phát cho nhóm thử trước: không nằm trong nhóm thì có thể báo lỗi flash, chờ máy tự nhận qua Cài đặt → Cập nhật.</li>
+  </ul>
+  <p class="note">Nguồn: lịch HyperOS 4 Xiaomi công bố (Trung Quốc 17/09/2026, quốc tế 03/11/2026), bảng theo dõi của miuirom.org và xiaomifirmware.com; link kiểm trực tiếp trên máy chủ Xiaomi ngày 11/12/2026. 8TEK không sửa hay lưu lại file ROM nào.</p>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 8TEK · 8tek.net</span>
+  <span><a href="/">← Về trang chủ</a></span>
+</div></footer>
+<script>
+(function(){
+  var o=document.getElementById('tim'),the=[].slice.call(document.querySelectorAll('.may')),rong=document.getElementById('rong');
+  var dong='tat-ca',tt='tat-ca';
+  function bo(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();}
+  the.forEach(function(t){t._t=bo(t.dataset.tim);});
+  function loc(){var q=bo(o.value.trim()).split(/\s+/).filter(Boolean),n=0;
+    the.forEach(function(t){var ok=(dong==='tat-ca'||t.dataset.dong===dong)&&(tt==='tat-ca'||t.dataset.tt===tt)&&q.every(function(w){return t._t.indexOf(w)>-1;});t.hidden=!ok;if(ok)n++;});
+    rong.style.display=n?'none':'block';}
+  o.addEventListener('input',loc);
+  [].forEach.call(document.querySelectorAll('.nut button'),function(b){b.addEventListener('click',function(){
+    var k=b.dataset.dong?'dong':'tt';[].forEach.call(document.querySelectorAll('.nut button[data-'+k+']'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    if(k==='dong')dong=b.dataset.dong;else tt=b.dataset.tt;loc();});});
+  var q=new URLSearchParams(location.search).get('q');if(q){o.value=q;loc();}
+})();
+</script>
+</body>
+</html>
