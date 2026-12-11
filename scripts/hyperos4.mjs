@@ -70,8 +70,35 @@ const tuUrl = (url) => {
   return { ma: maTuFile(f), ban, vung: ban.slice(-4), loai: /ota_full/.test(f) ? 'Gói đầy đủ (Recovery)' : (/fastboot/i.test(f) ? 'Fastboot' : 'Gói OTA') };
 };
 const fJson = F_JSON.find((p) => fs.existsSync(p));
-if (fJson) {
-  const rows = JSON.parse(fs.readFileSync(fJson, 'utf8'));
+const J = fJson ? JSON.parse(fs.readFileSync(fJson, 'utf8')) : null;
+let luuY = '', jVung = null, jMay = null, capNhatJ = '';
+if (J && Array.isArray(J.dong)) {
+  // Định dạng Săn tin 11/12: {capNhat, luuY, cot, dong:[{may, ma, vung, tenVung, trangThai, phienBan, loai, link, dungLuongGB, ngayPhat, moiNhat, ngayKiem, hang}]}
+  luuY = bo(J.luuY); capNhatJ = bo(J.capNhat);
+  jVung = new Map(); jMay = new Map();
+  const ngan = (v) => (v === 'MIXM' ? 'MIXM' : v.replace(/XM$/, '').replace(/^EU$/, 'EU'));
+  const dmy = (s) => (s.match(/^(\d{4})-(\d\d)-(\d\d)$/) ? `${s.slice(8, 10)}/${s.slice(5, 7)}` : s);
+  for (const r of J.dong) {
+    const ma = bo(r.ma); if (!ma) continue;
+    if (!jMay.has(ma)) jMay.set(ma, { ten: bo(r.may), tt: [] });
+    jMay.get(ma).tt.push(bo(r.trangThai));
+    if (r.vung) {
+      const k = ngan(bo(r.vung)), vm = jVung.get(ma) || {}; jVung.set(ma, vm);
+      const cu = vm[k] || '';
+      const st = r.link ? `✅ ${bo(r.phienBan).replace(/^OS/, '').split('.').slice(0, 3).join('.')}${r.ngayPhat ? ` (${dmy(bo(r.ngayPhat))})` : ''}`
+        : /thử|beta/i.test(r.trangThai) ? 'thử' : /không được/i.test(r.trangThai) ? '–' : 'chờ';
+      const hang = (s) => (s.startsWith('✅') ? 3 : s === 'thử' ? 2 : s === 'chờ' ? 1 : 0);
+      if (hang(st) > hang(cu) || (st.startsWith('✅') && cu.startsWith('✅') && r.moiNhat && /Recovery/i.test(r.loai))) vm[k] = st;
+    }
+    if (r.link) {
+      const url = bo(r.link);
+      themLink({ ...tuUrl(url), ma, ban: bo(r.phienBan) || tuUrl(url).ban, vung: bo(r.vung) || tuUrl(url).vung,
+        loai: /fastboot/i.test(r.loai) ? 'Fastboot' : 'Recovery', url, moiNhat: !!r.moiNhat,
+        dl: r.dungLuongGB ? String(r.dungLuongGB.toFixed(1)).replace('.', ',') + ' GB' : '', ngay: dmy(bo(r.ngayPhat)), tenNguon: bo(r.may) });
+    }
+  }
+} else if (J) {
+  const rows = J;
   for (const r of (Array.isArray(rows) ? rows : rows.rows || [])) {
     const url = bo(r.Link || r.link); if (!url) continue;
     const u = tuUrl(url);
@@ -79,7 +106,7 @@ if (fJson) {
       loai: bo(r['Loại'] || r.loai) || u.loai, url, ngay: bo(r['Ngày kiểm'] || r.ngayKiem), tenNguon: bo(r['Máy'] || r.may) });
   }
 }
-for (const line of fs.readFileSync(F_LINK, 'utf8').split(/\r?\n/)) {
+if (!jVung) for (const line of fs.readFileSync(F_LINK, 'utf8').split(/\r?\n/)) {
   const urls = line.match(/https:\/\/[^\s|)<>]+\.zip/g); if (!urls) continue;
   const c = line.startsWith('|') ? cells(line) : [];
   const dl = (c.find((x) => /^\d+([,.]\d+)?\s*GB$/i.test(x)) || '').replace('.', ',');
@@ -94,7 +121,7 @@ async function kiem(o) {
       if (r.ok) {
         const n = Number(r.headers.get('content-length') || 0);
         if (n > 0) o.dl = (n / 1024 ** 3).toFixed(1).replace('.', ',') + ' GB';
-        o.ok = true; o.ngay = homNay().slice(0, 5); return;
+        o.ok = true; return;
       }
       o.loi = r.status;
     } catch (e) { o.loi = e.name; }
@@ -111,6 +138,19 @@ const linkOk = link.filter((o) => o.ok);
 // ---------- 4. Gộp ----------
 const theoMa = new Map();
 for (const m of may) for (const c of m.ma) theoMa.set(c, m);
+if (jMay) for (const [ma, jm] of jMay) {
+  let m = theoMa.get(ma);
+  const khong = jm.tt.every((t) => /không được/i.test(t));
+  if (!m) {
+    const dk = jm.tt.find((t) => /dự kiến/i.test(t));
+    m = { ten: jm.ten, ma: [ma], nhom: khong ? 'khong' : '', lich: khong ? 'Không có tên trong lịch HyperOS 4' : (dk ? dk.replace('dự kiến', 'Dự kiến') : ''), vung: {}, han: '', kiem: '', banCuoi: '', android: '' };
+    may.push(m); theoMa.set(ma, m);
+  }
+  if (jVung.has(ma)) {
+    const vm = jVung.get(ma), thu = ['CN', 'MIXM', 'EU', 'IN', 'ID', 'RU', 'TW', 'TR'];
+    m.vung = Object.fromEntries(Object.entries(vm).sort((a, b) => (thu.indexOf(a[0]) + 99) % 99 - (thu.indexOf(b[0]) + 99) % 99));
+  }
+}
 for (const o of linkOk) {
   let m = theoMa.get(o.ma);
   if (!m) { // máy có link mà chưa có trong danh sách
@@ -126,7 +166,7 @@ const trangThai = (m) => {
   return 'du-kien';
 };
 const TT = { 'da-co': ['Đã có', 'ok'], beta: ['Đang thử (beta)', 'beta'], 'du-kien': ['Dự kiến', 'cho'], khong: ['Không có tên', 'khong'] };
-for (const m of may) { m.tt = trangThai(m); m.dong = dongCua(m); m.link?.sort((a, b) => a.vung.localeCompare(b.vung) || soSanh(a.ban, b.ban)); }
+for (const m of may) { m.tt = trangThai(m); m.dong = dongCua(m); m.link?.sort((a, b) => a.vung.localeCompare(b.vung) || (a.loai === 'Fastboot') - (b.loai === 'Fastboot') || soSanh(a.ban, b.ban)); }
 const thuTu = { 'da-co': 0, beta: 1, 'du-kien': 2, khong: 3 };
 const DONG_TEN = { xiaomi: 'Xiaomi', redmi: 'REDMI', poco: 'POCO' };
 may.sort((a, b) => thuTu[a.tt] - thuTu[b.tt] || (b.link?.length || 0) - (a.link?.length || 0) || a.ten.localeCompare(b.ten, 'vi', { numeric: true }));
@@ -145,7 +185,11 @@ const theMay = (m) => {
   const phu = m.nhom === 'khong'
     ? `<p class="lich">Bản cuối: ${esc(m.banCuoi)} · Android ${esc(m.android)}${m.han ? ` · Vá bảo mật: ${esc(m.han)}` : ''}</p>`
     : (m.banHienTai || m.han ? `<p class="phu">${m.banHienTai ? `Bản mới nhất vùng chính: ${esc(m.banHienTai)}` : ''}${m.han ? ` · Vá bảo mật tới ${esc(m.han)}` : ''}</p>` : '');
-  const links = m.link?.length ? `<ul class="rom">${m.link.map((o) => `<li><span class="rv">${esc(VUNG[o.vung] || o.vung)}</span><span class="rb">${esc(o.ban)}${o.dl ? ` · ${esc(o.dl)}` : ''}</span><a class="tai" href="${esc(o.url)}" rel="nofollow noopener" target="_blank">Tải</a></li>`).join('')}</ul>` : '';
+  const li = (o) => `<li><span class="rv">${esc(VUNG[o.vung] || o.vung)}${o.loai === 'Fastboot' ? ' <em>Fastboot</em>' : ''}</span><span class="rb">${esc(o.ban)}${o.dl ? ` · ${esc(o.dl)}` : ''}${o.ngay ? ` · ${esc(o.ngay)}` : ''}</span><a class="tai" href="${esc(o.url)}" rel="nofollow noopener" target="_blank">Tải</a></li>`;
+  const moi = (m.link || []).filter((o) => o.moiNhat !== false);
+  const cu = (m.link || []).filter((o) => o.moiNhat === false);
+  const links = (moi.length ? `<ul class="rom">${moi.map(li).join('')}</ul>` : '')
+    + (cu.length ? `<details class="cu"><summary>Bản cũ hơn (${cu.length})</summary><ul class="rom">${cu.map(li).join('')}</ul></details>` : '');
   const tim = `${m.ten} ${m.ma.join(' ')}`.toLowerCase();
   return `<article class="may" data-dong="${m.dong}" data-tt="${m.tt}" data-tim="${esc(tim)}">
   <header><h3>${esc(m.ten)}</h3><span class="tt ${ttLop}">${ttTen}</span></header>
@@ -206,6 +250,8 @@ const html = `<!DOCTYPE html>
 .rom li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 .rv{font-weight:700;font-size:14.5px}.rb{grid-column:1;font-size:13px;color:var(--muted);word-break:break-all}
 .tai{grid-row:1 / span 2;grid-column:2;font-weight:800;font-size:14px;text-decoration:none;background:var(--lime);color:var(--bg);padding:9px 16px;border-radius:999px}
+.rv em{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--line);margin-left:4px}
+.cu{margin-top:6px}.cu summary{cursor:pointer;font-size:13.5px;color:var(--muted);padding:6px 0}
 .rong{display:none;text-align:center;color:var(--muted);padding:30px}
 @media (max-width:640px){.so4{grid-template-columns:repeat(2,1fr)}#ds{grid-template-columns:1fr}.nut{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.nut button{flex:none}}
 </style>
@@ -225,7 +271,7 @@ const html = `<!DOCTYPE html>
   <h1>Danh sách máy Xiaomi, REDMI, POCO lên HyperOS 4 (kèm link ROM)</h1>
   <p class="meta">8TEK · Cập nhật <b>${ngay}</b> · ${may.length} máy · ${soLink} link gói ROM đã kiểm (máy chủ trả về đúng file).</p>
 
-  <div class="canh">⚠️ <b>Nếu báo lỗi flash thì chờ bản sau, kể cả máy nội địa Trung (CNXM).</b> Câu "Không thể xác minh bản cập nhật / không thể flash bản ROM này" nghĩa là máy chưa tới đợt, không phải file hỏng. Chỉ cài gói <b>cùng đuôi</b> với máy (xem Cài đặt → Thông tin điện thoại → phiên bản HyperOS): máy CNXM cài gói CNXM, MIXM cài MIXM. Khác đuôi máy sẽ từ chối, không đổi vùng được bằng cách này.</div>
+  <div class="canh">⚠️ <b>Nếu báo lỗi flash thì chờ bản sau, kể cả máy nội địa Trung (CNXM).</b> Câu "Không thể xác minh bản cập nhật / không thể flash bản ROM này" nghĩa là máy chưa tới đợt, không phải file hỏng. Chỉ cài gói <b>cùng đuôi</b> với máy (xem Cài đặt → Thông tin điện thoại → phiên bản HyperOS): máy CNXM cài gói CNXM, MIXM cài MIXM. Khác đuôi máy sẽ từ chối, không đổi vùng được bằng cách này.${luuY && /Mi Pilot/.test(luuY) ? ' Gói quốc tế có thể còn phát theo đợt (Mi Pilot).' : ''}</div>
 
   <div class="hd">
     <a class="btn lime" href="https://www.youtube.com/shorts/VcByLSeppDQ" target="_blank" rel="noopener">▶ Cách cập nhật thủ công (tập 30)</a>
