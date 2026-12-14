@@ -219,6 +219,13 @@ const nhanVung = (k, v) => {
 };
 const theMay = (m) => {
   const [ttTen, ttLop] = TT[m.tt];
+  // Bảng kho có thể còn ghi bản cũ (ô "chờ" không tự cập nhật): nếu link chính thức mới hơn thì lấy theo link, ưu tiên MIXM
+  const soBan = (s) => String(s || '').replace(/^OS/i, '').split('.').map((x) => parseInt(x, 10) || 0);
+  const moiHon = (a, b) => { const x = soBan(a), y = soBan(b); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+  const lkQT = (m.link || []).filter((o) => o.moiNhat !== false && !/CNXM$/i.test(o.vung || '') && o.ban);
+  const lkChinh = lkQT.filter((o) => /MIXM$/i.test(o.vung || '')).sort((a, b) => (moiHon(a.ban, b.ban) ? -1 : 1))[0]
+    || lkQT.sort((a, b) => (moiHon(a.ban, b.ban) ? -1 : 1))[0];
+  if (lkChinh && (!m.banHienTai || moiHon(lkChinh.ban, m.banHienTai))) m.banHienTai = lkChinh.ban;
   const vung = Object.entries(m.vung).map(([k, v]) => nhanVung(k, v)).join('');
   const lich = m.lich ? `<p class="lich">${esc(m.lich.replace(/^Có tên:\s*/i, 'Có tên trong lịch: '))}</p>` : '';
   const phu = m.nhom === 'khong'
