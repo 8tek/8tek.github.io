@@ -330,7 +330,7 @@ const html = `<!DOCTYPE html>
   <h1>Danh sách máy Xiaomi, REDMI, POCO lên HyperOS 4 (kèm link ROM)</h1>
   <p class="meta">8TEK · Cập nhật <b>${ngay}</b> · ${may.length} máy · ${soLink} link gói ROM đã kiểm (máy chủ trả về đúng file).</p>
 
-  <div class="canh">⚠️ <b>Nếu báo lỗi flash thì chờ bản sau, kể cả máy nội địa Trung (CNXM).</b> Câu "Không thể xác minh bản cập nhật / không thể flash bản ROM này" nghĩa là máy chưa tới đợt, không phải file hỏng. Chỉ cài gói <b>cùng đuôi</b> với máy (xem Cài đặt → Thông tin điện thoại → phiên bản HyperOS): máy CNXM cài gói CNXM, MIXM cài MIXM. Khác đuôi máy sẽ từ chối, không đổi vùng được bằng cách này.${luuY && /Mi Pilot/.test(luuY) ? ' Gói quốc tế có thể còn phát theo đợt (Mi Pilot).' : ''}</div>
+  <div class="canh">⚠️ <b>Nếu báo lỗi flash thì chờ bản sau, kể cả máy nội địa Trung (CNXM).</b> Câu "Không thể xác minh bản cập nhật / không thể flash bản ROM này" nghĩa là máy chưa tới đợt, không phải file hỏng. Chỉ cài gói <b>cùng đuôi</b> với máy (xem Cài đặt → Thiết bị của tôi → phiên bản HyperOS): máy CNXM cài gói CNXM, MIXM cài MIXM. Khác đuôi máy sẽ từ chối, không đổi vùng được bằng cách này.${luuY && /Mi Pilot/.test(luuY) ? ' Gói quốc tế có thể còn phát theo đợt (Mi Pilot).' : ''}</div>
 
   <div class="hd">
     <a class="btn lime" href="https://www.youtube.com/shorts/VcByLSeppDQ" target="_blank" rel="noopener">▶ Cách cập nhật thủ công (tập 30)</a>
