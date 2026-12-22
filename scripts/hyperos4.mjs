@@ -237,7 +237,12 @@ const theMay = (m) => {
   const links = (moi.length ? `<ul class="rom">${moi.map(li).join('')}</ul>` : '')
     + (cu.length ? `<details class="cu"><summary>Bản cũ hơn (${cu.length})</summary><ul class="rom">${cu.map(li).join('')}</ul></details>` : '');
   const tim = `${m.ten} ${m.ma.join(' ')} ${m.tenKhac.join(' ')}`.toLowerCase();
-  const khac = m.tenKhac.length ? `<p class="phu">Cùng mã máy với: ${esc(m.tenKhac.join(', '))}. Gói mỗi vùng khác nhau: chỉ cài gói đúng đuôi vùng của máy bạn.</p>` : '';
+  // Hai tên cho cùng một phần cứng (Xiaomi Pad 8 = Pad 9, mã yupei): bộ link y hệt nhau thì ghi rõ là dùng chung gói
+  const boLink = (x) => (x.link || []).map((o) => o.url).sort().join('|');
+  const chungGoi = m.link?.length ? [...new Set(m.ma.flatMap((c) => theoMa.get(c) || []))].filter((x) => x !== m && x.ten !== m.ten && boLink(x) === boLink(m)).map((x) => x.ten) : [];
+  const conLai = m.tenKhac.filter((t) => !chungGoi.includes(t));
+  const khac = (chungGoi.length ? `<p class="phu">Dùng chung gói ROM với: ${esc(chungGoi.join(', '))} (cùng mã ${esc(m.ma.join('/'))}). Link tải ở các thẻ này giống nhau là đúng.</p>` : '')
+    + (conLai.length ? `<p class="phu">Cùng mã máy với: ${esc(conLai.join(', '))}. Gói mỗi vùng khác nhau: chỉ cài gói đúng đuôi vùng của máy bạn.</p>` : '');
   const cnPhu = (m.cnPhu || []).map((x) => `<details class="cnphu"><summary>Bản Trung Quốc của ${esc(x.ten)} – chỉ dành cho máy bản Trung Quốc (${x.link.length})</summary><p class="cnphu-ghi">Máy ${esc(m.ten)} bản quốc tế <b>không cài được</b> gói này (khác đuôi vùng). Chỉ dùng nếu máy bạn là ${esc(x.ten)} bản nội địa Trung (CNXM).</p><ul class="rom">${x.link.map(li).join('').replace(/class="tai"/g, 'class="tai phu"')}</ul></details>`).join('');
   const chuaCo = !m.link?.length && m.nhom !== 'khong'
     ? `<p class="chua">${m.cnPhu?.length ? 'Chưa có file bản quốc tế.' : 'Chưa có file tải.'} 8TEK thêm link khi Xiaomi phát gói.</p>` : '';
