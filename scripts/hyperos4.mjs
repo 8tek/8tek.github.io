@@ -154,6 +154,9 @@ const dsMa = (ma) => theoMa.get(ma) || ma.split('/').map((x) => theoMa.get(x.tri
 const khopTen = (ds, ten) => {
   const g = gon(ten);
   const dung = ds.filter((m) => gon(m.ten) === g); if (dung.length) return dung;
+  // tên chỉ khác dấu ngoặc ("POCO M7 4G" = "POCO M7 (4G)", 23/12): giữ chữ trong ngoặc rồi so
+  const sat = (t) => t.toLowerCase().replace(/\bplus\b/g, '+').replace(/[^a-z0-9+]/g, '');
+  const gan = ds.filter((m) => sat(m.ten) === sat(ten)); if (gan.length) return gan;
   return ds.filter((m) => m.ten.split(/\s*[\/,=]\s*|\(|\)/).some((p) => p.trim() && gon(p) === g));
 };
 const chonThe = (ma, ten) => {
@@ -197,7 +200,8 @@ for (const m of may) {
   m.cnPhu = anhEm.map((x) => ({ ten: x.ten, link: x.link.filter((o) => laCN(o) && o.moiNhat !== false && !(m.link || []).includes(o)) })).filter((x) => x.link.length);
 }
 // tên khác cùng mã, để tìm "Turbo 3" ra cả POCO F6 và ngược lại
-for (const m of may) m.tenKhac = [...new Set([...m.ma.flatMap((c) => (theoMa.get(c) || []).filter((x) => x !== m && x.ten !== m.ten).map((x) => x.ten)), ...(m.khacJ || [])])].filter((t) => gon(t) !== gon(m.ten));
+for (const m of may) m.tenKhac = [...new Set([...m.ma.flatMap((c) => (theoMa.get(c) || []).filter((x) => x !== m && x.ten !== m.ten).map((x) => x.ten)), ...(m.khacJ || [])])].filter((t) => gon(t) !== gon(m.ten))
+  .filter((t, i, a) => { const s = (x) => x.toLowerCase().replace(/[^a-z0-9+]/g, ''); return s(t) !== s(m.ten) && a.findIndex((x) => s(x) === s(t)) === i; });
 const trangThai = (m) => {
   if (m.nhom === 'khong') return 'khong';
   if (m.link?.length || Object.values(m.vung).some((v) => /✅|🅿/.test(v)) || /có sẵn HyperOS 4/i.test(m.lich)) return 'da-co';
