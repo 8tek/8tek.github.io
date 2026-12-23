@@ -198,6 +198,8 @@ for (const m of may) {
   if (m.nhom === 'khong' || (m.link || []).some(laCN)) continue;
   const anhEm = [...new Set(m.ma.flatMap((c) => theoMa.get(c) || []))].filter((x) => x !== m && (x.link || []).some(laCN));
   m.cnPhu = anhEm.map((x) => ({ ten: x.ten, link: x.link.filter((o) => laCN(o) && o.moiNhat !== false && !(m.link || []).includes(o)) })).filter((x) => x.link.length);
+  // máy anh em dùng chung đúng một bộ gói (Note 17 5G = Note 18 5G, 24/12): gộp thành một ô, không lặp link
+  m.cnPhu = m.cnPhu.reduce((ds, x) => { const k = (y) => y.link.map((o) => o.url).sort().join('|'), cu = ds.find((y) => k(y) === k(x)); if (cu) cu.ten += ' / ' + x.ten; else ds.push(x); return ds; }, []);
 }
 // tên khác cùng mã, để tìm "Turbo 3" ra cả POCO F6 và ngược lại
 for (const m of may) m.tenKhac = [...new Set([...m.ma.flatMap((c) => (theoMa.get(c) || []).filter((x) => x !== m && x.ten !== m.ten).map((x) => x.ten)), ...(m.khacJ || [])])].filter((t) => gon(t) !== gon(m.ten))
