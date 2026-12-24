@@ -10,6 +10,8 @@ const CHANNEL_ID = 'UCGaSEazkuMsTNtIGf1bTpLA';
 const FEED = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MAX_HIEN = 12;
+// Video đã ẩn (Riêng tư): RSS của YouTube có lúc còn trả bản cũ, bỏ qua để không hiện lại trên web.
+const BO_QUA = new Set(['crbq2d73Cps']);
 
 // Chủ đề video, đoán từ tiêu đề (theo thứ tự, khớp cái nào trước lấy cái đó).
 // Kênh có chủ đề mới thì thêm một dòng vào đây.
@@ -51,7 +53,7 @@ function phanTich(xml) {
       // Video dài: mqdefault (16:9, không viền đen). Shorts: hqdefault, CSS phóng to để cắt viền.
       anh: `https://i.ytimg.com/vi/${id}/${laShort ? 'hqdefault' : 'mqdefault'}.jpg`,
     };
-  }).filter(v => v.id);
+  }).filter(v => v.id && !BO_QUA.has(v.id));
 }
 
 const ngayVN = iso => { const d = new Date(new Date(iso).getTime() + 7 * 3600e3); return `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}`; }; // giờ Việt Nam
