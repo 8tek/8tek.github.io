@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm tra laptop cũ trước khi mua – 8TEK</title>
+<meta name="description" content="Thử màn hình, bàn phím, loa, webcam của laptop cũ ngay trên trình duyệt. Tải công cụ đọc độ chai pin, sức khỏe ổ cứng, nhiệt độ và so sánh 2 máy.">
+<link rel="canonical" href="https://8tek.net/laptop/">
+<link rel="icon" href="/assets/logo.png">
+<meta property="og:title" content="Kiểm tra laptop cũ trước khi mua"><meta property="og:image" content="https://8tek.net/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{--nen:#eef1f0;--giay:#fff;--muc:#17211f;--mo:#5c6a67;--ke:#d3dad8;--nhan:#0b6b5d;--nhannhat:#dcefeb;--tot:#14713f;--vua:#8a5a00;--xau:#b3261e;--totn:#e0f2e7;--vuan:#fbeed2;--xaun:#fae1df}
+@media(prefers-color-scheme:dark){:root{--nen:#121817;--giay:#1b2322;--muc:#e8eeec;--mo:#9daba8;--ke:#33403d;--nhan:#5cc7b4;--nhannhat:#1d3a35;--tot:#6fd39a;--vua:#eebd5c;--xau:#ff9b92;--totn:#183525;--vuan:#3a2e14;--xaun:#421f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main,header{max-width:980px;margin:auto;padding:0 20px}
+header{padding-top:24px}
+h1{font-size:28px;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+h2{font-size:19px;margin:28px 0 10px}
+p{margin:0 0 10px}
+.mo{color:var(--mo)}
+nav{display:flex;gap:4px;margin:18px 0 0;border-bottom:1px solid var(--ke)}
+nav button{border:0;background:none;color:var(--mo);font:inherit;font-weight:600;padding:12px 16px;min-height:44px;border-bottom:3px solid transparent;cursor:pointer}
+nav button[aria-selected=true]{color:var(--nhan);border-color:var(--nhan)}
+section{padding:20px 0 60px}
+[hidden]{display:none!important}
+button,select{font:inherit;color:inherit}
+.nut{background:var(--nhan);color:var(--giay);border:0;border-radius:6px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer}
+.nut.phu{background:var(--giay);color:var(--muc);border:1px solid var(--ke)}
+:focus-visible{outline:3px solid var(--nhan);outline-offset:2px}
+.hang{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+table{width:100%;border-collapse:collapse;background:var(--giay);border:1px solid var(--ke);border-radius:8px;overflow:hidden}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--ke)}
+tr:first-child>*{border-top:0}
+th{font-weight:600;width:210px}
+td small{display:block;color:var(--mo);font-size:14px}
+.tag{display:inline-block;border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;white-space:nowrap}
+.tot{background:var(--totn);color:var(--tot)}.vua{background:var(--vuan);color:var(--vua)}.xau{background:var(--xaun);color:var(--xau)}
+.ds{list-style:none;margin:0;padding:0;background:var(--giay);border:1px solid var(--ke);border-radius:8px}
+.ds li{padding:10px 14px;border-top:1px solid var(--ke);display:flex;gap:12px;align-items:baseline}
+.ds li:first-child{border-top:0}
+.ds .tag{min-width:74px;text-align:center}
+.thang{background:var(--totn)}
+.ph{display:flex;gap:4px;margin-bottom:4px}
+.ph div{flex:1;text-align:center;font-size:12px;padding:10px 0;border:1px solid var(--ke);border-radius:4px;background:var(--giay);min-width:0;overflow:hidden;white-space:nowrap}
+.ph .x{background:var(--nhan);color:var(--giay);border-color:var(--nhan)}
+.bp{overflow-x:auto}.bp>div{min-width:720px}
+.kt li{justify-content:space-between;align-items:center;flex-wrap:wrap}
+.kt label{flex:1;min-width:240px}
+.kt button{border:1px solid var(--ke);background:none;border-radius:6px;min-height:40px;padding:6px 14px;cursor:pointer}
+.kt button[aria-pressed=true].d{background:var(--totn);color:var(--tot);border-color:var(--tot)}
+.kt button[aria-pressed=true].l{background:var(--xaun);color:var(--xau);border-color:var(--xau)}
+#phu{position:fixed;inset:0;z-index:9;overflow:hidden;background:#000;color:#fff}
+#phu canvas{position:absolute;inset:0;width:100%;height:100%}
+#hd{position:absolute;left:16px;bottom:16px;width:min(380px,92vw);background:#141b1aee;color:#eef3f1;border:1px solid #4a5a56;border-radius:8px;padding:8px 12px 10px;font-size:14px;line-height:1.4;cursor:grab;touch-action:none;user-select:none}
+#hd.keo{cursor:grabbing}#hd.an{visibility:hidden}
+#hd b{display:block;font-size:15px}#hd p{margin:2px 0 8px}
+#hd.nho{width:auto}#hd.nho p,#hd.nho small{display:none}#hd.nho b{margin-bottom:6px}
+#hd .hang{gap:6px;flex-wrap:nowrap}
+#hd button{border:1px solid #6b7d78;background:#26312f;color:#eef3f1;border-radius:5px;min-height:34px;padding:4px 10px;cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}
+#hd small{color:#a9b8b4;display:block;margin-top:7px;font-size:13px}
+#cam{width:260px;max-width:100%;border-radius:8px;background:#000;display:block;margin-top:10px}
+#mic{height:14px;width:260px;max-width:100%}
+#gl{width:100%;height:240px;display:block;border-radius:8px;background:#000;margin-top:10px}
+select{background:var(--giay);border:1px solid var(--ke);border-radius:6px;padding:10px;min-height:44px;max-width:100%}
+.kl{background:var(--giay);border:1px solid var(--ke);border-left:8px solid var(--mo);border-radius:8px;padding:16px 20px;margin-bottom:16px}
+.kl strong{display:block;font-size:30px;line-height:1.2;margin-bottom:4px}.kl p{margin:0}.kl ul{margin:8px 0 0;padding-left:20px}.kl .thieu{margin-top:10px;color:var(--mo)}
+.kl.tot,.kl.vua,.kl.xau{color:var(--muc)}.kl.tot{border-color:var(--tot)}.kl.vua{border-color:var(--vua)}.kl.xau{border-color:var(--xau)}.kl.tot strong{color:var(--tot)}.kl.vua strong{color:var(--vua)}.kl.xau strong{color:var(--xau)}
+.gui{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}.gui>div{flex:1;min-width:260px}.gui #qr{flex:0 0 auto;max-width:100%;min-width:0;background:#fff;color:#000;border-radius:8px;overflow:hidden}#qr svg{display:block;width:100%}
+.cham button{border:1px solid var(--ke);background:none;border-radius:6px;min-height:44px;padding:6px 14px;cursor:pointer}.cham{margin-top:10px}
+.cham button[aria-pressed=true].d{background:var(--totn);color:var(--tot);border-color:var(--tot)}.cham button[aria-pressed=true].l{background:var(--xaun);color:var(--xau);border-color:var(--xau)}
+.o{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}.o label{flex:1;min-width:160px;font-weight:600}.o input{display:block;width:100%;font:inherit;font-weight:400;color:inherit;background:var(--giay);border:1px solid var(--ke);border-radius:6px;padding:10px;min-height:44px;margin-top:4px}
+@media(max-width:600px){th{width:120px}th,td{padding:9px 10px}h1{font-size:23px}nav button{padding:12px 10px}}
+:root{color-scheme:dark;--nen:#0d1320;--giay:#18233a;--muc:#e9eef8;--mo:#9fb0cc;--ke:#2d3c5a;--nhan:#c6ff3d;--nhannhat:#26344f;--tot:#6fe0a0;--vua:#ffc961;--xau:#ff9b92;--totn:#14382b;--vuan:#40331a;--xaun:#47242a}
+body{font-family:"Be Vietnam Pro",system-ui,"Segoe UI",sans-serif}
+.khung,main,.dau{max-width:980px;margin:auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:5;max-width:none;padding:0;background:#0d1320f2;border-bottom:1px solid var(--ke)}
+.top .dau{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:22px}.brand img{width:38px;height:38px;border-radius:50%}.brand b{color:var(--nhan)}
+.top a.lk{color:var(--muc);text-decoration:none;font-weight:600;font-size:15px;padding:12px 10px}
+.gioithieu{padding-top:44px;padding-bottom:12px}.gioithieu h1{font-size:clamp(32px,5.4vw,50px);line-height:1.12;font-weight:900;margin:0 0 14px}
+.dan{font-size:18px;color:var(--mo);max-width:640px;margin-bottom:20px}
+a.nut{display:inline-flex;align-items:center;text-decoration:none}
+details{margin-top:20px;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke)}summary{cursor:pointer;font-weight:600;padding:13px 0;min-height:48px}details ol{margin:0 0 12px;padding-left:22px}details li{margin-bottom:6px}
+#thu{scroll-margin-top:70px}#ten{font-size:26px;margin:0 0 4px}
+body:not(.xem) #vedau,body:not(.xem) #thu #ten,.xem .gioithieu,.xem .o,.xem nav [data-t=tay]{display:none!important}
+#vedau{margin-bottom:14px}.kt button{min-height:44px}
+footer{border-top:1px solid var(--ke);color:var(--mo);font-size:14px;padding:26px 0}footer a{color:var(--mo)}
+@media(max-width:600px){table.ss th,table.ss td{padding:8px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="dau"><a class="brand" href="/"><img src="/assets/logo.png" alt="Logo 8TEK"><span>8<b>TEK</b></span></a><a class="lk" href="/">Trang chủ</a></div></header>
+<div class="gioithieu khung">
+  <h1>Kiểm tra laptop cũ trước khi trả tiền</h1>
+  <p class="dan">Thử màn hình, bàn phím, loa, webcam ngay trên trang này. Muốn biết pin chai bao nhiêu, ổ cứng còn khỏe không thì tải công cụ về chạy trên máy đó.</p>
+  <div class="hang"><a class="nut" href="KiemTraLaptop.zip" download>Tải công cụ (43 KB)</a><a class="nut phu" href="#thu">Thử ngay trên trang</a></div>
+  <details><summary>Cách chạy công cụ trên máy của shop</summary>
+    <ol>
+      <li>Xin phép shop, cắm sạc cho máy.</li>
+      <li>Tải file về, bấm chuột phải chọn <b>Extract All</b> để giải nén.</li>
+      <li>Bấm đúp <b>BAM-VAO-DAY.bat</b>, cửa sổ công cụ hiện ra. Nhập giá, bấm <b>Bắt đầu kiểm tra</b> và chờ khoảng 2 phút.</li>
+      <li>Thử tay ngay trong cửa sổ đó, rồi dùng điện thoại quét mã QR để mang kết quả về.</li>
+      <li>Xóa thư mục vừa giải nén khỏi máy của shop, vì trong đó có số serial của máy.</li>
+    </ol>
+    <p>Công cụ chạy trên Windows 10 và 11, chỉ đọc thông tin, không cài đặt gì. Kết quả không được gửi về 8TEK.</p>
+    <p>File tải từ mạng có thể bị Windows hỏi lại hoặc chặn. Nếu bị chặn hẳn thì đừng tắt lớp bảo vệ trên máy của shop: chép sẵn công cụ vào USB từ nhà rồi chạy từ USB.</p>
+  </details>
+</div>
+<header id="thu">
+  <button class="nut phu" id="vedau">Kiểm tra máy khác</button>
+  <h2 id="ten">Kiểm tra laptop</h2>
+  <p class="mo" id="duoi"></p>
+  <p class="mo" id="luutt" role="status"></p>
+  <nav role="tablist">
+    <button role="tab" data-t="may">Máy này</button>
+    <button role="tab" data-t="tay">Thử tay</button>
+    <button role="tab" data-t="so">So 2 máy</button>
+  </nav>
+</header>
+<main>
+<section id="may">
+  <div id="ketluan"></div>
+  <div id="canhbao"></div>
+  <div id="guikq"><h2>Mang kết quả về</h2>
+  <div class="gui"><div id="qr"></div><div><p>Thử tay xong, dùng điện thoại quét mã này. Kết quả lưu trong trình duyệt của điện thoại, sang máy sau quét tiếp là so được hai máy.</p>
+  <p class="mo">Thử thêm rồi quét lại thì bản mới thay bản cũ. Mã chỉ chứa 4 số cuối của serial.</p>
+  <button class="nut phu" id="chep">Chép tóm tắt</button></div></div></div>
+  <h2>Thông số đọc từ máy</h2>
+  <table id="bang"></table>
+</section>
+
+<section id="tay" hidden>
+  <div class="o"><label>Tên máy<input id="nten" maxlength="60" autocomplete="off" placeholder="Dell Latitude 5420"></label><label>Giá, triệu đồng<input id="ngia" inputmode="decimal" autocomplete="off" placeholder="8,5"></label></div>
+  <h2 style="margin-top:0">Màn hình</h2>
+  <p>Lau sạch màn, tăng độ sáng tối đa, tắt Night light. Xem từng bước rồi chấm Được hoặc Lỗi, mất khoảng 2 phút.</p>
+  <div class="hang"><button class="nut" id="mau">Kiểm tra màn hình</button><span class="mo" id="hzdo"></span></div>
+  <ul class="ds" id="kqman" style="margin-top:10px" hidden></ul>
+  <h2>Bàn phím</h2>
+  <p>Gõ lần lượt từng phím, phím nào nhận sẽ đổi màu. Fn và phím nguồn không thử được ở đây. <b id="demphim"></b></p>
+  <p id="gophimo" hidden><button class="nut" id="gophim">Bắt đầu gõ thử</button></p>
+  <div class="bp" id="bp"></div>
+  <div class="hang" style="margin-top:8px"><button class="nut phu" id="numpad">Máy có cụm phím số</button><button class="nut phu" id="xoaphim">Thử lại từ đầu</button></div>
+  <div class="hang cham" data-cham="phim"><button class="d" data-v="1">Được</button><button class="l" data-v="0">Lỗi</button></div>
+  <h2>Loa</h2>
+  <div class="hang"><button class="nut phu" data-loa="-1">Loa trái</button><button class="nut phu" data-loa="1">Loa phải</button><button class="nut phu" data-loa="0">Quét trầm đến cao</button></div>
+  <div class="hang cham" data-cham="loa"><button class="d" data-v="1">Được</button><button class="l" data-v="0">Lỗi</button></div>
+  <h2>Webcam và mic</h2>
+  <button class="nut phu" id="mocam">Bật webcam và mic</button> <span class="mo" id="camtt"></span>
+  <div id="camo" hidden><video id="cam" autoplay muted playsinline></video><p class="mo" style="margin:8px 0 2px">Nói thử, thanh phải nhảy:</p><meter id="mic" min="0" max="100"></meter></div>
+  <div class="hang cham" data-cham="cam"><button class="d" data-v="1">Được</button><button class="l" data-v="0">Lỗi</button></div>
+  <h2 id="muccard">Card màn hình</h2>
+  <p>Cắm sạc, bật chế độ hiệu năng cao, đóng game và phần mềm nặng.</p>
+  <button class="nut" id="thucard">Thử card 3 phút</button> <span class="mo" id="gltt" role="status"></span>
+  <canvas id="gl" hidden></canvas>
+  <h2>Xem bằng mắt</h2>
+  <ul class="ds kt" id="kt"></ul>
+</section>
+
+<section id="so" hidden>
+  <div id="maylu"></div>
+  <div id="soo"></div>
+</section>
+</main>
+<footer><div class="khung">© 2026 8TEK · 8tek.net · <a href="https://www.youtube.com/@8tek-net" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@8tek.net" target="_blank" rel="noopener">TikTok</a></div></footer>
+<script>
+const WEB=true;
+let DL=/*DULIEU*/[];
+let NAY=/*MAYNAY*/"";
+const CHU_DONG=!WEB&&location.protocol==='http:'&&location.hostname==='127.0.0.1';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const vn=(n,d=0)=>n==null||isNaN(n)?'':Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d});
+const mang=x=>x==null?[]:Array.isArray(x)?x:[x];
+const kho=(o,k,v)=>{try{if(v===undefined)return JSON.parse(o().getItem(k));v===null?o().removeItem(k):o().setItem(k,JSON.stringify(v));return true}catch(e){return null}},PHIEN=()=>sessionStorage,GIU=()=>localStorage;
+const laLap=m=>m.laptop!=null?m.laptop:!!m.pin,ban=m=>!!(m.tai&&m.tai.ban>10);
+/* ---- màu: diện tích giao nhau giữa tam giác màn hình và chuẩn, CIE 1931 xy ---- */
+const SRGB=[[.64,.33],[.3,.6],[.15,.06]],P3=[[.68,.32],[.265,.69],[.15,.06]];
+const dt=p=>{let s=0;p.forEach((a,i)=>{const b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1]});return s/2};
+function giao(p,q){if(dt(p)<0)p=[...p].reverse();if(dt(q)<0)q=[...q].reverse();let r=p;
+ for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],f=t=>(b[0]-a[0])*(t[1]-a[1])-(b[1]-a[1])*(t[0]-a[0]),o=[];
+  r.forEach((c,j)=>{const d=r[(j+1)%r.length],u=f(c),v=f(d);if(u>=0)o.push(c);if(u*v<0){const t=u/(u-v);o.push([c[0]+t*(d[0]-c[0]),c[1]+t*(d[1]-c[1])])}});r=o;if(!r.length)return 0}
+ return Math.abs(dt(r))}
+function phu(m,ch){if(!m||m.length<6||m.some(x=>!(x>0&&x<1)))return null;const p=[[m[0],m[1]],[m[2],m[3]],[m[4],m[5]]];if(Math.abs(dt(p))<.02)return null;return giao(p,ch)/Math.abs(dt(ch))*100}
+/* ---- điểm card so với RX 6600 của PC: [Godot/game, Blender Cycles] ---- */
+function diemCard(m){const n=(m.nv&&m.nv.ten)||mang(m.gpu).map(g=>g.ten).join(' '),mb=m.nv&&m.nv.mb,lap=laLap(m);
+ if(/RX 6600(?! ?(XT|M|S))/i.test(n))return[100,100];if(/RTX 3060/i.test(n))return lap?[101,303]:[107,311];if(!lap)return null;
+ if(/RTX 2050/i.test(n))return[39,111];if(/RTX 3050 Ti/i.test(n))return[65,178];if(/RTX 3050/i.test(n))return mb>5000?[63,178]:[56,153];
+ if(/RTX 4050/i.test(n))return[96,345];if(/RTX 5050/i.test(n))return[111,373];if(/GTX 1650/i.test(n))return[45,null];return null}
+/* mức điện NVIDIA cho phép hãng đặt với từng loại card laptop, W */
+const MW=[[/RTX 2050/,30,45],[/RTX 3050 Ti/,35,80],[/RTX 3050/,35,80],[/RTX 3060/,60,115],[/RTX 3070/,80,125],[/RTX 40[56]0/,35,115],[/RTX 4070/,35,115],[/RTX 5050/,35,100],[/RTX 5060/,45,100],[/GTX 1650/,35,50]];
+function tinDien(m,o){const n=m.nvtai;if(!n||n.tai==null)return'';const d=n.diendinh?`, đỉnh ${vn(n.diendinh)} W`:'';if(n.cham)return`Đo thật ${vn(n.dien)} W${d}, card đã chạm giới hạn điện nên đây là mức tối đa thật`;if(n.tai<95)return`Đo thật ${vn(n.dien)} W${d}, nhưng card mới chạy ${vn(n.tai)}% tải nên chưa phải mức tối đa`;return`Đo thật ${vn(n.dien)} W${d} khi card chạy ${vn(n.tai)}% tải`+(/RX 6600(?! ?(XT|M|S))/.test(o.card)?'. RX 6600 bản chuẩn đặt khoảng 100 W cho chip':'')}
+function muc(m,o){if(!laLap(m)||!/NVIDIA|RTX|GTX/i.test(o.card))return null;const w=o.watt||o.wattdo,k=MW.find(x=>x[0].test(o.card));if(!w||!k)return null;const t=(w-k[1])/(k[2]-k[1]);return{w,do:!o.watt,min:k[1],max:k[2],chu:t>=.75?'cao':t>=.35?'trung bình':'thấp',l:t>=.35?'tot':'vua'}}
+const gonHang=m=>{if(/^Micro-Star/i.test(m.hang||''))m.hang='MSI';if(/^ASUSTeK/i.test(m.hang||''))m.hang='ASUS'};
+let PC;function chuan(){DL.forEach(gonHang);PC=DL.filter(m=>!laLap(m)&&!m.web&&m.tai&&!ban(m)).pop()}chuan();
+const diemDo=m=>m.tay&&m.tay.diem&&!(m.tay.diemlien&&cardRoi(m))?m.tay.diem:m.nvtai&&m.nvtai.diem2||null,mocCard=()=>DL.filter(x=>!laLap(x)&&!x.web&&diemDo(x)).pop();
+function tinh(m){const o={};
+ o.ten=m.web?(m.mau||'Máy đang mở trang này'):/system manufacturer|^\s*$/i.test(m.hang||'')&&!m.mau?'Máy chưa rõ tên':((m.mau||'').toLowerCase().startsWith((m.hang||'').split(' ')[0].toLowerCase())?m.mau:((m.hang||'').split(/[ ,]/)[0]+' '+(m.mau||''))).trim();
+ o.pin=m.pin&&m.pin.goc?Math.min(100,m.pin.con/m.pin.goc*100):null;
+ const c=m.man&&m.man.mau;o.srgb=phu(c,SRGB);o.p3=phu(c,P3);
+ o.maumacdinh=!!c&&c.length>5&&SRGB.flat().every((v,i)=>Math.abs(v-c[i])<.0011);
+ o.hz=m.man?Math.max(m.man.hzmax||0,m.man.hz||0)||null:null;
+ o.watt=m.nv?(m.nv.power_max_limit||m.nv.power_default_limit||m.nv.enforced_power_limit||m.nv.power_limit||null):null;
+ o.wattdo=m.nvtai&&m.nvtai.dien||null;o.dcard=diemDo(m);{const q=mocCard();o.dcardpc=o.dcard&&q?o.dcard/diemDo(q)*100:null;o.lapc=!!q&&q.id===m.id}
+ o.card=(m.nv&&m.nv.ten)||(mang(m.gpu).find(g=>/NVIDIA|RTX|GTX|RX \d|Arc/i.test(g.ten))||mang(m.gpu)[0]||{}).ten||'';
+ o.dc=diemCard(m);o.cpu=m.tai&&!ban(m)?m.tai.cuoi:null;o.cpupc=o.cpu&&PC&&PC.tai?o.cpu/PC.tai.cuoi*100:null;
+ o.giam=m.tai&&m.tai.dau&&!ban(m)?(1-m.tai.cuoi/m.tai.dau)*100:null;
+ o.ssd=mang(m.odia).reduce((s,d)=>s+(d.gb||0),0)||null;return o}
+function xet(m){const o=tinh(m),k=[],them=(l,t,n)=>k.push([l,t,n]);
+ if(o.pin!=null){const s=`Pin còn ${vn(o.pin)}% so với lúc mới`;o.pin>=80?them('tot',s+'.'):o.pin>=70?them('vua',s+', nên xin bớt giá.','gia'):them('xau',s+', nên yêu cầu thay pin.','gia')}else if(laLap(m)&&!m.web)them('xau','Không đọc được pin. Rút sạc thử xem máy có tắt không: pin có thể đã hỏng hoặc bị tháo.','gia');
+ if(o.srgb!=null){if(o.maumacdinh)them('vua','Màn khai đúng số chuẩn sRGB, có thể là giá trị mặc định. Nên so bằng mắt.');else{const s=`Theo số nhà sản xuất khai, màn phủ khoảng ${vn(o.srgb)}% sRGB`;o.srgb>=90?them('tot',s+', hợp chỉnh màu.'):o.srgb>=75?them('vua',s+', tạm ổn.'):them('vua',s+', màu nhạt, nên chỉnh màu trên màn khác.')}}
+ if(m.ramgb){m.ramgb>=15?them('tot',`RAM ${vn(m.ramgb)}GB.`):them('vua',`RAM chỉ ${vn(m.ramgb)}GB, nên tính thêm tiền nâng RAM.`,'gia');if(mang(m.ram).length===1&&m.khe>1)them('vua','RAM chỉ gắn 1 thanh, lắp thêm thanh nữa sẽ nhanh hơn.')}
+ mang(m.odia).forEach(d=>{if(d.tot&&d.tot!=='Healthy')them('xau',`${tenO(d)} báo tình trạng ${d.tot}.`,'gia');const sk=skO(d);if(laHDD(d)&&docO(d)&&!loiO(d))them('tot',`${tenO(d)} là ổ HDD, đã chạy ${vn(d.gio)} giờ, không báo lỗi.`);if(sk!=null)them(sk>=80?'tot':sk>=50?'vua':'xau',`${tenO(d)} còn ${vn(sk)}% sức khỏe${d.gio?', đã chạy '+vn(d.gio)+' giờ':''}.`,sk<80?'gia':'');if(d.canhbao>0)them('xau',`${tenO(d)} đang tự báo lỗi, không nên mua nếu chưa thay ổ.`,'gia');if(d.loi>0)them('xau',`${tenO(d)} có ${vn(d.loi)} lỗi dữ liệu.`,'gia');if(d.nguong&&d.duphong<d.nguong)them('xau',`${tenO(d)} gần hết vùng dự phòng.`,'gia')});
+ if(o.giam!=null)o.giam>30?them('xau',`Chạy nặng 1 phút CPU tụt ${vn(o.giam)}%, có thể tản nhiệt kém.`,'gia'):o.giam>18?them('vua',`Chạy nặng 1 phút CPU tụt ${vn(o.giam)}%.`):them('tot','CPU giữ tốc độ ổn khi chạy nặng 1 phút.');
+ if(ban(m))them('vua',`Lúc đo CPU, chương trình khác đang chiếm ${vn(m.tai.ban)}% nên điểm này không tính. Bấm Đo lại CPU trong công cụ khi máy rảnh.`);
+ if(m.tai&&m.tai.sac===true&&m.tai.pin0-m.tai.pin1>=2)them('xau','Đang cắm sạc mà pin vẫn tụt, kiểm tra củ sạc và cổng sạc.','gia');
+ if(m.tai&&m.tai.sac===false)them('vua','Lúc thử máy không cắm sạc, tốc độ có thể thấp hơn thật.');
+ const mc=muc(m,o);if(mc)them(mc.l,`Card được cấp ${mc.do?'(đo được) ':''}${vn(mc.w)} W, mức ${mc.chu} trong khoảng ${mc.min}-${mc.max} W của loại card này.`);
+ if(m.pin&&o.watt&&o.wattdo&&o.wattdo<o.watt*.75&&!(m.nvtai.tai<95))them('vua',`Lúc thử card chỉ ăn ${vn(o.wattdo)} W trong mức ${vn(o.watt)} W. Kiểm tra đã cắm sạc và bật chế độ hiệu năng cao chưa.`);
+ if(m.nvtai&&m.nvtai.nhiet>=87)them('xau',`Card lên ${m.nvtai.nhiet}°C.`,'gia');
+ mang(m.thietbiloi).length&&them('xau','Thiết bị báo lỗi: '+mang(m.thietbiloi).slice(0,4).join(', ')+'. Có khi chỉ thiếu driver, nhờ shop cài rồi xem lại.','gia');
+ const n=m.nhatky||{};n.phancung&&them('xau',`Windows ghi ${n.phancung} lỗi phần cứng trong 90 ngày.`,'nang');n.manxanh&&them('vua',`${n.manxanh} lần màn hình xanh trong 90 ngày.`,n.manxanh>1?'gia':'');n.card&&them('vua',`${n.card} lần trình điều khiển card bị treo.`,n.card>1?'gia':'');n.satnguon>1&&them('vua',`${n.satnguon} lần tắt máy đột ngột trong 90 ngày.`);
+ if(m.caiwin){const ng=(new Date((m.luc||'').replace(' ','T'))-new Date(m.caiwin))/864e5;if(ng<30)them('vua','Windows mới cài gần đây, nên nhật ký lỗi cũ không còn.')}
+ if(m.banquyen===false)them('vua','Windows chưa kích hoạt bản quyền.','gia');if(m.serialthat===false&&laLap(m))them('vua','Máy không ghi serial, có thể đã thay mainboard. Hỏi shop và so với tem dưới đáy máy.');xetTay(m).forEach(x=>k.push(x));
+ return k.sort((a,b)=>({xau:0,vua:1,tot:2}[a[0]]-{xau:0,vua:1,tot:2}[b[0]]))}
+/* ổ HDD không có số đo độ mòn nên không tính phần trăm, chỉ xem giờ chạy và lỗi */
+const laHDD=d=>/HDD/i.test(d.loai||''),docO=d=>laHDD(d)?d.gio!=null:d.mon!=null,skO=d=>d.mon==null||laHDD(d)?null:Math.max(0,100-d.mon),tenO=d=>`Ổ cứng ${d.chu?d.chu+' ':''}(${d.ten})`;
+const loiO=d=>d.canhbao>0||d.loi>0||(d.nguong&&d.duphong<d.nguong)||(d.tot&&d.tot!=='Healthy');
+const theO=d=>{const k=skO(d);return!docO(d)?['','Chưa đọc sức khỏe']:loiO(d)?['xau',(k!=null?`Sức khỏe ${vn(k)}%, `:'')+'có lỗi']:k==null?['tot','Không báo lỗi']:[k>=80?'tot':k>=50?'vua':'xau',`Sức khỏe ${vn(k)}%`]};
+const LC={usb:'USB',sd:'Thẻ nhớ',hinh:'Cổng hình',lan:'Mạng dây',am:'Tai nghe hoặc mic',sac:'Cổng sạc'};
+const demCong=m=>{const c={};mang(m.cong).forEach(x=>c[x.loai]=(c[x.loai]||0)+1);return Object.entries(c).map(([k,n])=>(LC[k]||k)+(k==='usb'?` × ${n}`:'')).join(', ')};
+const CHU={tot:'Ổn',vua:'Lưu ý',xau:'Có vấn đề'};
+const ram=m=>mang(m.ram).map(r=>`${vn(r.gb)}GB ${r.loai||''} ${r.mhz||''}`.trim()).join(' + ');
+function dong(m){const o=tinh(m),d=[],a=(t,v,s,g)=>v&&d.push([t,v,s,g]);
+ a('Giá',m.gia&&vn(m.gia,2)+' triệu',m.ghichu);a('CPU',m.cpu,m.nhan&&`${m.nhan} nhân, ${m.luong} luồng`);
+ a('Tốc độ CPU đo được',ban(m)?'Chưa tin được':o.cpu&&vn(o.cpu)+' điểm',ban(m)?`Lúc đo máy đang bận ${vn(m.tai.ban)}%`:o.cpupc&&m.id!==PC.id?`${vn(o.cpupc)}% so với PC làm mốc`:'Điểm riêng của công cụ này, chỉ dùng để so các máy đã đo');
+ a('Card',o.card,[m.nv&&m.nv.mb&&vn(m.nv.mb/1024)+'GB VRAM',o.dc&&`Godot khoảng ${o.dc[0]}%${o.dc[1]?', Blender Cycles khoảng '+o.dc[1]+'%':''} so với RX 6600`].filter(Boolean).join('. '));
+ if(!m.web){const mc=muc(m,o);a('Điện tối đa cho card',o.watt?vn(o.watt)+' W':o.wattdo?vn(o.wattdo)+' W (đo được)':'Chưa có số',[tinDien(m,o),mc&&`Mức ${mc.chu}, loại card này được đặt từ ${mc.min} đến ${mc.max} W, chưa tính phần tăng thêm tạm thời`,!o.watt&&!o.wattdo&&'Driver không báo. Chạy Thử card 3 phút trong công cụ để đo'].filter(Boolean).join('. '))}a('Điểm card đo được',o.dcard&&vn(o.dcard,1)+' điểm',o.lapc?'Đây là mốc 100%':o.dcardpc?`${vn(o.dcardpc)}% so với PC làm mốc, đo thật trên máy này`:'Chạy thử card trên PC để có mốc so sánh');a('Card khi thử nặng',m.nvtai&&`${m.nvtai.nhiet}°C, ${vn(m.nvtai.dien)} W`,m.nvtai&&m.nvtai.nong&&`Điểm nóng nhất ${m.nvtai.nong}°C`);a('Card lúc nghỉ',m.cardnghi&&m.cardnghi.nhiet&&`${m.cardnghi.nhiet}°C, ${vn(m.cardnghi.dien)} W`,/AMD|Radeon/i.test((m.cardnghi||{}).ten||'')?'Card AMD báo điện của chip, chưa tính cả bo mạch card':'');a('CPU nóng nhất khi thử',m.tai&&m.tai.nhiet&&m.tai.nhiet+'°C');
+ a('RAM',m.ramgb&&vn(m.ramgb)+'GB',ram(m)+(m.khe?`, máy có ${m.khe} khe`:''));
+ mang(m.odia).forEach((x,i,t)=>a('Ổ cứng'+(x.chu?' '+x.chu:t.length>1?' '+(i+1):''),x.ten||'Không rõ tên',[vn(x.gb)+'GB '+(x.loai||''),x.gio!=null&&vn(x.gio)+' giờ chạy',x.tbghi&&'đã ghi '+vn(x.tbghi,1)+' TB',x.loi!=null&&(x.loi?vn(x.loi)+' lỗi dữ liệu':'không có lỗi dữ liệu'),x.nhiet&&vn(x.nhiet)+'°C',x.lanbat&&vn(x.lanbat)+' lần bật',x.tatngot&&vn(x.tatngot)+' lần mất điện đột ngột',!docO(x)&&'chạy lại và bấm Yes khi Windows hỏi quyền để đọc sức khỏe',/SATA/i.test(x.loai||'')&&skO(x)===100&&'ổ SATA có khi không báo độ mòn thật'].filter(Boolean).join(', '),theO(x)));
+ a('Kết nối đã nhận',demCong(m),mang(m.cong).filter(x=>!['usb','sac'].includes(x.loai)).map(x=>x.ten).join(', '));
+ a('Màn hình',m.man&&m.man.rong&&`${m.man.rong} × ${m.man.cao}`,[m.man&&m.man.inch&&vn(m.man.inch,1)+' inch',o.hz&&o.hz+'Hz',m.man&&(m.man.tenpanel||m.man.panel)].filter(Boolean).join(', '));
+ a('Độ phủ màu',o.srgb!=null&&`${vn(o.srgb)}% sRGB, ${vn(o.p3)}% DCI-P3`,'Chỉ đọc số nhà sản xuất ghi trong tấm nền, không phải đo thật. Nên so bằng mắt ở bước Màu sắc trong Thử tay');
+ a('Pin',o.pin!=null&&vn(o.pin)+'%',m.pin&&`${vn(m.pin.con/1000,1)} / ${vn(m.pin.goc/1000,1)} Wh, ${m.pin.lan?vn(m.pin.lan)+' lần sạc':'máy không báo số lần sạc'}`);
+ a('Windows',m.windows,[m.caiwin&&'cài ngày '+m.caiwin.split('-').reverse().join('/'),m.banquyen==null?'':m.banquyen?'đã kích hoạt':'chưa kích hoạt'].filter(Boolean).join(', '));
+ a('Mạng',mang(m.mang).map(x=>x.ten).join(', '));m.serialthat===false?a('Serial','Không có','Máy để trống số này'):m.serial?a('Serial',m.serial,'Dùng để tra bảo hành trên trang của hãng'):a('Serial',m.s4&&'…'+m.s4,'Mã QR chỉ mang 4 số cuối');return d}
+/* ---- danh sách bước thử ---- */
+const KT=['Bản lề: mở gập 10 lần, không lỏng, không kêu, không hở viền','Vỏ, góc máy: không móp sâu, không nứt','Ốc đáy: đủ ốc, tem niêm phong còn nguyên hoặc shop giải thích rõ','Đèn bàn phím: sáng đều, không phím nào tắt','Bàn di chuột: rê mượt, bấm trái phải đều nhận','Cổng USB, HDMI, LAN: đủ số cổng nhận như đếm trên thân máy','Cổng sạc: lay nhẹ dây không mất sạc','Quạt: chạy nặng không rè, không cạ','Wi-Fi và Bluetooth: kết nối được, cách xa vài mét vẫn ổn','Ngủ rồi mở lại: gập máy 1 phút, mở ra lên bình thường','Giấy bảo hành: ghi rõ số tháng, có gồm main, card và màn hình'];
+const nen=c=>(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h)};
+const chu=(g,t,x,y,c,cx=16)=>{g.fillStyle=c;g.font=`${cx}px "Segoe UI",sans-serif`;g.textAlign='center';g.fillText(t,x,y)};
+const BM=[
+ ['Nền trắng','Tìm chấm đen, vết ố vàng, mảng tối. Bốn góc phải trắng đều.',nen('#fff')],
+ ['Nền đen','Tìm chấm sáng. Nhìn viền và góc: hở sáng nhẹ là bình thường, loang thành mảng lớn là lỗi. Nên che bớt đèn.',nen('#000')],
+ ['Nền đỏ','Tìm chấm khác màu.',nen('#f00')],['Nền xanh lá','Tìm chấm khác màu.',nen('#0f0')],['Nền xanh dương','Tìm chấm khác màu.',nen('#00f')],
+ ['Nền xám','Nhìn cả màn: không được có sọc, đốm mờ, vết ấn hay mảng ám màu.',nen('#808080')],
+ ['Xám tối','Tìm vết ấn, mảng sáng do màn từng bị đè.',nen('#262626')],
+ ['Dải chuyển màu','Các dải phải mượt, không gãy khúc rõ hay loang màu lạ.',(g,w,h)=>{['#fff','#f00','#0f0','#00f'].forEach((c,i)=>{const d=g.createLinearGradient(0,0,w,0);d.addColorStop(0,'#000');d.addColorStop(1,c);g.fillStyle=d;g.fillRect(0,h/4*i,w,h/4+1)})}],
+ ['Chi tiết vùng tối và sáng','Hàng trên từ ô 8 trở lên phải thấy được. Hàng dưới từ ô 247 trở xuống phải phân biệt được với nền trắng.',(g,w,h)=>{nen('#000')(g,w,h);g.fillStyle='#fff';g.fillRect(0,h*.4,w,h);const n=8,o=w/(n+1),k=o*.7;
+   for(let i=0;i<n;i++){const v=[1,2,3,5,8,12,18,26][i],x=o*(i+1)-k/2;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(x,h*.08,k,h*.2);chu(g,v,x+k/2,h*.33,'#777');const u=[254,253,252,250,247,243,237,229][i];g.fillStyle=`rgb(${u},${u},${u})`;g.fillRect(x,h*.46,k,h*.2);chu(g,u,x+k/2,h*.71,'#777')}}],
+ ['Màu sắc','Đỏ phải ra đỏ tươi, không ngả cam. Màu da tự nhiên. So hai máy cạnh nhau ở bước này sẽ thấy rõ màn 65% và 100% sRGB.',(g,w,h)=>{const m=['#e00000','#ff7a00','#ffd800','#00b140','#00a8c8','#0038e0','#7a1fc4','#e0218a','#f3cfb4','#e0ac86','#b97a56','#7a4a30','#87b5e0','#5f8f3a','#c9b18a','#808080'];m.forEach((c,i)=>{g.fillStyle=c;g.fillRect(w/8*(i%8),h/2*(i>>3),w/8+1,h/2+1)})}],
+ ['Chữ và nét mảnh','Chữ ở giữa và bốn góc phải nét như nhau. Ô sọc không được nhòe thành mảng một màu có vệt.',(g,w,h,q)=>{nen('#fff')(g,w,h);[[.14,.12],[.86,.12],[.5,.4],[.14,.7],[.86,.7]].forEach(([x,y])=>{[12,15,20].forEach((c,i)=>chu(g,'Tiếng Việt sắc nét 0123',w*x,h*y+i*28*q-20*q,'#000',c*q));for(let i=0;i<60;i++){g.fillStyle='#000';g.fillRect(Math.round(w*x-60)+i*2,Math.round(h*y+58*q),1,30)}for(let i=0;i<15;i++)g.fillRect(Math.round(w*x+70),Math.round(h*y+58*q)+i*2,60,1)})}],
+ ['Góc nhìn','Nghiêng đầu sang trái, phải, nhìn từ trên xuống. Màu có thể tối đi chút, nhưng không được đảo màu hay ngả vàng mạnh.',(g,w,h)=>{const d=g.createLinearGradient(0,0,0,h);d.addColorStop(0,'#3f7fc0');d.addColorStop(.5,'#e9c9a8');d.addColorStop(1,'#2d5a3a');g.fillStyle=d;g.fillRect(0,0,w,h)}],
+ ['Chuyển động','Nhìn theo ô chạy: bóng mờ ngắn là bình thường, kéo đuôi dài hay giật cục là kém.',null]];
+/* ---- thử tay: T là toàn bộ kết quả thử tay của máy này ---- */
+const KTN=['Bản lề','Vỏ máy','Ốc đáy, tem','Đèn bàn phím','Bàn di chuột','Cổng kết nối','Cổng sạc','Quạt','Wi-Fi, Bluetooth','Ngủ rồi mở lại','Giấy bảo hành'];
+const CHTEN={phim:'Bàn phím',loa:'Loa',cam:'Webcam và mic'};
+function xetTay(m){const t=m.tay,k=[];if(!t)return k;const n=t.man||{},i=Object.keys(n),l=i.filter(x=>!n[x]);
+ if(l.length)k.push(['xau','Màn hình bị chấm lỗi ở: '+l.map(x=>BM[x][0].toLowerCase()).join(', ')+'.',l.length>2?'nang':'gia']);else if(i.length)k.push(i.length===BM.length?['tot',`Màn hình đạt cả ${i.length} bước xem bằng mắt.`]:['vua',`Màn hình mới xem ${i.length}/${BM.length} bước, chưa thấy lỗi.`]);
+ const c=t.cham||{},tot=[];Object.keys(CHTEN).forEach(x=>{if(c[x]===0)k.push(['xau',CHTEN[x]+' bị chấm lỗi.','gia']);else if(c[x]===1||x==='phim'&&t.phimdu)tot.push(CHTEN[x].toLowerCase())});if(tot.length)k.push(['tot','Thử được: '+tot.join(', ')+'.']);
+ const a=t.mat||{},h=Object.keys(a).filter(x=>!a[x]);h.forEach(x=>k.push(['xau',KTN[x]+' bị chấm lỗi.',x==='0'||x==='6'?'nang':'gia']));if(!h.length&&Object.keys(a).length===KT.length)k.push(['tot',`Đạt cả ${KT.length} mục xem bằng mắt.`]);
+ if(t.cardtreo)k.push(['xau','Driver card từng bị treo khi chạy thử nặng.','nang']);return k}
+const cardRoi=m=>[m.nv&&m.nv.ten,...mang(m.gpu).map(g=>g.ten)].some(t=>/NVIDIA|RTX|GTX|RX \d/i.test(t||''));
+function thieuGi(m){const t=m.tay||{},c=t.cham||{},k=[],n=Object.keys(t.man||{}).length,a=Object.keys(t.mat||{}).length;
+ if(m.web)k.push('pin, ổ cứng, RAM, CPU (cần tải công cụ)');else{if(mang(m.odia).some(d=>!docO(d))||!mang(m.odia).length)k.push('sức khỏe ổ cứng');if(!m.tai)k.push('CPU khi chạy nặng');else if(ban(m))k.push('đo lại CPU lúc máy rảnh');if(cardRoi(m)&&!m.nvtai&&!t.diem)k.push('card màn hình')}
+ if(n<BM.length)k.push(n?`màn hình (mới ${n}/${BM.length} bước)`:'màn hình');if(c.phim==null&&!t.phimdu)k.push('bàn phím');if(c.loa==null)k.push('loa');if(c.cam==null)k.push('webcam và mic');if(a<KT.length)k.push(a?`xem bằng mắt (mới ${a}/${KT.length} mục)`:'xem bằng mắt');return k}
+function ketLuan(m){if(!laLap(m)&&!m.web)return{l:'',t:'Máy làm mốc so sánh',s:ban(m)?'Nhưng lúc đo CPU máy đang bận, nên chưa dùng làm mốc được. Bấm Đo lại CPU trong công cụ khi máy rảnh.':'Đây không phải laptop nên không có kết luận mua hay không.',k:[],n:[]};
+ const k=xet(m),nang=k.filter(x=>x[2]==='nang'),gia=k.filter(x=>x[2]==='gia'),n=thieuGi(m),r=x=>x.map(y=>y[1]);
+ if(nang.length)return{l:'xau',t:'Bỏ qua',s:'Có lỗi khó sửa hoặc sửa tốn tiền. Chỉ nên mua khi shop sửa xong và bảo hành rõ ràng.',k:r([...nang,...gia]),n};
+ if(gia.length)return{l:'vua',t:'Trả giá',s:'Mua được nếu shop bớt tiền hoặc sửa các mục sau.',k:r(gia),n};
+ if(n.length)return{l:'',t:'Chưa đủ để kết luận',s:'Chưa thấy lỗi nào, nhưng còn mục chưa thử.',k:[],n};
+ return{l:'tot',t:'Nên mua',s:'Không thấy lỗi nào trong các mục đã thử.'+(k.some(x=>x[0]==='vua')?' Đọc thêm các mục lưu ý bên dưới.':''),k:[],n}}
+function veNhanXet(){if(!may)return;const m={...may,tay:T},q=ketLuan(m);$('#ketluan').innerHTML=`<div class="kl ${q.l}"><strong>${q.t}</strong><p>${E(q.s)}</p>${q.k.length?'<ul>'+q.k.map(x=>`<li>${E(x)}</li>`).join('')+'</ul>':''}${q.n.length?`<p class="thieu"><b>Còn chưa thử:</b> ${E(q.n.join(', '))}.</p>`:''}${q.l?'<p class="thieu">Kết luận này chỉ xét tình trạng máy, chưa xét giá so với thị trường.</p>':''}</div>`;
+ const k=xet(m);$('#canhbao').innerHTML=k.length?'<ul class="ds">'+k.map(([l,t])=>`<li><span class="tag ${l}">${CHU[l]}</span><span>${E(t)}</span></li>`).join('')+'</ul>':'';veQR()}
+let may,T;
+function chonMay(){may=DL.find(m=>m.id===NAY)||DL[DL.length-1];const a=may&&may.tay,b=!(may&&may.quaqr)&&kho(PHIEN,'ktl-'+NAY);T=Object.assign({v:1,t:0,man:{},phim:[],so:false,cham:{},mat:{}},b&&(!a||b.t>=a.t)?b:a);if(may)may.tay=T}
+function veMay(){$('#ten').textContent=may?tinh(may).ten:'Kiểm tra laptop';if(may){$('#duoi').textContent=may.web?'':'Kiểm tra lúc '+may.luc+(may.ghichu?', '+may.ghichu:'');veNhanXet();const d=dong(may);$('#bang').hidden=!d.length;$('#bang').previousElementSibling.hidden=!d.length;$('#bang').innerHTML=d.map(([t,v,s,g])=>`<tr><th>${E(t)}</th><td>${E(v)}${g?` <span class="tag ${g[0]}">${E(g[1])}</span>`:''}${s?`<small>${E(s)}</small>`:''}</td></tr>`).join('');$('#guikq').hidden=!!may.quaqr}
+ else{$('#duoi').textContent='Chưa có dữ liệu. Bấm đúp file BAM-VAO-DAY.bat để đọc thông số máy.';$('#may').innerHTML='<p>Phần "Thử tay" vẫn dùng được ngay.</p>'}}
+/* lưu: giữ trong trang, đồng thời gửi về công cụ để ghi ra file cạnh báo cáo */
+let henluu,choso=0;const noi=t=>$('#luutt').textContent=t;
+function luuTay(){T.t=Date.now();T.phimn=T.phim.length;kho(PHIEN,'ktl-'+NAY,T);if(may)veNhanXet();if(CHU_DONG){noi('Đang lưu…');clearTimeout(henluu);henluu=setTimeout(gui,600)}}
+async function gui(){try{const r=await fetch('luu',{method:'POST',body:JSON.stringify(T)});if(!r.ok)throw 0;choso=+await r.text();setTimeout(hoi,900)}catch(e){matnoi()}}
+let mat=false;const matnoi=()=>{mat=true;noi(NAY?'Công cụ đã tắt nên kết quả thử tay mới không lưu vào file được. Quét mã QR để giữ lại, hoặc chạy lại công cụ.':'Công cụ đã tắt. Đóng cửa sổ này rồi bấm đúp BAM-VAO-DAY.bat để chạy lại.')};
+let ban0=null;const dangban=()=>$('#phu')||$('#gl')._dung||$('#cam').srcObject;
+async function hoi(){try{const r=await fetch('ban');if(!r.ok)throw 0;const d=await r.json(),b=d.b,l=d.l;if(mat){mat=false;noi('')}veApp(d);if(choso)noi(l>=choso?'Đã lưu kết quả thử tay.':'Chưa ghi được ra USB. Cắm lại USB, công cụ sẽ tự lưu.');if(ban0==null)ban0=b;else if(b!==ban0&&!dangban()&&(l>=choso||!NAY))location.reload()}catch(e){matnoi()}}
+if(CHU_DONG){hoi();setInterval(hoi,1000);addEventListener('pagehide',()=>{if(T&&T.t&&may)navigator.sendBeacon('luu',JSON.stringify(T));navigator.sendBeacon('dong')})}else if(!WEB&&DL.length)noi('Trang này mở từ file nên kết quả thử tay mới chỉ giữ tạm. Quét mã QR để giữ lại.');
+/*KHOI-WEB*/
+/* ---- thẻ ---- */
+function the(t){$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['may','tay','so'].forEach(i=>$('#'+i).hidden=i!==t);dangtay=t==='tay';if(t==='so')veSo();kho(PHIEN,'ktl-the',t)}
+let dangtay=false;$$('nav button').forEach(b=>b.onclick=()=>{the(b.dataset.t);b.blur()});
+/* ---- so 2 máy ---- */
+function veSo(){const h=$('#soo');if(WEB)veLuu();if(DL.length<2&&WEB){h.innerHTML='<p>Cần ít nhất 2 máy để so. Trên mỗi laptop, chạy công cụ rồi dùng điện thoại này quét mã QR trong báo cáo.</p>';return}if(DL.length<2){h.innerHTML='<h2 style="margin-top:0">Cần ít nhất 2 máy</h2><p>Cắm USB này vào máy thứ hai rồi chạy lại. Kết quả cũ nằm sẵn trên USB nên phần so sánh sẽ tự hiện.</p><p class="mo">Chạy một lần trên PC ở nhà để biết CPU laptop bằng bao nhiêu phần trăm PC.</p>';return}
+ const i0=Math.max(0,DL.findIndex(m=>may&&m.id===may.id)),i1=[...DL.keys()].reverse().find(i=>i!==i0&&laLap(DL[i]))??[...DL.keys()].reverse().find(i=>i!==i0);
+ const op=s=>DL.map((m,i)=>`<option value="${i}"${i===s?' selected':''}>${E(tinh(m).ten)}${m.gia?' - '+vn(m.gia,2)+'tr':''}${m.serial?' (…'+E(m.serial.slice(-4))+')':''}</option>`).join('');
+ h.innerHTML=`<div class="hang"><select id="A" aria-label="Máy thứ nhất">${op(i1)}</select> và <select id="B" aria-label="Máy thứ hai">${op(i0)}</select></div><p class="mo" style="margin:10px 0">Ô nền xanh là bên hơn.</p><table id="bs"></table>`;
+ const sk=m=>{const v=mang(m.odia).map(skO).filter(x=>x!=null);return v.length?Math.min(...v):null},gio=m=>{const v=mang(m.odia).map(x=>x.gio).filter(x=>x!=null);return v.length?Math.max(...v):null};
+ const ve=()=>{const a=DL[$('#A').value],b=DL[$('#B').value],loi=m=>xetTay(m).filter(k=>k[0]==='xau').map(k=>k[1]).join(' '),x=tinh(a),y=tinh(b);
+  const R=[['Kết luận',ketLuan(a).t,ketLuan(b).t,v=>v,0],['Lỗi khi thử tay',loi(a),loi(b),v=>v,0],['Mục chưa thử',laLap(a)||a.web?thieuGi(a).length:null,laLap(b)||b.web?thieuGi(b).length:null,v=>v,0],['Giá',a.gia,b.gia,v=>vn(v,2)+' triệu',-1,0],['Pin còn',x.pin,y.pin,v=>vn(v)+'%',1,2],['Dung lượng pin còn',a.pin&&a.pin.con/1000,b.pin&&b.pin.con/1000,v=>vn(v,1)+' Wh',1,2],['Độ phủ sRGB',x.srgb,y.srgb,v=>vn(v)+'%',1,3],['Tần số quét',x.hz,y.hz,v=>v+'Hz',1,0],
+   ['CPU',a.cpu,b.cpu,v=>v,0],['Tốc độ CPU đo được',x.cpu,y.cpu,v=>vn(v)+' điểm'+(PC?` (${vn(v/PC.tai.cuoi*100)}% PC)`:''),1,30],['CPU tụt khi chạy nặng',x.giam,y.giam,v=>vn(Math.max(0,v))+'%',-1,5],
+   ['Card',x.card,y.card,v=>v,0],['Điện tối đa cho card',x.watt||x.wattdo,y.watt||y.wattdo,v=>vn(v)+' W',1,1],['Điểm card đo được',x.dcard,y.dcard,v=>vn(v,1)+(mocCard()?` (${vn(v/diemDo(mocCard())*100)}% PC)`:''),1,.5],['Godot so với RX 6600',x.dc&&x.dc[0],y.dc&&y.dc[0],v=>'~'+v+'%',1,2],['Blender Cycles so với RX 6600',x.dc&&x.dc[1],y.dc&&y.dc[1],v=>'~'+v+'%',1,2],['Nhiệt card cao nhất',a.nvtai&&a.nvtai.nhiet,b.nvtai&&b.nvtai.nhiet,v=>v+'°C',-1,2],
+   ['RAM',a.ramgb,b.ramgb,v=>vn(v)+'GB',1,0],['Ổ cứng',x.ssd,y.ssd,v=>vn(v)+'GB',1,30],['Sức khỏe ổ cứng',sk(a),sk(b),v=>vn(v)+'%',1,1],['Giờ chạy ổ cứng',gio(a),gio(b),v=>vn(v)+' giờ',-1,50],['Kết nối đã nhận',demCong(a),demCong(b),v=>v,0],['Mục có vấn đề',xet(a).filter(k=>k[0]==='xau').length,xet(b).filter(k=>k[0]==='xau').length,v=>v,-1,0],['Mục cần lưu ý',xet(a).filter(k=>k[0]==='vua').length,xet(b).filter(k=>k[0]==='vua').length,v=>v,-1,0]];
+  $('#bs').innerHTML=`<tr><th></th><th>${E(x.ten)}</th><th>${E(y.ten)}</th></tr>`+R.map(([t,u,v,f,c,sai])=>{const ok=z=>z!=null&&z!==''&&z!==false;if(!ok(u)&&!ok(v))return'';const h=c&&ok(u)&&ok(v)&&Math.abs(u-v)>sai?(u-v)*c>0?1:2:0;const z=(q,n)=>`<td class="${h===n?'thang':''}">${ok(q)?E(f(q)):'<span class="mo">không có số</span>'}</td>`;return`<tr><th>${t}</th>${z(u,1)}${z(v,2)}</tr>`}).join('')};
+ $('#A').onchange=$('#B').onchange=ve;ve()}
+/* ---- chép ---- */
+$('#chep')&&($('#chep').onclick=async()=>{const q=ketLuan(may),t=['Kiểm tra: '+tinh(may).ten,'Kết luận: '+q.t+'. '+q.s,...dong(may).filter(d=>d[0]!=='Serial').map(([a,b,c,g])=>`- ${a}: ${b}${g?', '+g[1].toLowerCase():''}${c?' ('+c+')':''}`),'Nhận xét:',...xet(may).map(([l,s])=>`- [${CHU[l]}] ${s}`),'Còn chưa thử: '+(thieuGi(may).join(', ')||'không còn mục nào')].join('\n');
+ const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();if(!ok)try{await navigator.clipboard.writeText(t);ok=true}catch(e){}$('#chep').textContent=ok?'Đã chép':'Không chép được';setTimeout(()=>$('#chep').textContent='Chép tóm tắt',2000)});
+/* ---- kiểm tra màn hình ---- */
+let hzthat=null;
+function veKqMan(){const kqm=T.man,k=Object.keys(kqm),u=$('#kqman');u.hidden=!k.length;u.innerHTML=k.map(i=>`<li><span class="tag ${kqm[i]?'tot':'xau'}">${kqm[i]?'Được':'Lỗi'}</span><span>${BM[i][0]}</span></li>`).join('');
+ const mx=may&&tinh(may).hz;$('#hzdo').textContent=hzthat?`Màn đang chạy khoảng ${hzthat}Hz${mx&&mx-hzthat>12?`, tấm nền hỗ trợ ${mx}Hz. Vào Settings > Display > Advanced display để bật`:''}.`:''}
+function doHz(){return new Promise(x=>{let n=0,a=0;const d=[];(function v(t){if(a)d.push(t-a);a=t;if(++n<100)requestAnimationFrame(v);else{d.sort((p,q)=>p-q);const m=1000/d[d.length>>1],ch=[48,50,60,75,90,100,120,144,165,180,240,300,360].find(c=>Math.abs(c-m)<c*.03);x(ch||Math.round(m))}})(0)})}
+$('#mau').onclick=async()=>{$('#mau').blur();const d=document.createElement('div');d.id='phu';d.innerHTML='<canvas></canvas><div id="hd" role="dialog" aria-live="polite"><b></b><p></p><div class="hang"><button data-c="1">Được</button><button data-c="0">Lỗi</button><button data-c="lui">Lùi</button><button data-c="nho">Thu nhỏ</button><button data-c="ra">Thoát</button></div><small>Kéo khung này đi chỗ khác, hoặc bấm M để đổi góc, H để ẩn hẳn. Phím cách = Được, L = Lỗi.</small></div>';document.body.append(d);
+ const c=d.querySelector('canvas'),g=c.getContext('2d'),hd=d.querySelector('#hd');let i=0,hen,raf,roi=false,vaofs=false,anhan=false,goc=0,keo=null;
+ const dat=(x,y)=>{hd.style.right=hd.style.bottom='auto';hd.style.left=Math.max(0,Math.min(innerWidth-hd.offsetWidth,x))+'px';hd.style.top=Math.max(0,Math.min(innerHeight-hd.offsetHeight,y))+'px'};
+ const doigoc=()=>{goc=(goc+1)%4;const R=innerWidth-hd.offsetWidth-16,B=innerHeight-hd.offsetHeight-16;dat(goc===1||goc===2?R:16,goc===0||goc===1?B:16)};
+ const nho=()=>{const f=hd.getBoundingClientRect();hd.classList.toggle('nho');hd.querySelector('[data-c=nho]').textContent=hd.classList.contains('nho')?'Mở rộng':'Thu nhỏ';dat(f.left,f.bottom-hd.offsetHeight)};
+ const hien=()=>{if(anhan)return;hd.classList.remove('an');d.style.cursor='';clearTimeout(hen);hen=setTimeout(()=>{hd.classList.add('an');d.style.cursor='none'},3000)};
+ const ve=()=>{cancelAnimationFrame(raf);const q=devicePixelRatio||1,w=c.width=Math.round(innerWidth*q),h=c.height=Math.round(innerHeight*q),b=BM[i];hd.querySelector('b').textContent=`${i+1}/${BM.length}. ${b[0]}`;hd.querySelector('p').textContent=b[1];
+  if(b[2])b[2](g,w,h,q);else{const lan=t=>{g.fillStyle='#6b7472';g.fillRect(0,0,w,h);[['#fff',.12,480],['#000',.36,960],['#e00000',.6,1440]].forEach(([m,y,v])=>{const x=(t/1000*v*q)%(w+200*q)-200*q;g.fillStyle=m;g.fillRect(x,h*y,120*q,h*.14)});raf=requestAnimationFrame(lan)};raf=requestAnimationFrame(lan)}hien()};
+ const vl=()=>{ve();if(hd.style.left)dat(parseFloat(hd.style.left),parseFloat(hd.style.top))};
+ const ra=()=>{if(roi)return;roi=true;cancelAnimationFrame(raf);clearTimeout(hen);removeEventListener('keydown',k,true);removeEventListener('resize',vl);document.removeEventListener('fullscreenchange',fs);document.fullscreenElement&&document.exitFullscreen();d.remove();luuTay();veKqMan()};
+ const cham=v=>{if(v==='ra')return ra();if(v==='nho'){nho();return hien()}if(v==='lui'){i=Math.max(0,i-1);return ve()}T.man[i]=+v;if(++i>=BM.length)return ra();ve()};
+ const k=e=>{e.preventDefault();e.stopPropagation();if(e.repeat)return;if(e.key==='Escape')ra();else if(e.key==='l'||e.key==='L')cham(0);else if(e.key===' '||e.key==='ArrowRight'||e.key==='Enter')cham(1);else if(e.key==='ArrowLeft')cham('lui');else if(/^m$/i.test(e.key)){anhan=false;hien();doigoc()}else if(/^h$/i.test(e.key)){anhan=!anhan;if(anhan){clearTimeout(hen);hd.classList.add('an');d.style.cursor='none'}else hien()}};
+ const fs=()=>{if(document.fullscreenElement)vaofs=true;else if(vaofs)ra()};
+ d.onmousemove=hien;hd.onclick=e=>{const b=e.target.closest('button');if(b){b.blur();cham(b.dataset.c)}};
+ hd.onpointerdown=e=>{if(e.target.closest('button'))return;const f=hd.getBoundingClientRect();keo=[e.clientX-f.left,e.clientY-f.top];hd.setPointerCapture(e.pointerId);hd.classList.add('keo')};hd.onpointermove=e=>{if(keo){dat(e.clientX-keo[0],e.clientY-keo[1]);hien()}};hd.onpointerup=hd.onpointercancel=()=>{keo=null;hd.classList.remove('keo')};
+ addEventListener('keydown',k,true);addEventListener('resize',vl);document.addEventListener('fullscreenchange',fs);try{await d.requestFullscreen()}catch(e){}if(!roi)ve();
+ doHz().then(h=>{hzthat=T.hz=h;veKqMan()})};
+/* ---- bàn phím ---- */
+const K=[['Escape:Esc','F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12','Delete:Del'],['Backquote:`',...'1234567890'.split('').map(d=>'Digit'+d+':'+d),'Minus:-','Equal:=','Backspace:⌫'],['Tab',...'QWERTYUIOP'.split('').map(d=>'Key'+d+':'+d),'BracketLeft:[','BracketRight:]','Backslash:\\'],['CapsLock:Caps',...'ASDFGHJKL'.split('').map(d=>'Key'+d+':'+d),'Semicolon:;',"Quote:'",'Enter'],['ShiftLeft:Shift',...'ZXCVBNM'.split('').map(d=>'Key'+d+':'+d),'Comma:,','Period:.','Slash:/','ShiftRight:Shift'],['ControlLeft:Ctrl','MetaLeft:Win','AltLeft:Alt','Space:Cách','AltRight:Alt','ArrowLeft:←','ArrowUp:↑','ArrowDown:↓','ArrowRight:→']];
+const N=[['NumLock:Num','NumpadDivide:/','NumpadMultiply:*','NumpadSubtract:-','NumpadAdd:+','NumpadEnter:Enter'],['0','1','2','3','4','5','6','7','8','9'].map(d=>'Numpad'+d+':'+d).concat('NumpadDecimal:.')];
+let da=new Set,so=false,gophim=!WEB;function vePhim(){$('#bp').innerHTML='<div>'+[...K,...(so?N:[])].map(r=>'<div class="ph">'+r.map(k=>{const i=k.indexOf(':'),c=i<0?k:k.slice(0,i),t=i<0?k:k.slice(i+1);return`<div data-k="${c}" class="${da.has(c)?'x':''}" style="${c==='Space'?'flex:5':/Shift|Enter|Caps|Back(space)|Tab/.test(c)&&!/Numpad/.test(c)?'flex:1.7':''}">${E(t)}</div>`}).join('')+'</div>').join('')+'</div>';const t=$$('#bp [data-k]').length;$('#demphim').textContent=`${$$('#bp .x').length}/${t} phím`;T.phimdu=t>0&&$$('#bp .x').length===t}
+const quaphim=e=>!dangtay||!gophim||$('#phu')||/^(INPUT|SELECT)$/.test(e.target.tagName);addEventListener('keydown',e=>{if(quaphim(e))return;e.preventDefault();if(da.has(e.code))return;da.add(e.code);T.phim=[...da];vePhim();luuTay()});addEventListener('keyup',e=>{if(!quaphim(e))e.preventDefault()});
+$('#gophimo').hidden=!WEB;$('#gophim').onclick=e=>{gophim=!gophim;e.target.textContent=gophim?'Xong, thôi gõ thử':'Bắt đầu gõ thử';e.target.blur()};
+const tenso=()=>$('#numpad').textContent=so?'Bỏ cụm phím số':'Máy có cụm phím số';$('#numpad').onclick=e=>{T.so=so=!so;tenso();e.target.blur();vePhim();luuTay()};$('#xoaphim').onclick=e=>{da.clear();T.phim=[];delete T.cham.phim;e.target.blur();vePhim();veCham();luuTay()};
+/* ---- nút Được / Lỗi của phím, loa, webcam ---- */
+function veCham(){$$('[data-cham] button').forEach(b=>b.setAttribute('aria-pressed',T.cham[b.parentNode.dataset.cham]===+b.dataset.v))}
+$$('[data-cham] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.cham,v=+b.dataset.v;b.blur();if(T.cham[k]===v)delete T.cham[k];else T.cham[k]=v;if(k==='cam'&&$('#cam').srcObject){$('#cam').srcObject.getTracks().forEach(x=>x.stop());$('#cam').srcObject=null;$('#camo').hidden=true}veCham();luuTay()});
+/* ---- loa ---- */
+let ac;$$('[data-loa]').forEach(b=>b.onclick=()=>{b.blur();ac=ac||new AudioContext;ac.resume();const o=ac.createOscillator(),g=ac.createGain(),p=ac.createStereoPanner(),t=ac.currentTime,q=+b.dataset.loa;p.pan.value=q;o.connect(g).connect(p).connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.05);const l=q?1.5:6;if(q)o.frequency.value=600;else{o.frequency.setValueAtTime(80,t);o.frequency.exponentialRampToValueAtTime(9000,t+l)}g.gain.setValueAtTime(.3,t+l-.05);g.gain.linearRampToValueAtTime(0,t+l);o.start();o.stop(t+l)});
+/* ---- webcam, mic ---- */
+$('#mocam').onclick=async e=>{e.target.blur();try{const s=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$('#camo').hidden=false;$('#cam').srcObject=s;$('#camtt').textContent='';ac=ac||new AudioContext;ac.resume();const a=ac.createAnalyser();ac.createMediaStreamSource(s).connect(a);const d=new Uint8Array(a.fftSize);(function v(){a.getByteTimeDomainData(d);$('#mic').value=Math.min(100,Math.max(...d.map(x=>Math.abs(x-128)))*2);if($('#cam').srcObject)requestAnimationFrame(v)})()}catch(x){$('#camtt').textContent='Không mở được. Cho phép trình duyệt dùng webcam, hoặc thử bằng ứng dụng Camera của Windows.'}};
+/* ---- card ---- */
+const LIEN=t=>/Intel|Radeon.*Graphics|680M|660M|780M/i.test(t)&&!/NVIDIA|RTX|GTX/i.test(t);
+$('#thucard').onclick=e=>{const nut=e.target;nut.blur();const c=$('#gl');if(c._dung){c._dung();return}
+ c.hidden=false;c.width=1280;c.height=720;const g=c._g||(c._g=c.getContext('webgl2',{powerPreference:'high-performance',antialias:false,alpha:false}));const tt=$('#gltt');if(!g){tt.textContent='Trình duyệt không mở được WebGL2. Thử bằng Edge hoặc Chrome bản mới.';return}if(CHU_DONG)lenh('card');
+ const x=g.getExtension('WEBGL_debug_renderer_info'),ten=((x&&g.getParameter(x.UNMASKED_RENDERER_WEBGL))||'').replace(/^ANGLE \([^,]*, |Direct3D.*$/g,'').trim();
+ const D='#version 300 es\nprecision highp float;precision highp sampler2D;uniform float t;uniform sampler2D s;out vec4 o;const vec2 r=vec2(1280.,720.);\n';
+ const FS=[
+ /* giống cảnh 3D: tính điểm */ `float m(vec3 p){vec3 z=p;float d=1.,q=0.;for(int i=0;i<9;i++){q=length(z);if(q>2.)break;float a=acos(z.z/q)*8.+t*.2,b=atan(z.y,z.x)*8.;d=pow(q,7.)*8.*d+1.;z=pow(q,8.)*vec3(sin(a)*cos(b),sin(b)*sin(a),cos(a))+p;}return .5*log(q)*q/d;}void main(){vec2 u=(gl_FragCoord.xy*2.-r)/r.y;float n=0.,d=0.;vec3 e=vec3(2.4*sin(.6),.4,2.4*cos(.6)),f=normalize(-e),k=normalize(cross(f,vec3(0,1,0))),v=normalize(u.x*k+u.y*cross(k,f)+1.8*f);for(int i=0;i<110;i++){float h=m(e+v*d);if(h<.0007||d>5.)break;d+=h;n+=1.;}o=vec4(d<5.?mix(vec3(.05,.42,.36),vec3(1.,.8,.4),n/60.):vec3(.02),1.);}`,
+ /* ép khối tính toán */ `void main(){vec2 u=gl_FragCoord.xy/r;vec4 a=.1+.8*fract(vec4(u,u.yx)+vec4(0.,.21,.47,.73)+t*.001),b=.1+.8*a.wzyx,c=.1+.8*a.yxwz,d=.1+.8*b.zwxy;for(int i=0;i<160;i++){a=a*(3.97-3.97*a);b=b*(3.96-3.96*b);c=c*(3.95-3.95*c);d=d*(3.94-3.94*d);a=a*.98+b*.02;b=b*.98+c*.02;c=c*.98+d*.02;d=d*.98+a*.02;}o=vec4((a+b+c+d).xyz*.08,.5);}`,
+ /* ép tính toán + bộ nhớ */ `void main(){vec2 u=gl_FragCoord.xy/r*3.;vec4 a=vec4(0.),b=vec4(u,u.yx);for(int i=0;i<40;i++){vec4 k=textureLod(s,u+b.xy*.02,0.);vec4 l=textureLod(s,u*1.7-b.zw*.02+t*.01,1.);a=a*.93+k*l;b=b*l+k*.5;b=b*a+l;a=a*k+b*.1;b=clamp(b,-2.,2.);u+=vec2(.013,.021);}o=vec4(.15+.15*sin(a.xyz*3.),.5);}`];
+ const sh=(t,q)=>{const o=g.createShader(t);g.shaderSource(o,q);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));return o};
+ if(!c._p){const vs=sh(g.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}');c._p=FS.map(f=>{const p=g.createProgram();g.attachShader(p,vs);g.attachShader(p,sh(g.FRAGMENT_SHADER,D+f));g.linkProgram(p);return p});
+  const mau=()=>{const x=g.createTexture();g.bindTexture(g.TEXTURE_2D,x);return x};c._nhieu=mau();const N=1024,a=new Uint8Array(N*N*4);let h=1234567;for(let i=0;i<a.length;i++){h=(h*1103515245+12345)&0x7fffffff;a[i]=h>>16}g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,N,N,0,g.RGBA,g.UNSIGNED_BYTE,a);g.generateMipmap(g.TEXTURE_2D);
+  const dich=mau();g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,1280,720,0,g.RGBA,g.UNSIGNED_BYTE,null);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);c._fb=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,c._fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,dich,0)}
+ g.bindTexture(g.TEXTURE_2D,c._nhieu);g.viewport(0,0,1280,720);
+ /* [bài, số giây, tên] : bài 0 chạy đầu và cuối để biết có tụt vì nóng không */
+ const L=[[0,45,'tính điểm lần 1'],[1,50,'ép điện 1'],[2,50,'ép điện 2'],[0,35,'tính điểm lần 2']],tong=L.reduce((a,b)=>a+b[1],0);
+ const t0=performance.now(),diem=[[],[],[],[]];let hang=[],pha=-1,tp=t0,dem=0,ts=t0,moi=[1,1,1],xong=false,an=false,hen,raf,tvao=0;
+ const het=ly=>{if(xong)return;xong=true;c._dung=null;clearTimeout(hen);cancelAnimationFrame(raf);hang.forEach(h=>g.deleteSync(h.f));nut.textContent='Thử card 3 phút';if(CHU_DONG)setTimeout(lenh,1200,'xongcard');if(ly){tt.textContent=ly;if(/treo/.test(ly)){T.cardtreo=true;luuTay()}return}
+  const tb=a=>{a=a.slice(Math.min(8,a.length>>1));return a.length?a.reduce((x,y)=>x+y,0)/a.length:0},a=tb(diem[0]),b=tb(diem[3]);tt.textContent=`Xong. ĐIỂM CARD: ${b.toFixed(1)}. Chạy trên ${ten}. Lần đầu ${a.toFixed(1)}${b<a*.85?', tụt nhiều sau khi nóng máy':', giữ ổn định'}.${CHU_DONG?' Điểm đã tự lưu.':''}${LIEN(ten)?' Lưu ý: đang chạy trên card liền, điểm này không phải của card rời.':''}${an?' Có lúc trang bị che hoặc thu nhỏ, nên chạy lại cho chính xác.':''}`;T.diem=Math.round(b*10)/10;T.diemlien=LIEN(ten);T.tdiem=Date.now();luuTay()};
+ c._dung=()=>het('Đã dừng sớm.');nut.textContent='Dừng';
+ const ve=()=>{if(xong)return;g.bindFramebuffer(g.READ_FRAMEBUFFER,c._fb);g.bindFramebuffer(g.DRAW_FRAMEBUFFER,null);g.blitFramebuffer(0,0,1280,720,0,0,1280,720,g.COLOR_BUFFER_BIT,g.NEAREST);raf=requestAnimationFrame(ve)};
+ const vong=()=>{if(xong)return;const t=performance.now(),s=(t-t0)/1000;if(s>=tong)return het();if(document.hidden)an=true;if(g.isContextLost())return het('Driver card bị treo giữa chừng. Đây là dấu hiệu xấu, nên thử lại một lần nữa.');
+  let q=0,k=s;while(k>=L[q][1]){k-=L[q][1];q++}const bai=L[q][0];if(q!==pha){pha=q;dem=0;ts=t}
+  while(hang.length&&g.getSyncParameter(hang[0].f,g.SYNC_STATUS)===g.SIGNALED){const h=hang.shift();g.deleteSync(h.f);const lau=t-Math.max(h.t,tvao);tvao=t;if(h.q===pha)dem+=h.n;if(hang.length){if(lau<9&&moi[h.b]<400)moi[h.b]=Math.ceil(moi[h.b]*1.25);else if(lau>22&&moi[h.b]>1)moi[h.b]=Math.max(1,Math.floor(moi[h.b]*.75))}}
+  /* luôn giữ sẵn 4 lô việc để card không có lúc nghỉ */
+  while(hang.length<4){const p=c._p[bai];g.bindFramebuffer(g.DRAW_FRAMEBUFFER,c._fb);g.useProgram(p);g.uniform1f(g.getUniformLocation(p,'t'),bai?s:0);if(bai){g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA)}else g.disable(g.BLEND);for(let i=0;i<moi[bai];i++)g.drawArrays(g.TRIANGLES,0,3);hang.push({f:g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0),n:moi[bai],b:bai,q:pha,t:performance.now()});g.flush()}
+  if(t-ts>=1000){diem[pha].push(dem*1000/(t-ts));dem=0;ts=t;tt.textContent=`${Math.round(s)}/${tong} giây, ${L[pha][2]}. Giữ trang này hiện trên màn. Đang chạy trên ${ten||'card chưa rõ'}${LIEN(ten)?'. Đây là card liền: vào Settings > Display > Graphics, chọn trình duyệt chạy High performance rồi mở lại':''}`}
+  hen=setTimeout(vong,2)};vong();raf=requestAnimationFrame(ve)};
+/* ---- xem bằng mắt ---- */
+function veMat(){const kq=T.mat;
+$('#kt').innerHTML=KT.map((t,i)=>`<li><label>${t}</label><span class="hang"><button class="d" data-i="${i}" data-v="1" aria-pressed="${kq[i]===1}">Được</button><button class="l" data-i="${i}" data-v="0" aria-pressed="${kq[i]===0}">Lỗi</button></span></li>`).join('')}
+$('#kt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const kq=T.mat,i=b.dataset.i,v=+b.dataset.v;if(kq[i]===v)delete kq[i];else kq[i]=v;luuTay();$$(`#kt [data-i="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',kq[i]===+x.dataset.v));b.blur()};
+/* ---- mã QR (chế độ byte, mức sửa lỗi L) ---- */
+const QE=[7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],QB=[1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25];
+function maQR(chuoi){const by=[...new TextEncoder().encode(chuoi)];
+ const tho=v=>{let r=(16*v+128)*v+64;if(v>1){const n=(v/7|0)+2;r-=(25*n-10)*n-55;if(v>6)r-=36}return r>>3},succhua=v=>tho(v)-QE[v-1]*QB[v-1];
+ let v=1;while(v<=40&&by.length+(v<10?2:3)>succhua(v))v++;if(v>40)return null;
+ const n=v*4+17,bit=[],day=(x,l)=>{for(let i=l-1;i>=0;i--)bit.push(x>>i&1)};day(4,4);day(by.length,v<10?8:16);by.forEach(b=>day(b,8));
+ const cap=succhua(v)*8;day(0,Math.min(4,cap-bit.length));while(bit.length%8)bit.push(0);for(let p=0xEC;bit.length<cap;p^=0xFD)day(p,8);
+ const dl=[];for(let i=0;i<bit.length;i+=8)dl.push(bit.slice(i,i+8).reduce((a,b)=>a*2+b,0));
+ const nhan=(a,b)=>{let z=0;for(let i=7;i>=0;i--){z=z<<1^(z>>7)*0x11D;z^=(b>>i&1)*a}return z};
+ const e=QE[v-1],kh=QB[v-1],T0=tho(v),ngan=kh-T0%kh,dai=(T0/kh|0)-e;const gs=Array(e).fill(0);gs[e-1]=1;for(let i=0,r=1;i<e;i++){for(let j=0;j<e;j++){gs[j]=nhan(gs[j],r);if(j+1<e)gs[j]^=gs[j+1]}r=nhan(r,2)}
+ const K=[];for(let i=0,p=0;i<kh;i++){const d=dl.slice(p,p+=dai+(i<ngan?0:1)),r=Array(e).fill(0);d.forEach(b=>{const f=b^r.shift();r.push(0);gs.forEach((c,j)=>r[j]^=nhan(c,f))});K.push([d,r])}
+ const ra=[];for(let i=0;i<=dai;i++)K.forEach(k=>i<k[0].length&&ra.push(k[0][i]));for(let i=0;i<e;i++)K.forEach(k=>ra.push(k[1][i]));
+ const m=Array.from({length:n},()=>Array(n).fill(0)),c=Array.from({length:n},()=>Array(n).fill(false)),dat=(x,y,b)=>{m[y][x]=b?1:0;c[y][x]=true};
+ for(let i=0;i<n;i++){dat(6,i,i%2===0);dat(i,6,i%2===0)}
+ [[3,3],[n-4,3],[3,n-4]].forEach(([x,y])=>{for(let j=-4;j<5;j++)for(let i=-4;i<5;i++){const d=Math.max(Math.abs(i),Math.abs(j)),a=x+i,b=y+j;if(a>=0&&a<n&&b>=0&&b<n)dat(a,b,d!==2&&d!==4)}});
+ if(v>1){const q=(v/7|0)+2,st=v===32?26:Math.ceil((v*4+4)/(q*2-2))*2,P=[6];for(let p=n-7;P.length<q;p-=st)P.splice(1,0,p);P.forEach((x,i)=>P.forEach((y,j)=>{if(i===0&&j===0||i===0&&j===q-1||i===q-1&&j===0)return;for(let b=-2;b<3;b++)for(let a=-2;a<3;a++)dat(x+a,y+b,Math.max(Math.abs(a),Math.abs(b))!==1)}))}
+ const dang=k=>{const d=8|k;let r=d;for(let i=0;i<10;i++)r=r<<1^(r>>9)*0x537;const b=(d<<10|r)^0x5412,g=i=>b>>i&1;for(let i=0;i<6;i++)dat(8,i,g(i));dat(8,7,g(6));dat(8,8,g(7));dat(7,8,g(8));for(let i=9;i<15;i++)dat(14-i,8,g(i));for(let i=0;i<8;i++)dat(n-1-i,8,g(i));for(let i=8;i<15;i++)dat(8,n-15+i,g(i));dat(8,n-8,1)};dang(0);
+ if(v>6){let r=v;for(let i=0;i<12;i++)r=r<<1^(r>>11)*0x1F25;const b=v<<12|r;for(let i=0;i<18;i++){const a=n-11+i%3,d=i/3|0;dat(a,d,b>>i&1);dat(d,a,b>>i&1)}}
+ let i=0;for(let r=n-1;r>0;r-=2){if(r===6)r=5;for(let t=0;t<n;t++)for(let j=0;j<2;j++){const x=r-j,y=(r+1&2)===0?n-1-t:t;if(!c[y][x]&&i<ra.length*8){m[y][x]=ra[i>>3]>>(7-(i&7))&1;i++}}}
+ const MN=[(x,y)=>(x+y)%2,(x,y)=>y%2,x=>x%3,(x,y)=>(x+y)%3,(x,y)=>((x/3|0)+(y/2|0))%2,(x,y)=>x*y%2+x*y%3,(x,y)=>(x*y%2+x*y%3)%2,(x,y)=>((x+y)%2+x*y%3)%2],lat=k=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!c[y][x]&&!MN[k](x,y))m[y][x]^=1};
+ const phat=()=>{let s=0,den=0;for(const L of[(a,b)=>m[a][b],(a,b)=>m[b][a]])for(let a=0;a<n;a++){let z=-1,q=0,h='';for(let b=0;b<n;b++){const w=L(a,b);h+=w;if(w===z){if(++q===5)s+=3;else if(q>5)s++}else{z=w;q=1}}s+=40*(h.split(/(?=10111010000)|(?=00001011101)/).length-1)}
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){den+=m[y][x];if(x&&y&&m[y][x]===m[y-1][x]&&m[y][x]===m[y][x-1]&&m[y][x]===m[y-1][x-1])s+=3}return s+10*Math.floor(Math.abs(den/n/n*20-10))};
+ let tot=0,it=1/0;for(let k=0;k<8;k++){dang(k);lat(k);const p=phat();if(p<it){it=p;tot=k}lat(k)}dang(tot);lat(tot);return m}
+/* ---- gói kết quả vào đường link của mã QR. Phần sau dấu # chỉ nằm trên điện thoại, trình duyệt không gửi nó lên máy chủ ---- */
+const DIACHI='https://8tek.net/laptop/';
+const COT='s:qid s:luc n:gia s:ghichu s:hang s:mau s:s4 s:cpu n:nhan n:luong n:ramgb n:khe s:windows s:caiwin b:laptop b:banquyen b:serialthat b:web n:man.rong n:man.cao n:man.hz n:man.hzmax n:man.inch s:man.panel s:man.tenpanel n:pin.goc n:pin.con n:pin.lan s:nv.ten n:nv.mb n:nv.power_max_limit n:nv.power_default_limit n:nv.enforced_power_limit n:nv.power_limit n:nhatky.satnguon n:nhatky.manxanh n:nhatky.phancung n:nhatky.card n:tai.dau n:tai.cuoi n:tai.ban n:tai.nhiet n:tai.pin0 n:tai.pin1 b:tai.sac s:nvtai.ten n:nvtai.nhiet n:nvtai.dien n:nvtai.diendinh n:nvtai.tai b:nvtai.cham n:nvtai.nong n:nvtai.diem2 n:tay.t n:tay.hz n:tay.diem b:tay.diemlien b:tay.cardtreo n:tay.phimn b:tay.phimdu n:tay.cham.phim n:tay.cham.loa n:tay.cham.cam'.split(' ').map(x=>[x[0],x.slice(2).split('.')]);
+const BANG={ram:['n:gb','s:loai','n:mhz'],gpu:['s:ten','n:mb'],odia:['s:ten','n:gb','s:loai','s:tot','n:canhbao','n:nhiet','n:duphong','n:nguong','n:mon','n:tbghi','n:lanbat','n:gio','n:tatngot','n:loi','s:chu'],cong:['s:loai','s:ten']};
+const ep=(k,v)=>v==null||v===''?null:k==='s'?String(v).slice(0,60):k==='b'?!!v:typeof v==='number'&&isFinite(v)?v:null;
+const bam=s=>{let h=0x811c9dc5;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h.toString(36)};
+const cham10=(o,n)=>Array.from({length:n},(_,i)=>o&&o[i]!=null?+!!o[i]:'-').join(''),tach10=s=>{const o={};[...String(s||'')].forEach((c,i)=>{if(c==='0'||c==='1')o[i]=+c});return o};
+function dong_goi(m){const d={...m,qid:bam(m.id),s4:m.serial&&m.serialthat!==false?String(m.serial).slice(-4):m.s4};
+ const a=COT.map(([k,p])=>ep(k,p.reduce((o,x)=>o==null?o:o[x],d))),t=m.tay||{};
+ const b=Object.entries(BANG).map(([k,c])=>mang(m[k]).slice(0,8).map(x=>{const r=c.map(q=>ep(q[0],x[q.slice(2)]));while(r.length&&r[r.length-1]==null)r.pop();return r}));
+ const mau=m.man&&m.man.mau;return[a,b,mau&&mau.length===6?mau.map(x=>Math.round(x*1024)):0,cham10(t.man,BM.length),cham10(t.mat,KT.length),mang(m.thietbiloi).slice(0,4).map(x=>ep('s',x))]}
+function mo_goi(g){const m={},[a,b,mau,man,mat,loi]=g;COT.forEach(([k,p],i)=>{const v=ep(k,a[i]);if(v==null)return;let o=m;p.slice(0,-1).forEach(x=>o=o[x]=o[x]||{});o[p[p.length-1]]=v});
+ Object.entries(BANG).forEach(([k,c],i)=>{const r=mang(b[i]).slice(0,8).map(x=>Object.fromEntries(c.map((q,j)=>[q.slice(2),ep(q[0],x[j])]).filter(x=>x[1]!=null)));if(r.length)m[k]=r});
+ if(Array.isArray(mau)&&mau.length===6)(m.man=m.man||{}).mau=mau.map(x=>+x/1024);if(m.tay){m.tay.man=tach10(man);m.tay.mat=tach10(mat)}m.thietbiloi=mang(loi).map(x=>ep('s',x)).filter(Boolean);
+ if(!/^[a-z0-9]{1,8}$/.test(m.qid||''))throw Error('thiếu mã máy');m.id='qr-'+m.qid;m.quaqr=true;tinh(m);xet(m);dong(m);ketLuan(m);return m}
+const ong=async(d,O,k)=>new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new O(k))).arrayBuffer());
+async function taoLink(m){const j=new TextEncoder().encode(JSON.stringify(dong_goi(m)));let l='j',d=j;try{const z=await ong(j,CompressionStream,'deflate-raw');if(z.length<j.length){d=z;l='z'}}catch(e){}return DIACHI+'#d=1'+l+btoa(String.fromCharCode(...d)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function docLink(h){const q=/^#d=1([jz])([\w-]{10,6000})$/.exec(h);if(!q)throw Error('link không đúng dạng');let d=Uint8Array.from(atob(q[2].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));if(q[1]==='z')d=await ong(d,DecompressionStream,'deflate-raw');return mo_goi(JSON.parse(new TextDecoder().decode(d)))}
+let henqr;function veQR(){clearTimeout(henqr);henqr=setTimeout(async()=>{const h=$('#qr');if(!may||may.quaqr||!h)return;const m=maQR(await taoLink({...may,tay:T}));if(!m){h.textContent='Kết quả dài quá, không tạo được mã QR.';return}
+ const n=m.length;let p='';m.forEach((r,y)=>r.forEach((b,x)=>{if(b)p+=`M${x+4} ${y+4}h1v1h-1z`}));h.style.width=(n+8)*(n>97?3:4)+'px';h.innerHTML=`<svg viewBox="0 0 ${n+8} ${n+8}" role="img" aria-label="Mã QR chứa kết quả kiểm tra" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n+8}v${n+8}H0z"/><path d="${p}"/></svg>`},300)}
+/* ---- bắt đầu ---- */
+function moTrang(t){chonMay();da=new Set(T.phim);so=!!T.so;tenso();veMay();vePhim();veCham();veMat();veKqMan();the(t)}
+/* ---- riêng trang web: máy đang mở trang, và các máy đã quét QR ---- */
+let rieng=null;
+const daLuu=()=>mang(kho(GIU,'ktl-may')).filter(m=>{try{gonHang(m);tinh(m);xet(m);dong(m);ketLuan(m);return m.quaqr&&/^qr-[a-z0-9]{1,8}$/.test(m.id)}catch(e){return false}});
+function napDS(){DL=[...daLuu(),...(rieng&&(rieng.mau||rieng.tay&&rieng.tay.t)?[rieng]:[])];chuan()}
+function veLuu(){napDS();const d=daLuu();$('#maylu').innerHTML=d.length?'<h2 style="margin-top:0">Máy đã quét trên thiết bị này</h2><ul class="ds kt">'+d.map(m=>`<li><label>${E(tinh(m).ten)}${m.gia?', '+vn(m.gia,2)+' triệu':''} <span class="mo">${E(m.ghichu||'')}</span></label><span class="hang"><button data-xem="${m.id}">Xem</button><button data-xoa="${m.id}">Xóa</button></span></li>`).join('')+'</ul><h2>So sánh</h2>':''}
+$('#maylu').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.xem){kho(PHIEN,'ktl-xem',b.dataset.xem);batDau('may');scrollTo(0,0)}else if(b.dataset.xoa&&confirm('Xóa máy này khỏi thiết bị?')){kho(GIU,'ktl-may',daLuu().filter(m=>m.id!==b.dataset.xoa));if(may&&may.id===b.dataset.xoa){kho(PHIEN,'ktl-xem',null);batDau('so')}else veSo()}};
+async function batDau(t){let loi='';
+ if(location.hash.startsWith('#d=')){try{const m=await docLink(location.hash);if(!kho(GIU,'ktl-may',[...daLuu().filter(x=>x.id!==m.id),m].slice(-30))||!daLuu().some(x=>x.id===m.id))loi='Trình duyệt không cho lưu (có thể đang ẩn danh), nên kết quả này mất khi đóng trang.';kho(PHIEN,'ktl-xem',m.id);rieng=null;history.replaceState(null,'',location.pathname);if(loi){DL=[m];NAY=m.id;document.body.classList.add('xem');moTrang('may');noi(loi);return}t='may'}catch(e){loi='Không đọc được mã QR này. Quét lại, giữ cả mã nằm gọn trong khung hình.';history.replaceState(null,'',location.pathname)}}
+ const x=kho(PHIEN,'ktl-xem'),co=x&&daLuu().find(m=>m.id===x);document.body.classList.toggle('xem',!!co);
+ if(co){rieng=null;DL=daLuu();chuan();NAY=x;moTrang(t||'may');noi('Đã lưu trong trình duyệt của thiết bị này.')}
+ else{rieng=kho(PHIEN,'ktl-web')||{id:'web-'+Math.random().toString(36).slice(2,8),luc:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16).replace('T',' '),web:true};kho(PHIEN,'ktl-web',rieng);DL=[rieng];chuan();NAY=rieng.id;$('#nten').value=rieng.mau||'';$('#ngia').value=rieng.gia?String(rieng.gia).replace('.',','):'';moTrang(t||'tay');noi(loi)}
+ const n=daLuu().length;$('nav[role=tablist] [data-t=so]').textContent=n?`So 2 máy (${n})`:'So 2 máy'}
+const nhap=()=>{rieng.mau=$('#nten').value.trim().slice(0,60);const g=parseFloat($('#ngia').value.replace(',','.'));rieng.gia=g>0?g:null;kho(PHIEN,'ktl-web',{...rieng,tay:undefined});veMay()};$('#nten').oninput=$('#ngia').oninput=nhap;
+$('#vedau').onclick=()=>{kho(PHIEN,'ktl-xem',null);batDau();scrollTo(0,0)};
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#d='))batDau()});
+batDau();
+
+</script>
+</body>
+</html>
