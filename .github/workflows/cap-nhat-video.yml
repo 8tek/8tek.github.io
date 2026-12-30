@@ -32,6 +32,8 @@ jobs:
           node-version: 22
 
       - name: Lay video moi tu YouTube
+        # RSS YouTube có lúc trả 503 (30/12/2026): giữ danh sách video cũ, vẫn xuất bản phần còn lại.
+        continue-on-error: true
         run: node scripts/cap-nhat-video.mjs
 
       - name: Luu thay doi vao repo (de ban sao luu tren may cung co)
