@@ -260,14 +260,16 @@ const theMay = (m) => {
 };
 const dem = (k) => may.filter((m) => m.tt === k).length;
 const soLink = linkOk.length;
-const ngay = homNay();
+const ngay = homNay(); // ngày kiểm link (công cụ gọi thử mọi link mỗi lần dựng)
+// Ngày quét bản ROM lấy từ capNhat của Săn tin: hôm nào không quét được thì trang không ghi là đã cập nhật hôm đó.
+const ngayQuet = capNhatJ.match(/^\d{4}-\d{2}-\d{2}/) ? capNhatJ.slice(0, 10).split('-').reverse().join('/') : ngay;
 const html = `<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Danh sách máy Xiaomi, REDMI, POCO lên HyperOS 4 + link ROM (${ngay.slice(3)}) – 8TEK</title>
-<meta name="description" content="Máy Xiaomi, REDMI, POCO nào được lên HyperOS 4, vùng nào đã có bản chính thức, link tải gói ROM đầy đủ trên máy chủ Xiaomi. Cập nhật ${ngay}.">
+<meta name="description" content="Máy Xiaomi, REDMI, POCO nào được lên HyperOS 4, vùng nào đã có bản chính thức, link tải gói ROM đầy đủ trên máy chủ Xiaomi. Cập nhật ${ngayQuet}.">
 <link rel="canonical" href="https://8tek.net/hyperos-4.html">
 <link rel="icon" href="/assets/logo.png">
 <meta property="og:title" content="Danh sách máy lên HyperOS 4 + link ROM – 8TEK">
@@ -334,7 +336,7 @@ const html = `<!DOCTYPE html>
 <main class="os4">
   <span class="tag">Cập nhật phần mềm</span> <span class="tag c">HyperOS 4</span>
   <h1>Danh sách máy Xiaomi, REDMI, POCO lên HyperOS 4 (kèm link ROM)</h1>
-  <p class="meta">8TEK · Cập nhật <b>${ngay}</b> · ${may.length} máy · ${soLink} link gói ROM đã kiểm (máy chủ trả về đúng file).</p>
+  <p class="meta">8TEK · Cập nhật <b>${ngayQuet}</b> · ${may.length} máy · ${soLink} link gói ROM đã kiểm${ngayQuet === ngay ? '' : ` ngày ${ngay}`} (máy chủ trả về đúng file).</p>
 
   <div class="canh">⚠️ <b>Nếu báo lỗi flash thì chờ bản sau, kể cả máy nội địa Trung (CNXM).</b> Máy chỉ báo "Không thể xác minh bản cập nhật / không thể flash bản ROM này" mà không nêu lý do nào khác thì thường là chưa tới đợt. Máy có ghi lý do (như file hỏng) thì làm theo lý do đó. Chỉ cài gói <b>cùng đuôi</b> với máy (xem Cài đặt → Thiết bị của tôi → phiên bản HyperOS): máy CNXM cài gói CNXM, MIXM cài MIXM. Khác đuôi máy sẽ từ chối, không đổi vùng được bằng cách này.${luuY && /Mi Pilot/.test(luuY) ? ' Gói quốc tế có thể còn phát theo đợt (Mi Pilot).' : ''}</div>
 
