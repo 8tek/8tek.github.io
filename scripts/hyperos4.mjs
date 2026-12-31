@@ -268,7 +268,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Danh sách máy Xiaomi, REDMI, POCO lên HyperOS 4 + link ROM (${ngay.slice(3)}) – 8TEK</title>
+<title>Danh sách máy Xiaomi, REDMI, POCO lên HyperOS 4 + link ROM (${ngayQuet.slice(3)}) – 8TEK</title>
 <meta name="description" content="Máy Xiaomi, REDMI, POCO nào được lên HyperOS 4, vùng nào đã có bản chính thức, link tải gói ROM đầy đủ trên máy chủ Xiaomi. Cập nhật ${ngayQuet}.">
 <link rel="canonical" href="https://8tek.net/hyperos-4.html">
 <link rel="icon" href="/assets/logo.png">
