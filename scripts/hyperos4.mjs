@@ -380,7 +380,7 @@ ${may.map(theMay).join('\n')}
     <li>Link đều là <b>gói đầy đủ (Recovery ROM)</b> trên máy chủ Xiaomi, cài bằng "Chọn gói cập nhật" như video tập 30. 10 ký tự cuối tên file là đầu mã MD5 để so sau khi tải.</li>
     <li>Nhiều gói quốc tế Xiaomi mới phát cho nhóm thử trước: không nằm trong nhóm thì có thể báo lỗi flash, chờ máy tự nhận qua Cài đặt → Cập nhật.</li>
   </ul>
-  <p class="note">Nguồn: lịch HyperOS 4 Xiaomi công bố (Trung Quốc 17/09/2026, quốc tế 03/11/2026), bảng theo dõi của miuirom.org và xiaomifirmware.com; link kiểm trực tiếp trên máy chủ Xiaomi ngày ${ngay}. 8TEK không sửa hay lưu lại file ROM nào.</p>
+  <p class="note">Nguồn: lịch HyperOS 4 Xiaomi công bố (Trung Quốc 17/09/2026, quốc tế 03/11/2026), bảng theo dõi của miuirom.org, xiaomifirmware.com và XiaomiFirmwareUpdater (GitHub); link kiểm trực tiếp trên máy chủ Xiaomi ngày ${ngay}. 8TEK không sửa hay lưu lại file ROM nào.</p>
 </main>
 
 <footer><div class="wrap">
