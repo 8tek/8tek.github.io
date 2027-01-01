@@ -241,7 +241,7 @@ const theMay = (m) => {
   const phu = m.nhom === 'khong'
     ? `<p class="lich">Bản cuối: ${esc(m.banCuoi)} · Android ${esc(m.android)}${m.han ? ` · Vá bảo mật: ${esc(m.han)}` : ''}</p>`
     : (m.banHienTai || m.han ? `<p class="phu">${m.banHienTai ? `Bản mới nhất vùng chính: ${esc(m.banHienTai)}` : ''}${m.han ? ` · Vá bảo mật tới ${esc(m.han)}` : ''}</p>` : '');
-  const li = (o) => `<li><span class="rv">${esc(VUNG[o.vung] || o.vung)}${o.loai === 'Fastboot' ? ' <em>Fastboot</em>' : ''}${o.pilot ? ' <em class="pl" title="Đã có file, Xiaomi phát thử theo đợt">Mi Pilot</em>' : ''}${o.chuaRo ? ` <em class="ro" title="Đã có file trên máy chủ Xiaomi, chưa biết đã phát cho mọi máy chưa">${CHUA_RO}</em>` : ''}</span><span class="rb">${esc(o.ban)}${o.dl ? ` · ${esc(o.dl)}` : ''}${o.ngay ? ` · ${esc(o.ngay)}` : ''}</span><a class="tai" href="${esc(o.url)}" rel="nofollow noopener" target="_blank">Tải</a></li>`;
+  const li = (o) => `<li><span class="rv">${esc(VUNG[o.vung] || o.vung)}${o.loai === 'Fastboot' ? ' <em>Fastboot</em>' : ''}${o.pilot ? ' <em class="pl" title="Đã có file, Xiaomi phát thử theo đợt">Mi Pilot</em>' : ''}${o.chuaRo ? ` <em class="ro" title="Đã có file trên máy chủ Xiaomi, chưa biết đã phát cho mọi máy chưa">có file, ${CHUA_RO}</em>` : ''}</span><span class="rb">${esc(o.ban)}${o.dl ? ` · ${esc(o.dl)}` : ''}${o.ngay ? ` · ${esc(o.ngay)}` : ''}</span><a class="tai" href="${esc(o.url)}" rel="nofollow noopener" target="_blank">Tải</a></li>`;
   const moi = (m.link || []).filter((o) => o.moiNhat !== false);
   const cu = (m.link || []).filter((o) => o.moiNhat === false);
   const links = (moi.length ? `<ul class="rom">${moi.map(li).join('')}</ul>` : '')
