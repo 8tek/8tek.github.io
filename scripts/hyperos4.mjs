@@ -86,21 +86,23 @@ if (J && Array.isArray(J.dong)) {
   for (const r of J.dong) {
     const ma = bo(r.ma); if (!ma) continue;
     const kk = ma + '|' + bo(r.may), pilot = /Mi Pilot \(/i.test(r.trangThai);
+    // Nguồn chỉ cho biết có file, không cho biết Xiaomi đã phát rộng chưa (02/01): không được hiện thành "chính thức"
+    const chuaRo = !!r.link && (!bo(r.trangThai) || /chưa rõ/i.test(r.trangThai));
     if (!jMay.has(kk)) jMay.set(kk, { ma, ten: bo(r.may), tt: [], khac: [] });
     jMay.get(kk).tt.push(bo(r.trangThai));
     if (r.tenKhac) jMay.get(kk).khac.push(...bo(r.tenKhac).split(/\s*[,;]\s*/).filter(Boolean));
     if (r.vung) {
       const k = ngan(bo(r.vung)), vm = jVung.get(kk) || {}; jVung.set(kk, vm);
       const cu = vm[k] || '';
-      const st = r.link ? `${pilot ? '🅿' : '✅'} ${bo(r.phienBan).replace(/^OS/, '').split('.').slice(0, 3).join('.')}${r.ngayPhat ? ` (${dmy(bo(r.ngayPhat))})` : ''}`
+      const st = r.link ? `${chuaRo ? '❔' : pilot ? '🅿' : '✅'} ${bo(r.phienBan).replace(/^OS/, '').split('.').slice(0, 3).join('.')}${r.ngayPhat ? ` (${dmy(bo(r.ngayPhat))})` : ''}`
         : /thử|beta/i.test(r.trangThai) ? 'thử' : /không được/i.test(r.trangThai) ? '–' : 'chờ';
-      const hang = (s) => (s.startsWith('✅') ? 4 : s.startsWith('🅿') ? 3 : s === 'thử' ? 2 : s === 'chờ' ? 1 : 0);
-      if (hang(st) > hang(cu) || (hang(st) === hang(cu) && hang(st) >= 3 && r.moiNhat && /Recovery/i.test(r.loai))) vm[k] = st;
+      const hang = (s) => (s.startsWith('✅') ? 4 : s.startsWith('🅿') ? 3 : s.startsWith('❔') ? 2.5 : s === 'thử' ? 2 : s === 'chờ' ? 1 : 0);
+      if (hang(st) > hang(cu) || (hang(st) === hang(cu) && hang(st) >= 2.5 && r.moiNhat && /Recovery/i.test(r.loai))) vm[k] = st;
     }
     if (r.link) {
       const url = bo(r.link);
       themLink({ ...tuUrl(url), ma, ban: bo(r.phienBan) || tuUrl(url).ban, vung: bo(r.vung) || tuUrl(url).vung,
-        loai: /fastboot/i.test(r.loai) ? 'Fastboot' : 'Recovery', url, moiNhat: !!r.moiNhat, pilot,
+        loai: /fastboot/i.test(r.loai) ? 'Fastboot' : 'Recovery', url, moiNhat: !!r.moiNhat, pilot, chuaRo,
         dl: r.dungLuongGB ? String(r.dungLuongGB.toFixed(1)).replace('.', ',') + ' GB' : '', ngay: dmy(bo(r.ngayPhat)), tenNguon: bo(r.may) });
     }
   }
@@ -206,21 +208,23 @@ for (const m of may) m.tenKhac = [...new Set([...m.ma.flatMap((c) => (theoMa.get
   .filter((t, i, a) => { const s = (x) => x.toLowerCase().replace(/[^a-z0-9+]/g, ''); return s(t) !== s(m.ten) && a.findIndex((x) => s(x) === s(t)) === i; });
 const trangThai = (m) => {
   if (m.nhom === 'khong') return 'khong';
-  if (m.link?.length || Object.values(m.vung).some((v) => /✅|🅿/.test(v)) || /có sẵn HyperOS 4/i.test(m.lich)) return 'da-co';
+  if (m.link?.some((o) => !o.chuaRo) || Object.values(m.vung).some((v) => /✅|🅿/.test(v)) || /có sẵn HyperOS 4/i.test(m.lich)) return 'da-co';
+  if (m.link?.length) return 'chua-ro';
   if (Object.values(m.vung).some((v) => /thử/i.test(v))) return 'beta';
   return 'du-kien';
 };
-const TT = { 'da-co': ['Đã có', 'ok'], beta: ['Đang thử (beta)', 'beta'], 'du-kien': ['Dự kiến', 'cho'], khong: ['Không có tên', 'khong'] };
+const CHUA_RO = 'chưa rõ đã phát rộng chưa';
+const TT = { 'da-co': ['Đã có', 'ok'], 'chua-ro': ['Có file, ' + CHUA_RO, 'ro'], beta: ['Đang thử (beta)', 'beta'], 'du-kien': ['Dự kiến', 'cho'], khong: ['Không có tên', 'khong'] };
 for (const m of may) { m.tt = trangThai(m); m.dong = dongCua(m); m.link?.sort((a, b) => a.vung.localeCompare(b.vung) || (a.loai === 'Fastboot') - (b.loai === 'Fastboot') || soSanh(a.ban, b.ban)); }
-const thuTu = { 'da-co': 0, beta: 1, 'du-kien': 2, khong: 3 };
+const thuTu = { 'da-co': 0, 'chua-ro': 0.5, beta: 1, 'du-kien': 2, khong: 3 };
 const DONG_TEN = { xiaomi: 'Xiaomi', redmi: 'REDMI', poco: 'POCO' };
 may.sort((a, b) => thuTu[a.tt] - thuTu[b.tt] || (b.link?.length || 0) - (a.link?.length || 0) || a.ten.localeCompare(b.ten, 'vi', { numeric: true }));
 
 // ---------- 5. HTML ----------
 const nhanVung = (k, v) => {
   if (!v || v === '–') return '';
-  const lop = v.includes('✅') ? 'ok' : v.includes('🅿') ? 'pilot' : /thử/i.test(v) ? 'beta' : 'cho';
-  const chu = v.includes('✅') ? v.replace('✅', '').trim() : v.includes('🅿') ? v.replace('🅿', '').trim() + ' · Mi Pilot' : /thử/i.test(v) ? 'đang thử' : 'chờ';
+  const lop = v.includes('✅') ? 'ok' : v.includes('🅿') ? 'pilot' : v.includes('❔') ? 'ro' : /thử/i.test(v) ? 'beta' : 'cho';
+  const chu = v.includes('✅') ? v.replace('✅', '').trim() : v.includes('🅿') ? v.replace('🅿', '').trim() + ' · Mi Pilot' : v.includes('❔') ? v.replace('❔', '').trim() + ' · ' + CHUA_RO : /thử/i.test(v) ? 'đang thử' : 'chờ';
   return `<span class="vu ${lop}"><b>${esc(k)}</b> ${esc(chu)}</span>`;
 };
 const theMay = (m) => {
@@ -237,7 +241,7 @@ const theMay = (m) => {
   const phu = m.nhom === 'khong'
     ? `<p class="lich">Bản cuối: ${esc(m.banCuoi)} · Android ${esc(m.android)}${m.han ? ` · Vá bảo mật: ${esc(m.han)}` : ''}</p>`
     : (m.banHienTai || m.han ? `<p class="phu">${m.banHienTai ? `Bản mới nhất vùng chính: ${esc(m.banHienTai)}` : ''}${m.han ? ` · Vá bảo mật tới ${esc(m.han)}` : ''}</p>` : '');
-  const li = (o) => `<li><span class="rv">${esc(VUNG[o.vung] || o.vung)}${o.loai === 'Fastboot' ? ' <em>Fastboot</em>' : ''}${o.pilot ? ' <em class="pl" title="Đã có file, Xiaomi phát thử theo đợt">Mi Pilot</em>' : ''}</span><span class="rb">${esc(o.ban)}${o.dl ? ` · ${esc(o.dl)}` : ''}${o.ngay ? ` · ${esc(o.ngay)}` : ''}</span><a class="tai" href="${esc(o.url)}" rel="nofollow noopener" target="_blank">Tải</a></li>`;
+  const li = (o) => `<li><span class="rv">${esc(VUNG[o.vung] || o.vung)}${o.loai === 'Fastboot' ? ' <em>Fastboot</em>' : ''}${o.pilot ? ' <em class="pl" title="Đã có file, Xiaomi phát thử theo đợt">Mi Pilot</em>' : ''}${o.chuaRo ? ` <em class="ro" title="Đã có file trên máy chủ Xiaomi, chưa biết đã phát cho mọi máy chưa">${CHUA_RO}</em>` : ''}</span><span class="rb">${esc(o.ban)}${o.dl ? ` · ${esc(o.dl)}` : ''}${o.ngay ? ` · ${esc(o.ngay)}` : ''}</span><a class="tai" href="${esc(o.url)}" rel="nofollow noopener" target="_blank">Tải</a></li>`;
   const moi = (m.link || []).filter((o) => o.moiNhat !== false);
   const cu = (m.link || []).filter((o) => o.moiNhat === false);
   const links = (moi.length ? `<ul class="rom">${moi.map(li).join('')}</ul>` : '')
@@ -252,7 +256,7 @@ const theMay = (m) => {
   const cnPhu = (m.cnPhu || []).map((x) => `<details class="cnphu"><summary>Bản Trung Quốc của ${esc(x.ten)} – chỉ dành cho máy bản Trung Quốc (${x.link.length})</summary><p class="cnphu-ghi">Máy ${esc(m.ten)} bản quốc tế <b>không cài được</b> gói này (khác đuôi vùng). Chỉ dùng nếu máy bạn là ${esc(x.ten)} bản nội địa Trung (CNXM).</p><ul class="rom">${x.link.map(li).join('').replace(/class="tai"/g, 'class="tai phu"')}</ul></details>`).join('');
   const chuaCo = !m.link?.length && m.nhom !== 'khong'
     ? `<p class="chua">${m.cnPhu?.length ? 'Chưa có file bản quốc tế.' : 'Chưa có file tải.'} 8TEK thêm link khi Xiaomi phát gói.</p>` : '';
-  return `<article class="may" data-dong="${m.dong}" data-tt="${m.tt}" data-tim="${esc(tim)}">
+  return `<article class="may" data-dong="${m.dong}" data-tt="${m.tt}"${m.link?.some((o) => o.chuaRo) ? ' data-ro="1"' : ''} data-tim="${esc(tim)}">
   <header><h3>${esc(m.ten)}</h3><span class="tt ${ttLop}">${ttTen}</span></header>
   <p class="ma">Mã máy: <code>${esc(m.ma.join(' / '))}</code> · ${DONG_TEN[m.dong]}</p>
   ${lich}${vung ? `<div class="vungs">${vung}</div>` : ''}${phu}${khac}${links}${chuaCo}${cnPhu}
@@ -314,7 +318,7 @@ const html = `<!DOCTYPE html>
 .rv{font-weight:700;font-size:14.5px}.rb{grid-column:1;font-size:13px;color:var(--muted);word-break:break-all}
 .tai{grid-row:1 / span 2;grid-column:2;font-weight:800;font-size:14px;text-decoration:none;background:var(--lime);color:var(--bg);padding:9px 16px;border-radius:999px}
 .rv em{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--line);margin-left:4px}
-.vu.pilot{border-color:#5ab4ff;color:#bfe1ff}.rv em.pl{background:#1d4f86;color:#d8ecff}
+.vu.pilot{border-color:#5ab4ff;color:#bfe1ff}.rv em.pl{background:#1d4f86;color:#d8ecff}.vu.ro{border-color:#e0a13a;color:#ffe2ae}.rv em.ro{display:inline-block;white-space:nowrap;background:#6b4a10;color:#ffe9c4}.tt.ro{background:#e0a13a;color:#16161a}
 .cnphu{margin-top:8px;border:1px dashed var(--line);border-radius:10px;padding:2px 12px}.cnphu summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--muted);padding:8px 0}
 .cnphu-ghi{font-size:13px;color:var(--muted);margin:0 0 4px}.tai.phu{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--line)}
 .chua{margin-top:10px;font-size:14px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.05);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
@@ -362,7 +366,7 @@ const html = `<!DOCTYPE html>
       <span class="vach"></span>
       <button type="button" data-tt="tat-ca" aria-pressed="true">Mọi trạng thái</button>
       <button type="button" data-tt="da-co" aria-pressed="false">Đã có</button>
-      <button type="button" data-tt="beta" aria-pressed="false">Beta</button>
+${may.some((m) => m.link?.some((o) => o.chuaRo)) ? '      <button type="button" data-tt="chua-ro" aria-pressed="false">Chưa rõ đã phát rộng chưa</button>\n' : ''}      <button type="button" data-tt="beta" aria-pressed="false">Beta</button>
       <button type="button" data-tt="du-kien" aria-pressed="false">Dự kiến</button>
       <button type="button" data-tt="khong" aria-pressed="false">Không có tên</button>
     </div>
@@ -375,12 +379,13 @@ ${may.map(theMay).join('\n')}
 
   <h2>Đọc bảng thế nào?</h2>
   <ul>
-    <li><b>Đã có</b>: ít nhất một vùng đã có bản HyperOS 4 chính thức trên máy chủ Xiaomi. <b>Đang thử</b>: chỉ có bản Beta, chưa có file. Nhãn xanh <b>Mi Pilot</b>: đã có file tải nhưng Xiaomi mới phát thử theo đợt, máy có thể chưa tự báo cập nhật. <b>Dự kiến</b>: có tên trong lịch Xiaomi công bố, chưa có bản. <b>Không có tên</b>: không nằm trong lịch nào.</li>
+    <li><b>Đã có</b>: ít nhất một vùng đã có bản HyperOS 4 chính thức trên máy chủ Xiaomi. <b>Đang thử</b>: chỉ có bản Beta, chưa có file. Nhãn xanh <b>Mi Pilot</b>: đã có file tải nhưng Xiaomi mới phát thử theo đợt, máy có thể chưa tự báo cập nhật. Nhãn cam <b>chưa rõ đã phát rộng chưa</b>: file đã có trên máy chủ Xiaomi, nhưng 8TEK chưa biết Xiaomi đã phát cho mọi máy hay chưa. <b>Dự kiến</b>: có tên trong lịch Xiaomi công bố, chưa có bản. <b>Không có tên</b>: không nằm trong lịch nào.</li>
     <li>Nhãn vùng: CN Trung Quốc, MIXM quốc tế, EU châu Âu, IN Ấn Độ, ID Indonesia, RU Nga, TW Đài Loan, TR Thổ Nhĩ Kỳ.</li>
     <li>Link đều là <b>gói đầy đủ (Recovery ROM)</b> trên máy chủ Xiaomi, cài bằng "Chọn gói cập nhật" như video tập 30. 10 ký tự cuối tên file là đầu mã MD5 để so sau khi tải.</li>
     <li>Nhiều gói quốc tế Xiaomi mới phát cho nhóm thử trước: không nằm trong nhóm thì có thể báo lỗi flash, chờ máy tự nhận qua Cài đặt → Cập nhật.</li>
   </ul>
-  <p class="note">Nguồn: lịch HyperOS 4 Xiaomi công bố (Trung Quốc 17/09/2026, quốc tế 03/11/2026), bảng theo dõi của miuirom.org, xiaomifirmware.com và XiaomiFirmwareUpdater (GitHub); link kiểm trực tiếp trên máy chủ Xiaomi ngày ${ngay}. 8TEK không sửa hay lưu lại file ROM nào.</p>
+  <p class="note">Nguồn: lịch HyperOS 4 Xiaomi công bố (Trung Quốc 17/09/2026, quốc tế 03/11/2026), bảng theo dõi của miuirom.org và xiaomifirmware.com; link kiểm trực tiếp trên máy chủ Xiaomi ngày ${ngay}. 8TEK không sửa hay lưu lại file ROM nào.</p>
+  <p class="note">Dữ liệu bản mới: <a href="https://github.com/XiaomiFirmwareUpdater/miui-updates-tracker" target="_blank" rel="noopener">XiaomiFirmwareUpdater (GitHub)</a>.</p>
 </main>
 
 <footer><div class="wrap">
@@ -394,7 +399,7 @@ ${may.map(theMay).join('\n')}
   function bo(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').toLowerCase();}
   the.forEach(function(t){t._t=bo(t.dataset.tim);t._g=t._t.replace(/\\s+/g,'');});
   function loc(){var q=bo(o.value.trim()).split(/\\s+/).filter(Boolean),g=q.join(''),n=0;
-    the.forEach(function(t){var ok=(dong==='tat-ca'||t.dataset.dong===dong)&&(tt==='tat-ca'||t.dataset.tt===tt)&&(q.every(function(w){return t._t.indexOf(w)>-1;})||t._g.indexOf(g)>-1);t.hidden=!ok;if(ok)n++;});
+    the.forEach(function(t){var ok=(dong==='tat-ca'||t.dataset.dong===dong)&&(tt==='tat-ca'||t.dataset.tt===tt||(tt==='chua-ro'&&t.dataset.ro==='1'))&&(q.every(function(w){return t._t.indexOf(w)>-1;})||t._g.indexOf(g)>-1);t.hidden=!ok;if(ok)n++;});
     rong.style.display=n?'none':'block';}
   o.addEventListener('input',loc);
   [].forEach.call(document.querySelectorAll('.nut button'),function(b){b.addEventListener('click',function(){
